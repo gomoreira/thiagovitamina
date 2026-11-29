@@ -9,161 +9,146 @@
 <meta name="description" content="Vitamina, o filme de cria · treat · direção Thiago Vitamina">
 <title>Vitamina, o filme de cria · Treat</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" href="/filmedecria/fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/filmedecria/img/corpo.jpg">
+<link rel="preload" as="font" href="/filmedecria/fonts/six-caps.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/filmedecria/fonts/inter-tight-400.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/filmedecria/img/moto.jpg">
 <style>
-@font-face { font-family:"Source Sans 3"; src:url(/filmedecria/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
-@font-face { font-family:"Source Sans 3"; src:url(/filmedecria/fonts/source-sans-3-italic.woff2) format("woff2"); font-weight:200 900; font-style:italic; font-display:swap; }
+@font-face { font-family:"Six Caps"; src:url(/filmedecria/fonts/six-caps.woff2) format("woff2"); font-display:swap; unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family:"Six Caps"; src:url(/filmedecria/fonts/six-caps-ext.woff2) format("woff2"); font-display:swap; unicode-range:U+0100-02AF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family:"Inter Tight"; src:url(/filmedecria/fonts/inter-tight-400.woff2) format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Inter Tight"; src:url(/filmedecria/fonts/inter-tight-500.woff2) format("woff2"); font-weight:500; font-display:swap; }
 :root {
-  --night:#14122A; --deep:#1C1938; --card:#221F44; --line:#34305E;
+  --night:#14122A; --deep:#1C1938; --line:#34305E;
   --paper:#EDEAFB; --soft:#B4AEDA; --dim:#8780B8;
-  --lav:#B9A8F0; --sodium:#F59A3A; --red:#FF4D4D;
+  --sodium:#F59A3A;
   --gx:clamp(20px, 5vw, 88px);
-  --fs-s:15px; --fs-m:18px; --fs-l:clamp(19px, 1.5vw, 23px); --fs-xl:clamp(26px, 2.6vw, 40px);
-  --fs-2xl:clamp(36px, 5vw, 84px); --fs-3xl:clamp(52px, 9vw, 160px);
+  --fs-s:15px; --fs-m:18px; --fs-l:clamp(19px, 1.5vw, 22px);
+  --d-xl:clamp(44px, 4.4vw, 72px); --d-2xl:clamp(72px, 9vw, 168px); --d-3xl:clamp(104px, 17vw, 320px);
   --sec:clamp(96px, 12vw, 200px);
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-body { font-family:"Source Sans 3", system-ui, sans-serif; font-size:var(--fs-m); line-height:1.6; color:var(--paper); background:var(--night); }
+body { font-family:"Inter Tight", system-ui, sans-serif; font-size:var(--fs-m); line-height:1.6; color:var(--paper); background:var(--night); }
 img { display:block; width:100%; height:auto; }
 a { color:inherit; }
 .wrap { padding-inline:var(--gx); max-width:1680px; margin-inline:auto; }
 
-.label { font-size:var(--fs-s); font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--dim); }
-.label b { color:var(--sodium); font-weight:600; }
-.h1 { font-size:var(--fs-3xl); font-weight:300; line-height:.92; letter-spacing:-.03em; }
-.h1 em, .h2 em, .h3 em { font-style:italic; color:var(--sodium); }
-.h2 { font-size:var(--fs-2xl); font-weight:300; line-height:1.04; letter-spacing:-.015em; text-wrap:balance; }
-.h3 { font-size:var(--fs-xl); font-weight:300; line-height:1.2; }
-.lead { font-size:var(--fs-l); line-height:1.55; color:var(--soft); max-width:46ch; }
+.d { font-family:"Six Caps", "Inter Tight", sans-serif; font-weight:400; text-transform:uppercase; line-height:.92; letter-spacing:.01em; }
+.label { font-size:13px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+.label b { color:var(--sodium); font-weight:500; }
+.h2 { font-size:var(--d-2xl); line-height:1; text-wrap:balance; }
+.h3 { font-size:var(--d-xl); }
+.o { color:var(--sodium); }
+.lead { font-size:var(--fs-l); line-height:1.6; color:var(--soft); max-width:48ch; }
 .lead + .lead { margin-top:18px; }
-.mono { font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); }
+.lead b { color:var(--paper); font-weight:500; }
 
 .bar { position:fixed; inset:0 0 auto; z-index:20; display:flex; justify-content:space-between; padding:18px var(--gx); color:#fff; mix-blend-mode:difference; pointer-events:none; }
-.bar span { font-size:13px; letter-spacing:.24em; text-transform:uppercase; font-weight:600; }
+.bar span { font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; }
 
-/* hero */
-.hero { position:relative; min-height:100svh; overflow:hidden; background:radial-gradient(120% 90% at 78% 30%, #3B3478 0%, #231F4C 45%, var(--night) 80%); display:grid; grid-template-columns:1fr minmax(280px, 34vw); align-items:end; }
-.hero .copy { padding:0 var(--gx) clamp(48px, 8vw, 112px); position:relative; z-index:2; }
-.hero .label { margin-bottom:24px; color:var(--soft); }
-.hero .meta { display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:36px; font-size:var(--fs-s); color:var(--soft); }
-.hero .fig { align-self:stretch; position:relative; }
-.hero .fig img { position:absolute; inset:auto 0 0 auto; height:94%; width:auto; max-width:none; right:clamp(0px, 4vw, 64px); mask-image:linear-gradient(180deg, #000 80%, transparent); animation:rise 2.2s cubic-bezier(.2,.7,.2,1) both; }
-.hero .glow { position:absolute; top:12%; right:22%; width:16vw; height:16vw; border-radius:50%; background:radial-gradient(circle, rgba(245,154,58,.55), rgba(245,154,58,0) 70%); filter:blur(8px); }
-@keyframes rise { from { transform:translateY(40px); opacity:0; } to { transform:none; opacity:1; } }
-@media (max-width:860px) {
-  .hero { grid-template-columns:1fr; grid-template-rows:62svh auto; align-items:stretch; }
-  .hero .fig { grid-row:1; }
-  .hero .fig img { height:100%; left:50%; right:auto; transform:translateX(-50%); animation:none; }
-  .hero .copy { grid-row:2; padding-top:24px; }
-}
+.hero { position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; background:var(--night); }
+.hero img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 40%; transform:scale(1.05); animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,18,42,.95) 0%, rgba(20,18,42,.35) 45%, rgba(20,18,42,.05) 75%); }
+.hero .wrap { position:relative; z-index:2; width:100%; padding-bottom:clamp(36px, 6vw, 88px); }
+.hero h1 { font-size:var(--d-3xl); }
+.hero .meta { display:flex; flex-wrap:wrap; gap:6px 28px; margin-top:22px; font-size:var(--fs-s); color:var(--soft); }
+@keyframes settle { to { transform:scale(1); } }
 
 section { padding-block:var(--sec); }
-.split { display:grid; grid-template-columns:35fr 65fr; gap:clamp(32px, 5vw, 96px); align-items:start; }
+.split { display:grid; grid-template-columns:30fr 70fr; gap:clamp(28px, 5vw, 96px); align-items:start; }
+.split > .label { padding-top:.6em; }
 @media (max-width:860px) { .split { grid-template-columns:1fr; } }
+.body { display:grid; gap:28px; }
 
-/* ideia */
-.idea .h2 { max-width:18ch; }
-.rules { margin-top:clamp(40px, 5vw, 72px); display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-.rules div { background:var(--night); padding:clamp(24px, 2.6vw, 40px); }
-.rules .n { color:var(--sodium); font-size:var(--fs-xl); font-weight:300; }
-.rules p { margin-top:8px; font-size:var(--fs-l); }
+.rules { margin-top:clamp(48px, 6vw, 88px); display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+.rules div { background:var(--night); padding:clamp(22px, 2.6vw, 40px); }
+.rules .n { font-size:var(--d-xl); color:var(--sodium); }
+.rules p:last-child { margin-top:10px; font-size:var(--fs-l); }
 @media (max-width:860px) { .rules { grid-template-columns:1fr; } }
 
-/* diretores */
-.dirs { background:var(--deep); }
-.dirs .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(16px, 2vw, 32px); margin-top:clamp(40px, 5vw, 72px); }
-.dirs article { border-top:2px solid var(--lav); padding-top:20px; }
-.dirs h3 { font-size:var(--fs-l); font-weight:600; }
-.dirs .what { color:var(--lav); font-size:var(--fs-s); margin-top:4px; }
-.dirs p { font-size:var(--fs-s); color:var(--soft); margin-top:12px; }
-@media (max-width:980px) { .dirs .grid { grid-template-columns:repeat(2, 1fr); } }
-@media (max-width:560px) { .dirs .grid { grid-template-columns:1fr; } }
+.refs { background:var(--deep); }
+.refs .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(16px, 2vw, 32px); margin-top:clamp(40px, 5vw, 72px); }
+.refs article { border-top:1px solid var(--soft); padding-top:18px; }
+.refs h3 { font-size:var(--d-xl); }
+.refs p { font-size:var(--fs-s); color:var(--soft); margin-top:10px; }
+@media (max-width:980px) { .refs .grid { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px) { .refs .grid { grid-template-columns:1fr; } }
 
-/* look */
 .cards { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(40px, 5vw, 72px); }
-.card { background:var(--night); padding:clamp(24px, 2.6vw, 40px); }
-.card h3 { font-size:var(--fs-l); font-weight:600; }
+.card { background:var(--night); padding:clamp(22px, 2.6vw, 40px); }
+.card h3 { font-size:var(--d-xl); }
 .card p { font-size:var(--fs-s); color:var(--soft); margin-top:8px; }
 @media (max-width:980px) { .cards { grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:560px) { .cards { grid-template-columns:1fr; } }
-.swatches { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
-.swatches span { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--soft); letter-spacing:.04em; }
-.swatches i { width:28px; height:28px; border-radius:50%; display:block; border:1px solid rgba(255,255,255,.12); }
+.swatches { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:28px; }
+.swatches span { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--soft); }
+.swatches i { width:26px; height:26px; border-radius:50%; display:block; border:1px solid rgba(255,255,255,.12); }
 
 .texture { margin-top:clamp(56px, 7vw, 112px); display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px, 2vw, 32px); }
-.texture > div { padding:clamp(28px, 3vw, 48px); border-radius:4px; }
+.texture > div { padding:clamp(26px, 3vw, 48px); border-radius:4px; }
 .texture .painted { background:linear-gradient(160deg, #3A3270, #241F4A); }
 .texture .line { background:#F2E9D8; color:#14122A; background-image:radial-gradient(rgba(20,18,42,.18) 1.2px, transparent 1.3px); background-size:9px 9px; }
-.texture .line .mono { color:#5A5480; }
-.texture h3 { margin-top:10px; }
-.texture p { margin-top:12px; font-size:var(--fs-s); }
-.texture .painted p { color:var(--soft); }
-.meter { margin-top:clamp(32px, 4vw, 56px); }
+.texture .line .label { color:#5A5480; }
+.texture h3 { margin-top:12px; }
+.texture p:last-child { margin-top:12px; font-size:var(--fs-s); }
+.texture .painted p:last-child { color:var(--soft); }
+.meter { margin-top:clamp(28px, 4vw, 48px); }
 .meter .track { display:grid; grid-template-columns:repeat(9, 1fr); gap:4px; }
 .meter .track div { height:56px; border-radius:2px; position:relative; background:linear-gradient(0deg, #F2E9D8 var(--t), #3A3270 var(--t)); }
-.meter .track b { position:absolute; left:8px; top:6px; font-size:12px; font-weight:600; color:var(--paper); letter-spacing:.1em; }
-.meter .cap { display:flex; justify-content:space-between; margin-top:10px; font-size:13px; color:var(--dim); }
+.meter .track b { position:absolute; left:8px; top:6px; font-size:12px; font-weight:500; color:var(--paper); letter-spacing:.1em; }
+.meter .cap { margin-top:10px; font-size:13px; color:var(--dim); }
 @media (max-width:860px) { .texture { grid-template-columns:1fr; } }
 
-/* personagem */
-.hero-char { display:grid; grid-template-columns:minmax(260px, 30fr) 70fr; gap:clamp(32px, 5vw, 96px); align-items:center; }
-.hero-char .frame { background:radial-gradient(circle at 50% 30%, #3B3478, #1C1938 75%); border-radius:4px; overflow:hidden; }
-.spec { margin-top:clamp(32px, 4vw, 56px); border-top:1px solid var(--line); }
-.spec div { display:grid; grid-template-columns:minmax(120px, 2fr) 8fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); font-size:var(--fs-m); }
+.her { display:grid; grid-template-columns:minmax(260px, 30fr) 70fr; gap:clamp(28px, 5vw, 96px); align-items:center; }
+.her .frame { background:radial-gradient(circle at 50% 30%, #3B3478, #1C1938 75%); border-radius:4px; overflow:hidden; }
+.spec { margin-top:clamp(28px, 4vw, 48px); border-top:1px solid var(--line); }
+.spec div { display:grid; grid-template-columns:minmax(110px, 2fr) 8fr; gap:24px; padding:15px 0; border-bottom:1px solid var(--line); }
 .spec dt { color:var(--dim); }
-.spec dd { color:var(--paper); }
-.sig { margin-top:28px; border-left:2px solid var(--sodium); padding-left:16px; color:var(--soft); font-size:var(--fs-s); max-width:60ch; }
-.sig b { color:var(--paper); font-weight:600; }
-@media (max-width:860px) { .hero-char { grid-template-columns:1fr; } .hero-char .frame { max-width:420px; } .spec div { grid-template-columns:1fr; gap:2px; } }
+.sig { margin-top:26px; border-left:2px solid var(--sodium); padding-left:16px; color:var(--soft); font-size:var(--fs-s); max-width:60ch; }
+@media (max-width:860px) { .her { grid-template-columns:1fr; } .her .frame { max-width:420px; } .spec div { grid-template-columns:1fr; gap:2px; } }
 
-/* plateia */
 .crowd { background:var(--deep); }
 .crowd .grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 3vw, 48px); margin-top:clamp(40px, 5vw, 72px); }
 .crowd figure img { border-radius:3px; aspect-ratio:16/9; object-fit:cover; background:#fff; }
-.crowd h3 { display:flex; align-items:center; gap:12px; font-size:var(--fs-l); font-weight:600; margin-top:18px; }
-.crowd h3 i { width:14px; height:14px; border-radius:50%; display:inline-block; }
-.crowd p { font-size:var(--fs-s); color:var(--soft); margin-top:6px; max-width:56ch; }
-.crowd .note { margin-top:36px; color:var(--dim); font-size:var(--fs-s); }
+.crowd h3 { display:flex; align-items:center; gap:14px; font-size:var(--d-xl); margin-top:18px; }
+.crowd h3 i { width:14px; height:14px; border-radius:50%; display:inline-block; flex:none; }
+.crowd p { font-size:var(--fs-s); color:var(--soft); margin-top:6px; max-width:58ch; }
 @media (max-width:860px) { .crowd .grid { grid-template-columns:1fr; } }
 
-/* decupagem */
 .board-head { margin-bottom:clamp(48px, 6vw, 96px); }
-.beat { display:grid; grid-template-columns:minmax(200px, 3fr) 9fr; gap:clamp(24px, 4vw, 72px); padding-block:clamp(36px, 4vw, 64px); border-top:1px solid var(--line); }
-.beat .tc { font-size:var(--fs-s); font-weight:600; letter-spacing:.18em; color:var(--sodium); text-transform:uppercase; }
-.beat .pl { font-size:var(--fs-xl); font-weight:300; margin-top:8px; }
-.beat .lens { font-size:13px; color:var(--dim); margin-top:10px; letter-spacing:.06em; }
-.beat .act { font-size:var(--fs-l); line-height:1.45; max-width:44ch; }
-.beat .why { font-size:var(--fs-s); color:var(--soft); margin-top:14px; max-width:58ch; }
-.beat .why b { color:var(--lav); font-weight:600; }
-.beat .tag { display:inline-block; margin-top:16px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; padding:4px 10px; border:1px solid var(--line); border-radius:99px; color:var(--dim); }
+.beat { display:grid; grid-template-columns:minmax(200px, 3fr) 9fr; gap:clamp(20px, 4vw, 72px); padding-block:clamp(32px, 4vw, 56px); border-top:1px solid var(--line); }
+.beat .tc { font-size:13px; font-weight:500; letter-spacing:.16em; color:var(--sodium); }
+.beat .pl { font-size:var(--d-xl); margin-top:8px; }
+.beat .lens { font-size:13px; color:var(--dim); margin-top:8px; }
+.beat .act { font-size:var(--fs-l); line-height:1.5; max-width:46ch; }
+.beat .note { font-size:var(--fs-s); color:var(--soft); margin-top:12px; max-width:58ch; }
 .beat.p7 { background:linear-gradient(90deg, rgba(242,233,216,.06), transparent); }
-@media (max-width:860px) { .beat { grid-template-columns:1fr; gap:14px; } }
+@media (max-width:860px) { .beat { grid-template-columns:1fr; gap:12px; } }
 
 .full { position:relative; padding:0; overflow:hidden; background:#000; }
-.full img { height:min(92svh, 56.25vw); min-height:420px; object-fit:cover; }
+.full img { height:min(92svh, 56.25vw); min-height:440px; object-fit:cover; }
 .full .cap { position:absolute; left:0; right:0; bottom:0; padding:clamp(24px, 5vw, 72px) var(--gx); background:linear-gradient(0deg, rgba(20,18,42,.94), rgba(20,18,42,0)); }
-.full .tc { color:var(--sodium); }
-.full .vo { font-size:var(--fs-2xl); font-weight:300; line-height:1.04; max-width:20ch; margin-top:12px; }
+.full .vo { font-size:var(--d-2xl); line-height:1; margin-top:22px; max-width:16ch; }
 .full p.act { color:var(--soft); max-width:58ch; margin-top:14px; font-size:var(--fs-s); }
-.full .flag { position:absolute; top:clamp(16px, 3vw, 32px); right:var(--gx); font-size:12px; letter-spacing:.14em; text-transform:uppercase; background:rgba(20,18,42,.7); padding:6px 12px; border-radius:99px; color:var(--soft); }
+.full .flag { position:absolute; top:clamp(16px, 3vw, 32px); right:var(--gx); font-size:12px; letter-spacing:.12em; text-transform:uppercase; background:rgba(20,18,42,.72); padding:6px 12px; border-radius:99px; color:var(--soft); }
 
-/* som, aberto */
 .sound { background:var(--deep); }
+.type-demo { margin-top:clamp(40px, 5vw, 72px); display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+.type-demo div { background:var(--night); padding:clamp(24px, 3vw, 48px); text-align:center; }
+.type-demo .small { font-size:clamp(32px, 3vw, 52px); color:var(--dim); letter-spacing:.06em; }
+.type-demo .big { font-size:clamp(80px, 9vw, 160px); }
+@media (max-width:860px) { .type-demo { grid-template-columns:1fr; } }
 .open ul { list-style:none; margin-top:clamp(32px, 4vw, 56px); border-top:1px solid var(--line); }
-.open li { display:grid; grid-template-columns:minmax(140px, 3fr) 9fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); }
+.open li { display:grid; grid-template-columns:minmax(140px, 3fr) 9fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); }
 .open li span { color:var(--dim); font-size:var(--fs-m); }
 @media (max-width:560px) { .open li { grid-template-columns:1fr; gap:4px; } }
 
-.end { position:relative; min-height:88svh; display:flex; align-items:flex-end; overflow:hidden; padding:0; }
+.end { position:relative; min-height:92svh; display:flex; align-items:flex-end; overflow:hidden; padding:0; }
 .end img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:60% 30%; }
-.end::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,18,42,.95) 0%, rgba(20,18,42,.55) 50%, rgba(20,18,42,0) 85%); }
-.end .wrap { position:relative; z-index:2; width:100%; padding-bottom:clamp(48px, 8vw, 112px); }
-.end .word { font-size:var(--fs-3xl); font-weight:300; letter-spacing:-.03em; line-height:.9; }
-.end .word em { font-style:italic; color:var(--sodium); }
-.end p { margin-top:24px; color:var(--soft); max-width:40ch; font-size:var(--fs-l); }
-.end .sign { margin-top:36px; font-size:var(--fs-s); color:var(--dim); }
+.end::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,18,42,.96) 0%, rgba(20,18,42,.4) 45%, rgba(20,18,42,0) 75%); }
+.end .wrap { position:relative; z-index:2; width:100%; padding-bottom:clamp(40px, 7vw, 104px); }
+.end h2 { font-size:var(--d-3xl); }
+.end .sign { margin-top:20px; font-size:var(--fs-s); color:var(--soft); }
 
 footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:13px; color:var(--dim); border-top:1px solid var(--line); }
 
@@ -171,7 +156,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
 .r.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce) {
   .r { opacity:1; transform:none; transition:none; }
-  .hero .fig img { animation:none; }
+  .hero img { animation:none; transform:none; }
   html { scroll-behavior:auto; }
 }
 </style>
@@ -181,67 +166,65 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
 <div class="bar" aria-hidden="true"><span>Vitamina</span><span>Treat</span></div>
 
 <header class="hero">
-  <div class="copy">
-    <p class="label">Vitamina Interativa · Filme autoral · 30s</p>
-    <h1 class="h1">vitamina,<br><em>o filme de cria.</em></h1>
-    <p class="lead" style="margin-top:28px">Num estacionamento abandonado da periferia, um cria se veste como quem vai pra guerra e escreve uma palavra no asfalto com o pneu.</p>
-    <div class="meta"><span>Treat · v2</span><span>Direção Thiago Vitamina</span><span>Novembro 2026</span></div>
-  </div>
-  <div class="fig" aria-hidden="true">
-    <span class="glow"></span>
-    <img src="/filmedecria/img/corpo.jpg" alt="" fetchpriority="high">
+  <img src="/filmedecria/img/moto.jpg" alt="Moto trail vermelha e preta parada num estacionamento da periferia ao anoitecer, com caixas d'água e fiação ao fundo" fetchpriority="high">
+  <div class="wrap">
+    <p class="label">Vitamina Interativa · 30 segundos</p>
+    <h1 class="d" style="margin-top:14px">O filme <span class="o">de cria</span></h1>
+    <div class="meta"><span>Direção Thiago Vitamina</span><span>Treat v2</span><span>Novembro 2026</span></div>
   </div>
 </header>
 
 <main>
 
-<section class="idea">
+<section>
   <div class="wrap split">
-    <p class="label r"><b>01</b> &nbsp;A ideia</p>
-    <div>
-      <h2 class="h2 r">Quem supôs que era homem foi <em>quem assistiu.</em></h2>
-      <p class="lead r" style="margin-top:32px">O filme não engana ninguém. Ele deixa o público se enganar sozinho. Capacete fechado, jaqueta oversized, enquadramento de costas: durante 25 segundos, ninguém pergunta quem está ali. No último plano, o capacete sai. É uma mina cria.</p>
-      <p class="lead r">Todo plano antes da revelação precisa render duas vezes: na primeira vez, como grau; na segunda, como pista.</p>
+    <p class="label r"><b>01</b> &nbsp;A história</p>
+    <div class="body">
+      <h2 class="d h2 r">Fim de tarde, estacionamento abandonado, poste acendendo</h2>
+      <p class="lead r">Alguém chega de chinelo, calça a luva, fecha a jaqueta, põe o capacete e sobe na moto. Dá grau, roda em círculo e escreve <b>vitamina</b> no asfalto com o pneu. Na mureta, quatro amigos filmam no celular e gritam. No último plano o capacete sai e quem está ali é uma mina.</p>
+      <p class="lead r">Eu não escondo nada. O elástico de cabelo está no pulso dela, o chinelo é o mesmo da menina na mureta. Quem assiste completa o resto sozinho e, quase sempre, completa com um homem. O filme conta com isso. Por isso a câmera fica de costas, fechada nas mãos e nos detalhes, e o rosto só aparece no plano 9.</p>
     </div>
   </div>
   <div class="wrap">
     <div class="rules r">
-      <div><p class="n">01</p><p>Nenhum plano neutro. Todo plano esconde ou revela alguma coisa.</p></div>
-      <div><p class="n">02</p><p>A câmera não sabe o segredo até o plano 9.</p></div>
-      <div><p class="n">03</p><p>O silêncio é a arma.</p></div>
+      <div><p class="d n">01</p><p>Todo plano esconde ou mostra alguma coisa. Se não faz nenhuma das duas, sai.</p></div>
+      <div><p class="d n">02</p><p>A câmera só descobre quem é ela no plano 9, junto com o público.</p></div>
+      <div><p class="d n">03</p><p>O barulho segura o filme inteiro. A virada acontece no silêncio.</p></div>
     </div>
   </div>
 </section>
 
-<section class="dirs">
+<section class="refs">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>02</b> &nbsp;Quem está na sala</p>
-      <h2 class="h2">Quatro diretores consultados em <em>toda decisão.</em></h2>
+      <p class="label"><b>02</b> &nbsp;Referências</p>
+      <div class="body">
+        <h2 class="d h2">Quatro diretores que eu consulto quando travo</h2>
+      </div>
     </div>
     <div class="grid">
-      <article class="r"><h3>Jordan Peele</h3><p class="what">A virada acusa o público</p><p>O traço não caricatura gênero: a silhueta dela é a mesma do primeiro ao último plano. O elástico de cabelo no pulso fica ali, à vista, pra quem quiser ver.</p></article>
-      <article class="r"><h3>Spike Lee</h3><p class="what">O olhar na lente</p><p>O sorriso final é confronto, não fofura. A comunidade na mureta é o coro e reage no beat.</p></article>
-      <article class="r"><h3>Ryan Coogler</h3><p class="what">Vestir é se armar</p><p>O ritual filmado como guerreira antes da batalha: câmera baixa, mãos com intenção, os dois toques no capacete.</p></article>
-      <article class="r"><h3>Spike Jonze</h3><p class="what">O gesto imperfeito</p><p>A frente sobe e quase cai. O chinelo quase escapa. No auge do giro, ela ri sozinha dentro do capacete.</p></article>
+      <article class="r"><h3 class="d">Jordan Peele</h3><p>A virada só vale se o filme jogar limpo antes dela. A silhueta dela é a mesma do primeiro ao último plano, e o traço nunca exagera o corpo pra enganar ninguém.</p></article>
+      <article class="r"><h3 class="d">Spike Lee</h3><p>O olhar direto na lente. No plano 9 ela encara quem estava assistindo. A mureta reage junto, no tempo da música.</p></article>
+      <article class="r"><h3 class="d">Ryan Coogler</h3><p>O ritual antes da luta. Ela se veste devagar, a câmera baixa, as mãos sabendo exatamente o que fazem. Dois toques no capacete e pronto.</p></article>
+      <article class="r"><h3 class="d">Spike Jonze</h3><p>O erro que deixa a personagem viva. A frente da moto sobe demais e ela segura. O chinelo quase escapa. No meio do giro ela ri sozinha.</p></article>
     </div>
   </div>
 </section>
 
-<section class="look">
+<section>
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>03</b> &nbsp;Look</p>
-      <div>
-        <h2 class="h2">3D estilizado, pintado à mão, <em>noite de calor.</em></h2>
-        <p class="lead" style="margin-top:28px">Formas esculpidas e simplificadas, pele lisa com sombreado pintado, pincelada no cabelo e no tecido. Muita luz, sombra e volume.</p>
+      <p class="label"><b>03</b> &nbsp;O mundo</p>
+      <div class="body">
+        <h2 class="d h2">3D pintado à mão, noite de calor</h2>
+        <p class="lead">Quero volume, luz dura de poste e sombra cheia, com pincelada aparente no cabelo e no tecido. A referência de acabamento é Intergalactic.</p>
       </div>
     </div>
     <div class="cards r">
-      <div class="card"><h3>Luz</h3><p>Anoitecer virando noite. Céu lavanda e cobalto, poste de sódio laranja, recorte violeta, rastro vermelho de lanterna.</p></div>
-      <div class="card"><h3>Mundo</h3><p>Periferia específica de SP: laje, caixa d'água azul, fiação embolada, pixo, tijolo baiano. Nada de favela genérica.</p></div>
-      <div class="card"><h3>Câmera</h3><p>24mm pra escala, 35mm pra ação, 50mm pro meio, 85mm pros closes. No ritual, fechado e de costas.</p></div>
-      <div class="card"><h3>Ritmo</h3><p>Animação em 12fps nos trechos de impacto. Freeze com smear e fumaça de cel nas quebras de textura.</p></div>
+      <div class="card"><h3 class="d">Luz</h3><p>O céu ainda lavanda quando os postes de sódio acendem. Recorte violeta nas bordas e a lanterna vermelha riscando o quadro.</p></div>
+      <div class="card"><h3 class="d">Lugar</h3><p>Laje, caixa d'água azul, fiação embolada, pixo e tijolo baiano. Uma quebrada de SP que dá pra reconhecer.</p></div>
+      <div class="card"><h3 class="d">Câmera</h3><p>24mm pra mostrar o lugar, 35 na ação, 50 no meio e 85 colado nela. No ritual, quase tudo de costas.</p></div>
+      <div class="card"><h3 class="d">Ritmo</h3><p>Nos impactos a animação cai pra 12 quadros por segundo. Quando a textura quebra, o quadro congela com smear e fumaça desenhada.</p></div>
     </div>
     <div class="swatches r" aria-label="Paleta">
       <span><i style="background:#B9A8F0"></i>Céu lavanda</span>
@@ -253,36 +236,36 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
     </div>
 
     <div class="texture">
-      <div class="painted r"><p class="mono">Registro 1</p><h3 class="h3">O pintado é <em>a verdade.</em></h3><p>O 3D pintado carrega o filme inteiro e chega ao máximo no plano 9, o mais pintado de todos.</p></div>
-      <div class="line r"><p class="mono">Registro 2</p><h3 class="h3">O traço é o <em style="color:#C2410C">mito do cria.</em></h3><p>Linha, cel e halftone em flashes de 4 a 12 frames. Cresce com a manobra, domina no plano 7 e some antes da revelação. Sai de restyle dos frames na pós, nunca de vídeo gerado.</p></div>
+      <div class="painted r"><p class="label">Pintado</p><h3 class="d h3">O que aconteceu</h3><p>O 3D pintado conta o filme. Ele chega no máximo no plano 9, que não tem nenhum traço.</p></div>
+      <div class="line r"><p class="label">Traço</p><h3 class="d h3">O que a mureta vai contar depois</h3><p>Linha, cel e retícula entram em piscadas de 4 a 12 quadros. Crescem com a manobra, tomam o plano 7 e somem antes da revelação. Sai de retoque dos quadros na pós.</p></div>
     </div>
-    <div class="meter r" aria-label="Quanto de traço em cada plano">
+    <div class="meter r" aria-label="Quanto de traço entra em cada plano">
       <div class="track">
         <div style="--t:0%"><b>P1</b></div><div style="--t:4%"><b>P2</b></div><div style="--t:10%"><b>P3</b></div>
         <div style="--t:14%"><b>P4</b></div><div style="--t:28%"><b>P5</b></div><div style="--t:55%"><b>P6</b></div>
         <div style="--t:88%"><b>P7</b></div><div style="--t:30%"><b>P8</b></div><div style="--t:0%"><b>P9</b></div>
       </div>
-      <div class="cap"><span>Quanto de traço entra em cada plano</span><span>pintado ↔ traço</span></div>
+      <p class="cap">Quanto de traço entra em cada plano</p>
     </div>
   </div>
 </section>
 
-<section class="char" style="padding-top:0">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="hero-char">
+    <div class="her">
       <div class="frame r"><img src="/filmedecria/img/corpo.jpg" alt="A protagonista de corpo inteiro: capacete preto fechado com viseira espelhada, jaqueta preta oversized com faixas refletivas, luvas sem dedo, bermuda camuflada azul e chinelo preto" loading="lazy"></div>
       <div>
         <p class="label r"><b>04</b> &nbsp;Ela</p>
-        <h2 class="h2 r" style="margin-top:20px">Vestida pra <em>guerra.</em></h2>
+        <h2 class="d h2 r" style="margin-top:16px">Vestida pra guerra</h2>
         <dl class="spec r">
-          <div><dt>Quem</dt><dd>Jovem mulher negra brasileira. Sem maquiagem, com atitude de cria.</dd></div>
+          <div><dt>Quem</dt><dd>Jovem mulher negra, cria da quebrada. Sem maquiagem, sem brinco.</dd></div>
           <div><dt>Cabelo</dt><dd>Corte de barbearia na régua: cachos curtos em cima, degradê baixo, pezinho marcado e um risquinho acima da orelha.</dd></div>
-          <div><dt>Capacete</dt><dd>Preto, totalmente fechado, viseira cromada espelhada.</dd></div>
-          <div><dt>Jaqueta</dt><dd>Corta-vento preta oversized com faixas refletivas prateadas no peito e nas mangas.</dd></div>
+          <div><dt>Capacete</dt><dd>Preto, fechado, viseira cromada espelhada.</dd></div>
+          <div><dt>Jaqueta</dt><dd>Corta-vento preta, grande demais pra ela, com faixas refletivas prateadas no peito e nas mangas.</dd></div>
           <div><dt>Bermuda</dt><dd>Cargo camuflada azul, um pouco acima do joelho.</dd></div>
           <div><dt>Mãos e pés</dt><dd>Luva de couro preto sem dedo. Chinelo de dedo todo preto, tira trançada e estrela.</dd></div>
         </dl>
-        <p class="sig r"><b>Assinatura:</b> o chinelo arrastando no asfalto e os dois toques com os dedos no topo do capacete. <b>Pista:</b> um elástico de cabelo no pulso, visto de relance.</p>
+        <p class="sig r">Duas coisas são só dela: o chinelo arrastando no asfalto e os dois toques com os dedos no topo do capacete.</p>
       </div>
     </div>
   </div>
@@ -292,73 +275,75 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
   <div class="wrap">
     <div class="split r">
       <p class="label"><b>05</b> &nbsp;A mureta</p>
-      <div>
-        <h2 class="h2">O coro que filma, grita e <em>erra junto.</em></h2>
-        <p class="lead" style="margin-top:28px">Quatro jovens adultos, cada um com uma cor de bloco, pra serem lidos pela silhueta mesmo desfocados no fundo. Ninguém usa preto com refletivo: essa é a armadura dela.</p>
+      <div class="body">
+        <h2 class="d h2">Os quatro da mureta</h2>
+        <p class="lead">São a plateia dentro do filme e caem na mesma suposição que a gente. Cada um tem uma cor, pra ser reconhecido mesmo fora de foco no fundo. Nenhum deles usa preto com refletivo, porque essa roupa é dela.</p>
       </div>
     </div>
     <div class="grid">
-      <figure class="r"><img src="/filmedecria/img/celular.jpg" alt="Character sheet do moleque do celular: magro, cabelo platinado, camisa de time retrô amarela" loading="lazy"><h3><i style="background:#F2C230"></i>O do celular</h3><p>~20 anos, magro e comprido, cabelo nevou platinado. Camisa de time retrô amarela, tênis de mola prata. É ele quem levanta o celular quando o capacete desce.</p></figure>
-      <figure class="r"><img src="/filmedecria/img/grandao.jpg" alt="Character sheet do grandão: alto e largo, tranças nagô, camiseta cinza e corrente prata" loading="lazy"><h3><i style="background:#A9ADB4"></i>O grandão</h3><p>~22 anos, 1,90m, tranças nagô, barba curta. Camiseta cinza oversized, corrente prata, slide com meia branca. O cético do grupo.</p></figure>
-      <figure class="r"><img src="/filmedecria/img/menor.jpg" alt="Character sheet do menor: franzino, sem camisa, camisa verde pendurada no cós" loading="lazy"><h3><i style="background:#3DBE6A"></i>O menor</h3><p>18 anos, o caçula. Sem camisa, a verde de várzea nº 10 pendurada no cós feito toalha. Tênis grande demais, geladinho vermelho.</p></figure>
-      <figure class="r"><img src="/filmedecria/img/menina.jpg" alt="Character sheet da menina: cachos num coque alto, regata lilás, short jeans e chinelo preto" loading="lazy"><h3><i style="background:#C3A6E8"></i>A menina</h3><p>~20 anos, cachos num coque alto. Regata lilás desbotada, short jeans desfiado. Usa o mesmo chinelo preto da protagonista. Na revelação, é ela quem sorri junto.</p></figure>
+      <figure class="r"><img src="/filmedecria/img/celular.jpg" alt="Character sheet do moleque do celular: magro, cabelo platinado, camisa de time retrô amarela" loading="lazy"><h3 class="d"><i style="background:#F2C230"></i>O do celular</h3><p>Uns 20 anos, magro e comprido, cabelo nevou platinado. Camisa de time retrô amarela, tênis de mola prata. Levanta o celular quando o capacete desce e não abaixa mais.</p></figure>
+      <figure class="r"><img src="/filmedecria/img/grandao.jpg" alt="Character sheet do grandão: alto e largo, tranças nagô, camiseta cinza e corrente prata" loading="lazy"><h3 class="d"><i style="background:#A9ADB4"></i>O grandão</h3><p>Uns 22, quase dois metros, tranças nagô e barba curta. Camiseta cinza larga, corrente prata, slide com meia branca. Começa de braço cruzado, duvidando.</p></figure>
+      <figure class="r"><img src="/filmedecria/img/menor.jpg" alt="Character sheet do menor: franzino, sem camisa, camisa verde pendurada no cós" loading="lazy"><h3 class="d"><i style="background:#3DBE6A"></i>O menor</h3><p>18 anos, o caçula. Sem camisa, a verde de várzea nº 10 pendurada no cós. Tênis maior que o pé, geladinho vermelho na mão.</p></figure>
+      <figure class="r"><img src="/filmedecria/img/menina.jpg" alt="Character sheet da menina: cachos num coque alto, regata lilás, short jeans e chinelo preto" loading="lazy"><h3 class="d"><i style="background:#C3A6E8"></i>A menina</h3><p>Uns 20, cachos num coque alto, regata lilás desbotada e short jeans desfiado. Está de chinelo preto, igual ao dela. É a única que sorri junto no final.</p></figure>
     </div>
   </div>
 </section>
 
 <section class="full">
-  <img src="/filmedecria/img/moto.jpg" alt="A moto do filme: trail vermelha framboesa e preta, guidão alto, pneu supermotard, parada no estacionamento ao anoitecer com caixas d'água e fiação ao fundo" loading="lazy">
-  <div class="cap"><div class="r"><p class="tc label">A moto · referência oficial</p><p class="vo">Trail vermelha, <em style="color:var(--sodium)">kit de grau.</em></p><p class="act">Vermelha framboesa e preta, guidão alto, protetor de mão, sem retrovisor, escape curto, pneu supermotard. Arranhada e com barro: é moto de quem dá grau, não de vitrine.</p></div></div>
+  <img src="/filmedecria/img/moto.jpg" alt="A moto do filme: trail vermelha framboesa e preta, guidão alto, pneu supermotard, parada no estacionamento ao anoitecer" loading="lazy">
+  <div class="cap"><div class="r"><p class="label"><b>06</b> &nbsp;A moto</p><p class="d vo">Trail vermelha com <span class="o">kit de grau</span></p><p class="act">Vermelha framboesa e preta. Guidão alto, protetor de mão, escape curto, pneu de supermotard, sem retrovisor. Arranhada e com barro seco, de quem treina todo fim de semana.</p></div></div>
 </section>
 
-<section class="board">
+<section>
   <div class="wrap">
     <div class="board-head split r">
-      <p class="label"><b>06</b> &nbsp;Decupagem</p>
-      <div>
-        <h2 class="h2">Nove planos. <em>Uma ação por plano.</em></h2>
-        <p class="lead" style="margin-top:24px">Cada plano tem first e last frame definidos. A composição vem do Blender e da direção. A IA só veste o quadro.</p>
+      <p class="label"><b>07</b> &nbsp;Os planos</p>
+      <div class="body">
+        <h2 class="d h2">Nove planos, uma ação em cada</h2>
+        <p class="lead">Cada plano começa e termina num quadro que eu já desenhei antes de filmar.</p>
       </div>
     </div>
 
-    <article class="beat r"><div><p class="tc">00:00 · 00:02,5</p><p class="pl">P1 · Establishing</p><p class="lens">24mm · alta descendo</p></div><div><p class="act">O estacionamento no anoitecer. A moto sozinha sob o poste de sódio. Os moleques na mureta.</p><p class="why"><b>Esconde:</b> ainda não tem ninguém na moto.</p><span class="tag">Midjourney → vídeo</span></div></article>
-    <article class="beat r"><div><p class="tc">00:02,5 · 00:05</p><p class="pl">P2 · Chegada</p><p class="lens">35mm · baixo</p></div><div><p class="act">Os pés entram de chinelo e caminham até a moto, de costas, em silhueta.</p><p class="why"><b>Na segunda vez:</b> é o mesmo chinelo da menina na mureta.</p><span class="tag">Midjourney → vídeo</span></div></article>
-    <article class="beat r"><div><p class="tc">00:05 · 00:08</p><p class="pl">P3 · Ritual</p><p class="lens">85mm · cortes secos</p></div><div><p class="act">Inserts: a luva, o zíper, a faixa refletiva, o elástico no pulso.</p><p class="why"><b>Coogler:</b> vestir é se armar. <b>Peele:</b> o elástico passa em 6 frames.</p><span class="tag">Midjourney → vídeo</span></div></article>
-    <article class="beat r"><div><p class="tc">00:08 · 00:10</p><p class="pl">P4 · Capacete</p><p class="lens">50mm · de trás</p></div><div><p class="act">O capacete desce pela nuca, de costas, e a viseira fecha. Na mureta, o moleque levanta o celular.</p><p class="why"><b>Esconde:</b> a nuca na régua some dentro do capacete.</p><span class="tag">Midjourney → vídeo</span></div></article>
-    <article class="beat r"><div><p class="tc">00:10 · 00:12</p><p class="pl">P5 · Subir e acelerar</p><p class="lens">85mm · no punho</p></div><div><p class="act">Sobe na moto, dá os dois toques no capacete e gira o acelerador. O escapamento cospe e o ronco entra no beat.</p><span class="tag">Midjourney → vídeo</span></div></article>
-    <article class="beat r"><div><p class="tc">00:12 · 00:16</p><p class="pl">P6 · Grau</p><p class="lens">35mm · travelling lateral</p></div><div><p class="act">Arrancada. A frente sobe demais, quase cai, e ela corrige. O grau cruza o quadro e a mureta grita.</p><p class="why"><b>Jonze:</b> o quase-erro é o que faz a gente gostar dela.</p><span class="tag">Blender → vídeo</span></div></article>
-    <article class="beat p7 r"><div><p class="tc">00:16 · 00:21</p><p class="pl">P7 · Cavalinho e giro</p><p class="lens">35mm · alto orbitando</p></div><div><p class="act">Burnout em círculo. O traço toma conta: o único trecho longo de mito no filme. No auge, ela ri sozinha dentro do capacete. Todos os celulares levantados.</p><span class="tag">Blender → vídeo · traço no máximo</span></div></article>
+    <article class="beat r"><div><p class="tc">00:00 – 00:02,5</p><p class="d pl">1 · O lugar</p><p class="lens">24mm, câmera alta descendo</p></div><div><p class="act">O estacionamento no fim da tarde. A moto sozinha debaixo do poste. Os quatro na mureta.</p><p class="note">Ninguém em cima da moto ainda.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:02,5 – 00:05</p><p class="d pl">2 · Chegada</p><p class="lens">35mm, baixo</p></div><div><p class="act">Os pés entram de chinelo e vão até a moto. De costas, em silhueta.</p><p class="note">Na segunda vez que alguém assiste, esse chinelo é o mesmo da menina.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:05 – 00:08</p><p class="d pl">3 · Ritual</p><p class="lens">85mm, cortes secos</p></div><div><p class="act">A luva, o zíper, a faixa refletiva, o elástico no pulso.</p><p class="note">O elástico fica 6 quadros na tela.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:08 – 00:10</p><p class="d pl">4 · Capacete</p><p class="lens">50mm, por trás</p></div><div><p class="act">O capacete desce pela nuca e a viseira fecha. Na mureta, o do celular começa a gravar.</p><p class="note">A nuca na régua some dentro do capacete.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:10 – 00:12</p><p class="d pl">5 · Acelera</p><p class="lens">85mm, no punho</p></div><div><p class="act">Sobe, dá os dois toques no capacete e gira o acelerador. O escape cospe e o ronco cai em cima do beat.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:12 – 00:16</p><p class="d pl">6 · Grau</p><p class="lens">35mm, travelling lateral</p></div><div><p class="act">Arrancada. A frente sobe demais, quase vira, e ela segura. O grau atravessa o quadro e a mureta explode.</p></div></article>
+    <article class="beat p7 r"><div><p class="tc">00:16 – 00:21</p><p class="d pl">7 · Giro</p><p class="lens">35mm, alto, orbitando</p></div><div><p class="act">Ela roda em círculo queimando pneu. O traço toma conta do quadro, o único trecho longo dele no filme. No meio do giro ela ri sozinha dentro do capacete. Todo mundo na mureta de celular pra cima.</p></div></article>
   </div>
 </section>
 
 <section class="full">
-  <img src="/filmedecria/img/lettering.jpg" alt="A palavra vitamina escrita com marcas de pneu no asfalto, vista de cima, com os pingos dos is feitos como donuts" loading="lazy">
-  <span class="flag">Desenho aprovado · look 2D antigo</span>
-  <div class="cap"><div class="r"><p class="tc label">00:21 · 00:25 &nbsp;·&nbsp; P8 · Top-down</p><p class="vo">A grua sobe, a fumaça dissipa: <em style="color:var(--sodium)">vitamina.</em></p><p class="act">Minúsculas, traço solto de pneu, os pingos dos dois "i" como donuts. Este é o desenho aprovado do lettering (opção B). O last frame do plano vai ser refeito no look 3D pintado a partir dele e do passe do Blender.</p></div></div>
+  <img src="/filmedecria/img/lettering.jpg" alt="A palavra vitamina escrita com marcas de pneu no asfalto, vista de cima, com os pingos dos is feitos como rosquinhas de pneu" loading="lazy">
+  <span class="flag">Desenho da palavra aprovado · acabamento antigo</span>
+  <div class="cap"><div class="r"><p class="label"><b>8</b> &nbsp;00:21 – 00:25 · de cima</p><p class="d vo">A fumaça abre e a palavra fica no chão</p><p class="act">A câmera sobe na grua até ficar de cima. Minúsculas, traço solto de pneu, os pingos dos dois "i" feitos de rosquinha. Este é o desenho aprovado da palavra. O acabamento final vai ser o mesmo 3D pintado do resto do filme.</p></div></div>
 </section>
 
-<section class="board" style="padding-block:clamp(56px, 6vw, 96px) 0">
+<section style="padding-block:clamp(56px, 6vw, 96px)">
   <div class="wrap">
-    <article class="beat r" style="border-top:none"><div><p class="tc">00:25 · 00:30</p><p class="pl">P9 · Revelação</p><p class="lens">85mm · close</p></div><div><p class="act">Silêncio. Só a respiração e o clique da trava. Ela tira o capacete, olha na lente e sorri. Contraplano: a menina sorri junto. Cartela.</p><p class="why"><b>Spike Lee:</b> o olhar na lente é confronto. O plano mais pintado do filme, sem nenhum traço.</p><span class="tag">Midjourney → vídeo</span></div></article>
+    <article class="beat r" style="border-top:none"><div><p class="tc">00:25 – 00:30</p><p class="d pl">9 · Ela</p><p class="lens">85mm, close</p></div><div><p class="act">O som some. Fica a respiração e o clique da trava. Ela tira o capacete, olha pra lente e sorri. Contraplano: a menina na mureta sorrindo junto. Corta pra cartela.</p><p class="note">O plano mais pintado do filme. Nenhum traço.</p></div></article>
   </div>
 </section>
 
-<section class="full" style="margin-top:clamp(40px, 5vw, 72px)">
+<section class="full">
   <img src="/filmedecria/img/revelacao.jpg" alt="Close da protagonista sem capacete: corte na régua com cachos curtos, olhar direto e meio sorriso, poste de sódio e fiação ao fundo" loading="lazy">
-  <div class="cap"><div class="r"><p class="tc label">Referência oficial · P9</p><p class="vo">É uma <em style="color:var(--sodium)">mina cria.</em></p></div></div>
+  <div class="cap"><div class="r"><p class="label">Referência do plano 9</p></div></div>
 </section>
 
 <section class="sound">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>07</b> &nbsp;Som e montagem</p>
-      <h2 class="h2">Som real. O filme inteiro cheio, <em>o fim em silêncio.</em></h2>
+      <p class="label"><b>08</b> &nbsp;Som e letra</p>
+      <div class="body">
+        <h2 class="d h2">Barulho o filme inteiro, silêncio no fim</h2>
+        <p class="lead">O som é todo real: ronco, escape e pneu gravados ou de biblioteca, grito de verdade na mureta. A montagem corta seco no beat, com uma cor só pro filme inteiro e uns 5 ou 6 quadros de impacto redesenhados à mão. No plano 9 eu tiro tudo.</p>
+        <p class="lead">O título e os créditos usam Six Caps, alta e espremida como o pixo reto de São Paulo. Um nome por cartela, sempre em tela cheia. O ç, o ã e o õ vão ser redesenhados à mão, porque os da fonte não aguentam esse tamanho.</p>
+      </div>
     </div>
-    <div class="cards r">
-      <div class="card"><h3>Moto</h3><p>Ronco, escapamento e pneu gravados ou de biblioteca. Nada de áudio gerado.</p></div>
-      <div class="card"><h3>Mureta</h3><p>Gritos reais, no beat da manobra.</p></div>
-      <div class="card"><h3>Virada</h3><p>No P9, o som some. Fica a respiração e o clique da trava do capacete.</p></div>
-      <div class="card"><h3>Corte</h3><p>Seco no beat, um único grading e 5 ou 6 frames de impacto redesenhados à mão.</p></div>
+    <div class="type-demo r">
+      <div><p class="d small">Direção</p><p class="d big">Thiago <span class="o">Vitamina</span></p></div>
+      <div><p class="d small">Uma produção</p><p class="d big">Vitamina Interativa</p></div>
     </div>
   </div>
 </section>
@@ -366,13 +351,13 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
 <section class="open">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>08</b> &nbsp;Em aberto</p>
-      <h2 class="h2">O que ainda <em>se decide.</em></h2>
+      <p class="label"><b>09</b> &nbsp;Falta decidir</p>
+      <h2 class="d h2">Ainda em aberto</h2>
     </div>
     <ul class="r">
-            <li><span>Trilha</span>Beat de funk e grau, ou algo mais cinematográfico.</li>
-      <li><span>Cartela</span>Só a palavra no chão, ou o logo Vitamina por cima.</li>
-      <li><span>Lançamento</span>Instagram @thiagovitamina, em 16:9, e talvez 9:16 e 1:1. Alvo: terça, 01.12.</li>
+      <li><span>Trilha</span>Um beat de funk de grau ou uma coisa mais de cinema.</li>
+      <li><span>Cartela</span>Só a palavra no chão ou o logo da Vitamina por cima.</li>
+      <li><span>Lançamento</span>No Instagram @thiagovitamina, em 16:9, talvez também 9:16 e 1:1. A data é terça, 1º de dezembro.</li>
     </ul>
   </div>
 </section>
@@ -380,8 +365,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
 <section class="end">
   <img src="/filmedecria/img/revelacao.jpg" alt="" loading="lazy">
   <div class="wrap r">
-    <p class="word"><em>vitamina.</em></p>
-    <p>Vitamina, o filme de cria. 30 segundos, 24fps, 16:9.</p>
+    <h2 class="d">O filme <span class="o">de cria</span></h2>
     <p class="sign">Thiago Vitamina · Vitamina Interativa · <a href="https://vitamina.criaaa.com">vitamina.criaaa.com</a></p>
   </div>
 </section>
