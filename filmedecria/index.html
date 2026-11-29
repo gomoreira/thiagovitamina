@@ -60,11 +60,12 @@ section { padding-block:var(--sec); }
 @media (max-width:860px) { .split { grid-template-columns:1fr; } }
 .body { display:grid; gap:28px; }
 
-.rules { margin-top:clamp(48px, 6vw, 88px); display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+.rules { margin-top:clamp(48px, 6vw, 88px); display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
 .rules div { background:var(--night); padding:clamp(22px, 2.6vw, 40px); }
 .rules .n { font-size:var(--d-xl); color:var(--sodium); }
 .rules p:last-child { margin-top:10px; font-size:var(--fs-l); }
-@media (max-width:860px) { .rules { grid-template-columns:1fr; } }
+@media (max-width:980px) { .rules { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px) { .rules { grid-template-columns:1fr; } }
 
 .refs { background:var(--deep); }
 .refs .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:clamp(16px, 2vw, 32px); margin-top:clamp(40px, 5vw, 72px); }
@@ -122,6 +123,9 @@ section { padding-block:var(--sec); }
 .beat .lens { font-size:13px; color:var(--dim); margin-top:8px; }
 .beat .act { font-size:var(--fs-l); line-height:1.5; max-width:46ch; }
 .beat .note { font-size:var(--fs-s); color:var(--soft); margin-top:12px; max-width:58ch; }
+.beat.det { padding-block:clamp(18px, 2vw, 28px); }
+.beat.det .pl { font-size:clamp(32px, 3vw, 48px); color:var(--soft); }
+.beat.det .act { font-size:var(--fs-m); color:var(--soft); }
 .beat.p7 { background:linear-gradient(90deg, rgba(242,233,216,.06), transparent); }
 @media (max-width:860px) { .beat { grid-template-columns:1fr; gap:12px; } }
 
@@ -168,7 +172,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
 <header class="hero">
   <img src="/filmedecria/img/moto.jpg" alt="Moto trail vermelha e preta parada num estacionamento da periferia ao anoitecer, com caixas d'água e fiação ao fundo" fetchpriority="high">
   <div class="wrap">
-    <p class="label">Vitamina Interativa · 30 segundos</p>
+    <p class="label">Vitamina Interativa · curta de uns 36 segundos</p>
     <h1 class="d" style="margin-top:14px">O filme <span class="o">de cria</span></h1>
     <div class="meta"><span>Direção Thiago Vitamina</span><span>Treat v2</span><span>Novembro 2026</span></div>
   </div>
@@ -181,7 +185,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
     <p class="label r"><b>01</b> &nbsp;A história</p>
     <div class="body">
       <h2 class="d h2 r">Fim de tarde, estacionamento abandonado, poste acendendo</h2>
-      <p class="lead r">Alguém chega de chinelo, calça a luva, fecha a jaqueta, põe o capacete e sobe na moto. Dá grau, roda em círculo e escreve <b>vitamina</b> no asfalto com o pneu. Na mureta, quatro amigos filmam no celular e gritam. No último plano o capacete sai e quem está ali é uma mina.</p>
+      <p class="lead r">Alguém chega de chinelo, calça a luva, fecha a jaqueta, põe o capacete e sobe na moto. Dá grau, roda em círculo e escreve <b>vitamina</b> no asfalto com o pneu. Na mureta, Mussa, Fino e Marquinhos filmam no celular e gritam, e a Cris assiste do lado. No último plano o capacete sai e quem está ali é uma mina.</p>
       <p class="lead r">Eu não escondo nada. O elástico de cabelo está no pulso dela, o chinelo é o mesmo da Cris na mureta. Quem assiste completa o resto sozinho e, quase sempre, completa com um homem. O filme conta com isso. Por isso a câmera fica de costas, fechada nas mãos e nos detalhes, e o rosto só aparece no plano 9.</p>
     </div>
   </div>
@@ -190,6 +194,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
       <div><p class="d n">01</p><p>Todo plano esconde ou mostra alguma coisa. Se não faz nenhuma das duas, sai.</p></div>
       <div><p class="d n">02</p><p>A câmera só descobre quem é ela no plano 9, junto com o público.</p></div>
       <div><p class="d n">03</p><p>O barulho segura o filme inteiro. A virada acontece no silêncio.</p></div>
+      <div><p class="d n">04</p><p>Detalhe só entra se contar alguma coisa: o lugar, o ritual, o peso ou a reação de alguém. Dura menos de um segundo e corta no tempo forte.</p></div>
     </div>
   </div>
 </section>
@@ -283,7 +288,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
     <div class="grid">
       <figure class="r"><img src="/filmedecria/img/celular.jpg" alt="Character sheet do Fino: magro, cabelo platinado, camisa de time retrô amarela" loading="lazy"><h3 class="d"><i style="background:#F2C230"></i>Fino</h3><p>Uns 20 anos, magro e comprido, cabelo nevou platinado. Camisa de time retrô amarela, tênis de mola prata. Levanta o celular quando o capacete desce e não abaixa mais.</p></figure>
       <figure class="r"><img src="/filmedecria/img/grandao.jpg" alt="Character sheet do Mussa: alto e largo, tranças nagô, camiseta cinza e corrente prata" loading="lazy"><h3 class="d"><i style="background:#A9ADB4"></i>Mussa</h3><p>Uns 22, quase dois metros, tranças nagô e barba curta. Camiseta cinza larga, corrente prata, slide com meia branca. Começa de braço cruzado, duvidando.</p></figure>
-      <figure class="r"><img src="/filmedecria/img/menor.jpg" alt="Character sheet do Marquinhos: franzino, sem camisa, camisa verde pendurada no cós" loading="lazy"><h3 class="d"><i style="background:#3DBE6A"></i>Marquinhos</h3><p>18 anos, o caçula. Sem camisa, a verde de várzea nº 10 pendurada no cós. Tênis maior que o pé, geladinho vermelho na mão.</p></figure>
+      <figure class="r"><img src="/filmedecria/img/menor.jpg" alt="Character sheet do Marquinhos: franzino, sem camisa, camisa verde pendurada no cós" loading="lazy"><h3 class="d"><i style="background:#3DBE6A"></i>Marquinhos</h3><p>18 anos, o caçula. Sem camisa, a verde de várzea nº 10 pendurada no cós, tênis maior que o pé. Morde a ponta do geladinho de groselha no começo e fica tão vidrado no grau que deixa ele cair no asfalto.</p></figure>
       <figure class="r"><img src="/filmedecria/img/menina.jpg" alt="Character sheet da Cris: cachos num coque alto, regata lilás, short jeans e chinelo preto" loading="lazy"><h3 class="d"><i style="background:#C3A6E8"></i>Cris</h3><p>Uns 20, cachos num coque alto, regata lilás desbotada e short jeans desfiado. Está de chinelo preto, igual ao da Duda. É a única que sorri junto no final.</p></figure>
     </div>
   </div>
@@ -299,30 +304,37 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
     <div class="board-head split r">
       <p class="label"><b>07</b> &nbsp;Os planos</p>
       <div class="body">
-        <h2 class="d h2">Nove planos, uma ação em cada</h2>
-        <p class="lead">Cada plano começa e termina num quadro que eu já desenhei antes de filmar.</p>
+        <h2 class="d h2">Nove planos e oito detalhes</h2>
+        <p class="lead">Cada plano começa e termina num quadro que eu já desenhei antes. Os detalhes passam rápido, cada um com o próprio som, alto. Os tempos abaixo são de partida: a duração final sai do animatic, cortado no beat.</p>
       </div>
     </div>
 
-    <article class="beat r"><div><p class="tc">00:00 – 00:02,5</p><p class="d pl">1 · O lugar</p><p class="lens">24mm, câmera alta descendo</p></div><div><p class="act">O estacionamento no fim da tarde. A moto sozinha debaixo do poste. Os quatro na mureta.</p><p class="note">Ninguém em cima da moto ainda.</p></div></article>
-    <article class="beat r"><div><p class="tc">00:02,5 – 00:05</p><p class="d pl">2 · Chegada</p><p class="lens">35mm, baixo</p></div><div><p class="act">Os pés entram de chinelo e vão até a moto. De costas, em silhueta.</p><p class="note">Na segunda vez que alguém assiste, esse chinelo é o mesmo da Cris.</p></div></article>
-    <article class="beat r"><div><p class="tc">00:05 – 00:08</p><p class="d pl">3 · Ritual</p><p class="lens">85mm, cortes secos</p></div><div><p class="act">A luva, o zíper, a faixa refletiva, o elástico no pulso.</p><p class="note">O elástico fica 6 quadros na tela.</p></div></article>
-    <article class="beat r"><div><p class="tc">00:08 – 00:10</p><p class="d pl">4 · Capacete</p><p class="lens">50mm, por trás</p></div><div><p class="act">O capacete desce pela nuca e a viseira fecha. Na mureta, o Fino começa a gravar.</p><p class="note">A nuca na régua some dentro do capacete.</p></div></article>
-    <article class="beat r"><div><p class="tc">00:10 – 00:12</p><p class="d pl">5 · Acelera</p><p class="lens">85mm, no punho</p></div><div><p class="act">Sobe, dá os dois toques no capacete e gira o acelerador. O escape cospe e o ronco cai em cima do beat.</p></div></article>
-    <article class="beat r"><div><p class="tc">00:12 – 00:16</p><p class="d pl">6 · Grau</p><p class="lens">35mm, travelling lateral</p></div><div><p class="act">Arrancada. A frente sobe demais, quase vira, e ela segura. O grau atravessa o quadro e a mureta explode.</p></div></article>
-    <article class="beat p7 r"><div><p class="tc">00:16 – 00:21</p><p class="d pl">7 · Giro</p><p class="lens">35mm, alto, orbitando</p></div><div><p class="act">Ela roda em círculo queimando pneu. O traço toma conta do quadro, o único trecho longo dele no filme. No meio do giro ela ri sozinha dentro do capacete. Todo mundo na mureta de celular pra cima.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:00 – 00:02,5</p><p class="d pl">1 · O lugar</p><p class="lens">24mm, câmera alta descendo</p></div><div><p class="act">O estacionamento no fim da tarde. A moto sozinha debaixo do poste. Mussa, Fino e Marquinhos na mureta.</p><p class="note">Ninguém em cima da moto ainda.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:02,5 – 00:03,2</p><p class="d pl">D1 · Geladinho</p><p class="lens">85mm, macro</p></div><div><p class="act">O Marquinhos morde a ponta do saquinho de groselha. Uma gota vermelha escorre pelo pulso.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:03,2 – 00:05,4</p><p class="d pl">2 · Chegada</p><p class="lens">35mm, baixo</p></div><div><p class="act">A Duda entra no quadro e vai até a moto. De costas, em silhueta.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:05,4 – 00:06</p><p class="d pl">D2 · Chinelo</p><p class="lens">85mm, rente ao chão</p></div><div><p class="act">O chinelo pisa o cascalho e arrasta. Na segunda vez que alguém assiste, é o mesmo da Cris.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:06 – 00:06,6</p><p class="d pl">D3 · Mão no banco</p><p class="lens">85mm</p></div><div><p class="act">A mão passa no banco da moto, como quem cumprimenta.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:06,6 – 00:09,6</p><p class="d pl">3 · Ritual</p><p class="lens">85mm, cortes secos</p></div><div><p class="act">A luva, o zíper, a faixa refletiva, o elástico no pulso.</p><p class="note">O elástico fica 6 quadros na tela.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:09,6 – 00:11,6</p><p class="d pl">4 · Capacete</p><p class="lens">50mm, por trás</p></div><div><p class="act">O capacete desce pela nuca e a viseira fecha. Na mureta, o Fino começa a gravar.</p><p class="note">A nuca na régua some dentro do capacete.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:11,6 – 00:12,1</p><p class="d pl">D4 · Chave</p><p class="lens">85mm, macro</p></div><div><p class="act">A chave gira e o painel acende.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:12,1 – 00:14,1</p><p class="d pl">5 · Acelera</p><p class="lens">85mm, no punho</p></div><div><p class="act">Sobe, dá os dois toques no capacete e gira o acelerador. O ronco cai em cima do beat.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:14,1 – 00:14,6</p><p class="d pl">D5 · Escape</p><p class="lens">85mm</p></div><div><p class="act">O escape cospe uma nuvem de fumaça desenhada.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:14,6 – 00:19,6</p><p class="d pl">6 · Grau</p><p class="lens">35mm, travelling lateral</p></div><div><p class="act">Arrancada. A frente sobe demais, quase vira, e ela segura. O grau atravessa o quadro e a mureta explode.</p><p class="note">Dentro do plano entram dois detalhes de meio segundo. D6: o pneu de trás morde o asfalto. D7: o geladinho escapa da mão do Marquinhos e estoura no chão, no tempo forte.</p></div></article>
+    <article class="beat p7 r"><div><p class="tc">00:19,6 – 00:24,1</p><p class="d pl">7 · Giro</p><p class="lens">35mm, alto, orbitando</p></div><div><p class="act">Ela roda em círculo queimando pneu. O traço toma conta do quadro, o único trecho longo dele no filme. No meio do giro ela ri sozinha dentro do capacete. A mureta toda de celular pra cima.</p></div></article>
   </div>
 </section>
 
 <section class="full">
   <img src="/filmedecria/img/lettering.jpg" alt="A palavra vitamina escrita com marcas de pneu no asfalto, vista de cima, com os pingos dos is feitos como rosquinhas de pneu" loading="lazy">
   <span class="flag">Desenho da palavra aprovado · acabamento antigo</span>
-  <div class="cap"><div class="r"><p class="label"><b>8</b> &nbsp;00:21 – 00:25 · de cima</p><p class="d vo">A fumaça abre e a palavra fica no chão</p><p class="act">A câmera sobe na grua até ficar de cima. Minúsculas, traço solto de pneu, os pingos dos dois "i" feitos de rosquinha. Este é o desenho aprovado da palavra. O acabamento final vai ser o mesmo 3D pintado do resto do filme.</p></div></div>
+  <div class="cap"><div class="r"><p class="label"><b>8</b> &nbsp;00:24,1 – 00:28,1 · de cima</p><p class="d vo">A fumaça abre e a palavra fica no chão</p><p class="act">A câmera sobe na grua até ficar de cima. Minúsculas, traço solto de pneu, os pingos dos dois "i" feitos de rosquinha. Este é o desenho aprovado da palavra. O acabamento final vai ser o mesmo 3D pintado do resto do filme.</p></div></div>
 </section>
 
 <section style="padding-block:clamp(56px, 6vw, 96px)">
   <div class="wrap">
-    <article class="beat r" style="border-top:none"><div><p class="tc">00:25 – 00:30</p><p class="d pl">9 · Duda</p><p class="lens">85mm, close</p></div><div><p class="act">O som some. Fica a respiração e o clique da trava. Ela tira o capacete, olha pra lente e sorri. Contraplano: a Cris na mureta sorrindo junto. Corta pra cartela.</p><p class="note">O plano mais pintado do filme. Nenhum traço.</p></div></article>
+    <article class="beat det r" style="border-top:none"><div><p class="tc">00:28,1 – 00:28,6</p><p class="d pl">D8 · Trava</p><p class="lens">85mm, macro</p></div><div><p class="act">O som já sumiu. O clique da trava do capacete, sozinho.</p></div></article>
+    <article class="beat r"><div><p class="tc">00:28,6 – 00:34</p><p class="d pl">9 · Duda</p><p class="lens">85mm, close</p></div><div><p class="act">Fica a respiração. Ela tira o capacete, olha pra lente e sorri. Contraplano: a Cris na mureta sorrindo junto.</p><p class="note">O plano mais pintado do filme. Nenhum traço.</p></div></article>
+    <article class="beat det r"><div><p class="tc">00:34 – 00:36</p><p class="d pl">Cartela</p><p class="lens">Tela cheia</p></div><div><p class="act">O título em Six Caps.</p></div></article>
   </div>
 </section>
 
@@ -337,7 +349,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
       <p class="label"><b>08</b> &nbsp;Som e letra</p>
       <div class="body">
         <h2 class="d h2">Barulho o filme inteiro, silêncio no fim</h2>
-        <p class="lead">O som é todo real: ronco, escape e pneu gravados ou de biblioteca, grito de verdade na mureta. A montagem corta seco no beat, com uma cor só pro filme inteiro e uns 5 ou 6 quadros de impacto redesenhados à mão. No plano 9 eu tiro tudo.</p>
+        <p class="lead">O som é todo real: ronco, escape e pneu gravados ou de biblioteca, grito de verdade na mureta. Cada detalhe tem o seu som, mais alto que o resto: a mordida no saquinho, o cascalho, a chave, o geladinho estourando. A montagem corta seco no beat, com uma cor só pro filme inteiro e uns 5 ou 6 quadros de impacto redesenhados à mão. No plano 9 eu tiro tudo.</p>
         <p class="lead">O título e os créditos usam Six Caps, alta e espremida como o pixo reto de São Paulo. Um nome por cartela, sempre em tela cheia. O ç, o ã e o õ vão ser redesenhados à mão, porque os da fonte não aguentam esse tamanho.</p>
       </div>
     </div>
@@ -357,6 +369,7 @@ footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:s
     <ul class="r">
       <li><span>Trilha</span>Um beat de funk de grau ou uma coisa mais de cinema.</li>
       <li><span>Cartela</span>Só a palavra no chão ou o logo da Vitamina por cima.</li>
+      <li><span>Detalhes</span>Talvez o chinelo da Cris no contraplano do plano 9 e marcas antigas de pneu no chão no plano 1.</li>
       <li><span>Lançamento</span>No Instagram @thiagovitamina, em 16:9, talvez também 9:16 e 1:1. A data é terça, 1º de dezembro.</li>
     </ul>
   </div>
