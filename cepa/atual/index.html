@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CEPA • Centro de Estudos Psicodélicos Aplicados</title>
@@ -134,6 +135,20 @@
   @media (max-width:360px){ .brand .icon{height:40px} .brand .word{height:29px} }
   @media (min-width:700px) and (max-width:1199.98px){ .grid{grid-template-columns:repeat(2,1fr)} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+  /* Animações como no Framer: topo desce ao abrir, blocos entram ao rolar (mola suave) */
+  body{overflow-x:clip}
+  @keyframes desce{from{opacity:0;transform:translateY(-150px)}to{opacity:1;transform:none}}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+  .nav{animation:desce .7s cubic-bezier(.34,1.25,.64,1) .2s backwards}
+  .hero-media{animation:aparece .8s ease-out .2s backwards}
+  .js [data-anim]{opacity:0;transition:opacity .7s ease-out,transform .9s cubic-bezier(.34,1.25,.64,1);will-change:transform,opacity}
+  .js [data-anim=cima]{transform:translateY(150px)}
+  .js [data-anim=esq]{transform:translateX(-150px)}
+  .js [data-anim=dir]{transform:translateX(150px)}
+  .js [data-anim=escala]{transform:scale(.5)}
+  .js [data-anim].visto{opacity:1;transform:none}
+  @media (max-width:700px){.js [data-anim=esq]{transform:translateX(-60px)}.js [data-anim=dir]{transform:translateX(60px)}.js [data-anim=cima]{transform:translateY(80px)}}
+  @media (prefers-reduced-motion:reduce){.nav,.hero-media{animation:none}.js [data-anim]{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -252,6 +267,13 @@
       <div class="info"><h3>${nome}</h3><p class="reg">${reg}</p><p class="cargo">${cargo}</p></div>
     </article>`).join("");
 
+  // Entradas ao rolar, como no site do Framer
+  const marca = (sel, tipo) => document.querySelectorAll(sel).forEach(el => el.dataset.anim = tipo);
+  marca(".sobre .video", "cima"); marca(".sobre-grid h2", "esq"); marca(".texto > p", "dir");
+  marca(".servicos li, .chamada", "fade"); marca(".aviso", "escala");
+  marca(".equipe h2, .card, .footer-word", "cima"); marca(".footer-top > div", "esq");
+  const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); vo.unobserve(e.target); } }), {threshold: .15, rootMargin: "0px 0px -40px 0px"});
+  document.querySelectorAll("[data-anim]").forEach(el => vo.observe(el));
   // Menu no celular
   const nav = document.getElementById("nav"), burger = document.getElementById("burger");
   burger.addEventListener("click", () => {
