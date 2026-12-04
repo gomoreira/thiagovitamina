@@ -21,7 +21,7 @@
       ]
     },
     {
-      "source": "/reset",
+      "source": "/safezin",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/reset/(.*)",
+      "source": "/safezin/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -98,6 +98,16 @@
       "source": "/caiorosa/:path*",
       "destination": "https://rosapreta.com.br/:path*",
       "permanent": true
+    },
+    {
+      "source": "/reset",
+      "destination": "/safezin",
+      "permanent": false
+    },
+    {
+      "source": "/reset/:path*",
+      "destination": "/safezin/:path*",
+      "permanent": false
     }
   ],
   "rewrites": [
