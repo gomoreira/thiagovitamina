@@ -2,431 +2,265 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#FFFFFF">
 <title>Guia de pintura · Estátua Zé Pilintra · Thiago Vitamina</title>
 <meta name="description" content="Como preparar, pintar e finalizar a estátua de 50 cm impressa em 3D.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Thiago Vitamina">
 <meta property="og:title" content="Guia de pintura · Estátua Zé Pilintra">
 <meta property="og:description" content="Como preparar, pintar e finalizar a estátua de 50 cm impressa em 3D.">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://thiagovitamina.com/exu-do-lodo/img/og.jpg">
-<meta property="og:type" content="article">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <style>
-@font-face{font-family:'Funnel Display';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/funnel-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Funnel Display';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/funnel-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/funnel-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/funnel-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Guia de pintura: same tokens, 12-column grid, type scale and interactions as the home (assets/site.css).
+   Icons: one stroke (1.5), 24 grid, plum, sized to the text next to them. */
+.g-ic{width:28px;height:28px;color:var(--plum);flex:none;display:block}
+.g-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--sp-5);align-items:end;padding-block:calc(var(--hh) + var(--sp-6)) 0}
+.g-hero-t{grid-column:1 / span 7;display:grid;gap:var(--sp-4);align-content:end;justify-items:start}
+.g-hero h1{font-family:var(--display);font-weight:600;font-size:var(--t-3xl);line-height:.92;letter-spacing:-.045em;text-wrap:balance;margin-top:calc(var(--sp-2) * -1)}
+.g-lead{font-size:var(--t-lg);line-height:1.3;letter-spacing:-.005em;max-width:30ch}
+.g-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);border-top:1px solid var(--rule);padding-top:var(--sp-3);width:100%;margin-block:var(--sp-3)}
+.g-meta dt{font-size:var(--t-sm);color:var(--mute);margin-bottom:var(--sp-1)}
+.g-meta dd{margin:0;font-size:var(--t-base);line-height:1.4}
+.g-hero-f{grid-column:8 / span 5;margin:0;background:#EDECEA}
+.g-hero-f img{display:block;width:100%;height:auto}
+.dl-i{width:.8em;height:.8em;background:currentColor;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v9.5M3.75 7.5 8 11.75l4.25-4.25M2.5 14.5h11' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v9.5M3.75 7.5 8 11.75l4.25-4.25M2.5 14.5h11' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn-ink:hover .dl-i,.btn-ink:focus-visible .dl-i{transform:translateY(3px)}
 
-/* tokens do thiagovitamina.com */
-:root{
-  --paper:#FFFFFF; --ink:#000000; --plum:#551A8B; --lilac:#DCCDF0; --mute:#615C68; --rule:#E3E0E8; --well:#F4F2F7; --off:#F2EFEA;
-  --display:"Funnel Display","Helvetica Neue",Arial,sans-serif; --text:"Funnel Sans","Helvetica Neue",Arial,sans-serif;
-  --t-sm:14px; --t-base:16px; --t-md:20px; --t-lg:28px; --t-xl:44px; --t-2xl:72px;
-  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:40px; --sp-6:64px; --sp-7:104px;
-  --gap:var(--sp-4); --max:1200px; --section:var(--sp-7);
-  --gut:max(var(--sp-5),env(safe-area-inset-left,0px)); --gutR:max(var(--sp-5),env(safe-area-inset-right,0px));
-  --ease:cubic-bezier(.2,.8,.2,1);
-  color-scheme:light;
+/* sections */
+.g-sec{padding-top:var(--section)}
+.g-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.g-head > *{grid-column:1 / span 7}
+.g-num{font-size:var(--t-sm);color:var(--mute);font-variant-numeric:tabular-nums}
+.g-head h2{font-family:var(--display);font-weight:600;font-size:var(--t-2xl);line-height:.95;letter-spacing:-.035em;margin-top:calc(var(--sp-2) * -1)}
+.g-intro{font-family:var(--display);font-weight:400;font-size:var(--t-lg);line-height:1.25;letter-spacing:-.012em;max-width:34ch;text-wrap:pretty}
+.g-sec h3{font-family:var(--display);font-weight:600;font-size:var(--t-md);line-height:1.2;letter-spacing:-.01em}
+.g-sub{font-size:var(--t-sm);color:var(--mute)}
+.g-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--sp-5);align-items:start}
+.g-split > :first-child{grid-column:1 / span 5}
+.g-split > :last-child{grid-column:7 / -1}
+.g-color > :first-child{grid-column:1 / span 6}
+.g-color > :last-child{grid-column:8 / -1}
+
+/* index of steps: rows like the experience list */
+.g-index{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.g-index li{border-bottom:1px solid var(--rule)}
+.g-index a,.g-index a:visited{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-block:var(--sp-3);color:var(--ink);text-decoration:none}
+.g-i-n{grid-column:1;font-size:var(--t-sm);color:var(--mute);font-variant-numeric:tabular-nums}
+.g-index .g-ic{grid-column:2;width:24px;height:24px}
+.g-i-t{grid-column:3 / span 4;font-family:var(--display);font-weight:400;font-size:var(--t-md);line-height:1.3;letter-spacing:-.01em}
+.g-i-d{grid-column:7 / span 5;font-size:var(--t-base);color:var(--mute)}
+.g-index .arw{grid-column:12;justify-self:end;width:16px;height:16px;background:var(--mute);transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.g-index a:hover .arw,.g-index a:focus-visible .arw{background:var(--plum);transform:translate(3px,-3px)}
+.g-index a:hover .g-i-t{color:var(--plum)}
+.g-index a:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+
+/* step lists: ink rule on top, icon, title, text */
+.g-steps{list-style:none;padding:0;display:grid;gap:var(--sp-5) var(--gap)}
+.g-steps.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-steps.c3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--sp-6)}
+.g-steps.c1{grid-template-columns:minmax(0,1fr);gap:0}
+.g-steps li{display:grid;gap:var(--sp-2);align-content:start;padding-top:var(--sp-3);border-top:1px solid var(--ink)}
+.g-steps.c1 li{grid-template-columns:28px minmax(0,1fr);column-gap:var(--sp-3);padding-block:var(--sp-4);border-top:1px solid var(--rule)}
+.g-steps.c1 li:first-child{border-top:1px solid var(--ink)}
+.g-steps.c1 li .g-ic{grid-row:1 / span 2}
+.g-steps.c1 li h3,.g-steps.c1 li p{grid-column:2}
+.g-steps p{font-size:var(--t-base);line-height:1.5;max-width:44ch}
+.g-steps .g-ic{margin-bottom:var(--sp-2)}
+.g-steps.c1 .g-ic{margin:0}
+
+/* cards */
+.g-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.g-cards.c2{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--sp-6)}
+.g-card{background:var(--well);padding:var(--sp-4);display:grid;gap:var(--sp-2);align-content:start}
+.g-card .g-ic{margin-bottom:var(--sp-2)}
+.g-card ul{padding-left:1.1em;display:grid;gap:var(--sp-1)}
+.g-card p{max-width:40ch}
+
+/* note */
+.g-note{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--sp-3);background:var(--well);padding:var(--sp-4);margin-top:var(--sp-5);border-left:3px solid var(--plum)}
+.g-note h3{margin-bottom:var(--sp-1)}
+.g-note p{max-width:60ch}
+
+/* photos */
+.g-photo,.g-ficha,.g-wide{margin:0}
+.g-photo img,.g-ficha img,.g-wide img{display:block;width:100%;height:auto}
+.g-ficha{background:#F6F5F2}
+.g-wide{margin-bottom:var(--sp-6)}
+.g-photo figcaption{margin-top:var(--sp-2);font-size:var(--t-sm);color:var(--mute);max-width:44ch}
+.g-mark{position:relative}
+.ring{position:absolute;left:20.3%;top:44.4%;width:16.8%;height:30.6%;border:3px solid #E0284B;border-radius:50%}
+.tag{position:absolute;left:9.5%;top:77.6%;background:#E0284B;color:#fff;font-family:var(--display);font-weight:600;font-size:var(--t-sm);line-height:1;padding:6px 10px}
+
+/* techniques */
+.g-tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.g-tech > div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);align-content:start}
+.g-tech figure{margin:0;background:var(--well);padding:var(--sp-4)}
+.g-tech figure svg{display:block;width:100%;height:auto}
+.g-tt{display:flex;gap:var(--sp-3);align-items:center}
+.g-tech p{max-width:48ch}
+.g-flow{margin-top:var(--sp-6);border-top:1px solid var(--ink);padding-top:var(--sp-3)}
+.g-flow-t{font-size:var(--t-sm);color:var(--mute);margin-bottom:var(--sp-3)}
+.g-flow ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:f}
+.g-flow li{display:flex;gap:var(--sp-3);align-items:center;font-family:var(--display);font-weight:600;font-size:var(--t-md);line-height:1.2;letter-spacing:-.01em;position:relative}
+.g-flow li:not(:last-child)::after{content:"";position:absolute;right:calc(var(--gap) / -2 - 6px);top:50%;width:12px;height:12px;margin-top:-6px;background:var(--mute);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* colour swatches: name and use are always written, never colour alone */
+.g-sws{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.g-sws li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:var(--sp-3);align-items:center;padding-block:var(--sp-3);border-bottom:1px solid var(--rule)}
+.g-sws i{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.g-sws b{font-family:var(--display);font-weight:600;font-size:var(--t-md);letter-spacing:-.01em;line-height:1.2}
+.g-hex{margin-left:var(--sp-2);font-size:var(--t-sm);color:var(--mute);font-variant-numeric:tabular-nums;user-select:all}
+.g-sws p{font-size:var(--t-base);color:var(--ink)}
+.g-h3{display:flex;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-3)}
+.g-sws + .g-h3{margin-top:var(--sp-5)}
+
+/* order of the work */
+.g-ord-t{margin-bottom:var(--sp-3)}
+.g-order{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.g-order li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-block:var(--sp-3);border-bottom:1px solid var(--rule)}
+.g-o-n{grid-column:1;font-size:var(--t-sm);color:var(--mute);font-variant-numeric:tabular-nums}
+.g-order .g-ic{grid-column:2;width:24px;height:24px}
+.g-order li > span:last-child{grid-column:3 / -1;font-family:var(--display);font-size:var(--t-md);line-height:1.3;letter-spacing:-.01em}
+
+/* end */
+.g-next{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-4);padding-block:var(--sp-5);border-top:1px solid var(--ink);margin-top:var(--section)}
+.g-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding-block:var(--sp-6) var(--sp-4);font-size:var(--t-sm);color:var(--mute)}
+
+@media (max-width:1100px){
+  .g-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-steps.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-flow ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--sp-4)}
+  .g-flow li::after{display:none}
 }
-@media (max-width:1100px){:root{--t-2xl:56px;--t-xl:36px}}
-@media (max-width:820px){:root{--t-md:18px;--t-lg:22px;--t-xl:30px;--t-2xl:42px;--section:var(--sp-6);--gap:var(--sp-3);--gut:max(16px,env(safe-area-inset-left,0px));--gutR:max(16px,env(safe-area-inset-right,0px))}}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:var(--t-base);line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ol,ul{margin:0}
-img,svg{max-width:100%;display:block}
-a{color:var(--plum);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
-::selection{background:rgba(85,26,139,.24)}
-.wrap{padding-left:var(--gut);padding-right:var(--gutR);max-width:calc(var(--max) + var(--gut) + var(--gutR));margin:0 auto}
-.skip{position:absolute;left:var(--gut);top:-100px;z-index:50;background:var(--plum);color:var(--paper);padding:var(--sp-2) var(--sp-3)}
-.skip:focus{top:var(--sp-2)}
-
-/* topo */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid rgba(0,0,0,.06)}
-.top-in{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);padding-block:var(--sp-3)}
-.top .name,.top .name:visited{font-family:var(--display);font-weight:600;color:var(--ink);text-decoration:none}
-.top nav{display:flex;gap:var(--sp-4);align-items:center}
-.top nav select{font:inherit;font-size:var(--t-sm);border:1px solid var(--rule);background:var(--paper);padding:6px 8px;color:var(--ink);max-width:46vw}
-.dl,.dl:visited{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-3);background:var(--plum);border:1.5px solid var(--plum);color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:var(--t-base);line-height:1;white-space:nowrap}
-.dl:hover{background:#3f1268;border-color:#3f1268}
-.dl svg{width:14px;height:14px}
-.top .dl{min-height:40px;font-size:var(--t-sm)}
-
-/* abertura */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-6);align-items:center;padding-block:var(--sp-6) var(--section)}
-.eyebrow{font-size:var(--t-sm);color:var(--mute);margin-bottom:var(--sp-3)}
-h1{font-family:var(--display);font-weight:600;font-size:var(--t-2xl);line-height:1;letter-spacing:-.03em}
-h1 span{display:block;color:var(--plum)}
-.lead{font-size:var(--t-md);color:var(--mute);margin-top:var(--sp-4);max-width:34em}
-.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-5);padding:0;list-style:none}
-.chips a,.chips a:visited{display:inline-block;background:var(--off);color:var(--ink);text-decoration:none;font-size:var(--t-sm);padding:6px 12px}
-.chips a:hover{background:var(--lilac)}
-.hero figure{margin:0;background:#E9E7E3}
-.hero img{width:100%;height:auto;aspect-ratio:973/1400;object-fit:contain}
-
-/* seções */
-.sec{padding-block:var(--section);border-top:4px solid var(--ink)}
-.sec-head{display:grid;grid-template-columns:80px 1fr;gap:var(--gap);margin-bottom:var(--sp-5)}
-.num{font-family:var(--display);font-weight:600;font-size:var(--t-lg);color:var(--plum);line-height:1.1}
-h2{font-family:var(--display);font-weight:600;font-size:var(--t-xl);line-height:1.05;letter-spacing:-.02em}
-.sec-head p{font-size:var(--t-md);color:var(--mute);margin-top:var(--sp-3);max-width:36em}
-.body{margin-left:calc(80px + var(--gap))}
-h3{font-family:var(--display);font-weight:600;font-size:var(--t-md);line-height:1.2;letter-spacing:-.01em}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);align-items:start}
-
-/* materiais */
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
-.card{background:var(--off);padding:var(--sp-4)}
-.card h3{color:var(--plum);margin-bottom:var(--sp-2)}
-.card ul{padding-left:1.1em;color:var(--ink)}
-.card li+li{margin-top:2px}
-
-/* passos */
-.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:var(--sp-4);counter-reset:s}
-.steps li{display:grid;grid-template-columns:36px 1fr;gap:var(--sp-3);counter-increment:s}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:var(--t-sm)}
-.steps p{color:var(--mute);margin-top:2px}
-
-/* foto com marcação */
-.photo{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--well)}
-.photo img{width:100%;height:auto}
-.ring{position:absolute;left:20.3%;top:44.4%;width:16.8%;height:30.6%;border:3px solid #FF3B5C;border-radius:50%}
-.tag{position:absolute;left:9.5%;top:77.6%;background:#FF3B5C;color:#fff;font-family:var(--display);font-weight:600;font-size:13px;padding:4px 10px;border-radius:4px}
-.cap{font-size:var(--t-sm);color:var(--mute);margin-top:var(--sp-2)}
-
-/* primer */
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2);list-style:none;padding:0;margin-bottom:var(--sp-5)}
-.flow li{background:var(--off);padding:var(--sp-3)}
-.flow li:last-child{background:var(--lilac)}
-.flow b{display:block;font-family:var(--display);font-weight:600;font-size:var(--t-sm);color:var(--plum)}
-.flow strong{display:block;font-family:var(--display);font-weight:600;font-size:var(--t-md);margin:4px 0}
-.flow span{font-size:var(--t-sm);color:var(--mute)}
-.note{background:var(--lilac);padding:var(--sp-4);margin-top:var(--sp-5)}
-.note b{display:block;font-family:var(--display);font-weight:600;color:var(--plum);margin-bottom:4px}
-
-/* técnicas */
-.tech{background:var(--off);padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
-.tech svg{width:100%;height:auto;border-radius:6px}
-.tech .sub{font-size:var(--t-sm);color:var(--mute);margin-top:2px}
-
-/* paletas */
-.sws{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3) var(--sp-4);list-style:none;padding:0}
-.sw{display:grid;grid-template-columns:44px 1fr;gap:var(--sp-3);align-items:center}
-.sw i{width:44px;height:44px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
-.sw b{display:block;font-family:var(--display);font-weight:600;line-height:1.2}
-.sw b code{font-family:var(--text);font-weight:400;color:var(--mute);font-size:var(--t-sm)}
-.sw span{display:block;font-size:var(--t-sm);color:var(--mute);line-height:1.35}
-.sheet{margin:0 0 var(--sp-5);background:#F6F5F2;border-radius:12px;overflow:hidden}
-.sheet img{width:100%;height:auto}
-.subhead{font-family:var(--display);font-weight:600;font-size:var(--t-md);margin:0 0 var(--sp-3)}
-.subhead+ .sws{margin-bottom:var(--sp-5)}
-
-/* ordem */
-.order{list-style:none;padding:0;counter-reset:o;border-top:1px solid var(--rule)}
-.order li{counter-increment:o;display:grid;grid-template-columns:40px 1fr;padding:var(--sp-2) 0;border-bottom:1px solid var(--rule)}
-.order li::before{content:counter(o,decimal-leading-zero);font-family:var(--display);font-weight:600;color:var(--plum)}
-.finish{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin-bottom:var(--sp-5)}
-.finish div{background:var(--off);padding:var(--sp-4)}
-.finish div:last-child{background:var(--lilac)}
-.finish .sub{font-size:var(--t-sm);color:var(--plum);margin:2px 0 var(--sp-2);font-weight:500}
-
-/* fim */
-.end{padding-block:var(--sp-6);border-top:4px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-4)}
-.end p{font-family:var(--display);font-weight:600;font-size:var(--t-lg);letter-spacing:-.01em}
-.foot{border-top:1px solid var(--rule);padding-block:var(--sp-5)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);font-size:var(--t-sm);color:var(--mute)}
-.pr{display:none}
-
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr;gap:var(--sp-5);padding-top:var(--sp-5)}
-  .hero img{max-height:62vh;width:auto;margin:0 auto}
-  .sec-head{grid-template-columns:1fr;gap:var(--sp-1)}
-  .body{margin-left:0}
-  .two,.cards,.finish{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr 1fr}
-  .sws{grid-template-columns:1fr}
-  .top nav .dl span{display:none}
+  .g-hero{padding-top:calc(var(--hh) + var(--sp-5))}
+  .g-hero-t,.g-hero-f,.g-head > *,.g-split > :first-child,.g-split > :last-child,.g-color > :first-child,.g-color > :last-child{grid-column:1 / -1}
+  .g-hero-f{max-width:420px}
+  .g-meta{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  .g-cards,.g-cards.c2,.g-tech,.g-steps.c3{grid-template-columns:minmax(0,1fr)}
+  .g-steps.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-index a{grid-template-columns:28px 32px minmax(0,1fr) 16px;column-gap:var(--sp-2);row-gap:2px;padding-block:var(--sp-3)}
+  .g-i-n{grid-column:1;grid-row:1}
+  .g-index .g-ic{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .g-i-t{grid-column:3;grid-row:1}
+  .g-i-d{grid-column:3;grid-row:2;font-size:var(--t-sm)}
+  .g-index .arw{grid-column:4;grid-row:1}
+  .g-order li{grid-template-columns:28px 32px minmax(0,1fr);column-gap:var(--sp-2)}
+  .g-o-n{grid-column:1}.g-order .g-ic{grid-column:2}.g-order li > span:last-child{grid-column:3}
+  .g-next{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:420px){.top nav select{display:none}}
+@media (max-width:420px){.g-steps.c4{grid-template-columns:minmax(0,1fr)}}
+@media print{.top,.mnav,.skip,.g-next{display:none!important}}
 
-/* ============ impressão A4: uma página por etapa ============ */
-@page{size:A4;margin:0}
-@media print{
-  :root{--t-sm:8.5pt;--t-base:10pt;--t-md:12pt;--t-lg:17pt;--t-xl:28pt;--t-2xl:40pt;--sp-3:10pt;--sp-4:14pt;--sp-5:20pt;--sp-6:30pt;--gap:12pt}
-  html,body{width:210mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .top,.skip,.end,.foot,.chips,.hero .dl{display:none!important}
-  .wrap{padding:0;max-width:none}
-  main>section.wrap{width:210mm;height:297mm;padding:16mm 16mm 14mm;break-after:page;page-break-after:always;overflow:hidden;position:relative;display:flex;flex-direction:column;border-top:0}
-  main>section:last-of-type{break-after:auto}
-  .pr{display:flex;justify-content:space-between;font-size:8pt;color:var(--mute);padding-bottom:6pt;border-bottom:2.5pt solid var(--ink);margin-bottom:16pt}
-  .pr b{color:var(--plum);font-weight:600}
-  .pf{display:flex;position:absolute;left:16mm;right:16mm;bottom:9mm;justify-content:space-between;font-size:7.5pt;color:var(--mute);border:0;padding:0;margin:0}
-  .sec-head{grid-template-columns:1fr;gap:0;margin-bottom:16pt}
-  .num{display:none}
-  .body{margin-left:0}
-  main>section.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:18pt;padding:18mm 16mm;align-items:center}
-  .hero>div{display:flex;flex-direction:column;justify-content:center}
-  .hero figure{order:0;background:none}
-  .hero img{aspect-ratio:auto;max-height:255mm;width:auto;margin-left:auto}
-  .hero h1{font-size:44pt}
-  .hero .lead{font-size:12pt}
-  .two,.cards,.finish,.sws{grid-template-columns:1fr 1fr}
-  .flow{grid-template-columns:repeat(4,1fr)}
-  .tech svg{max-height:42mm;object-fit:cover}
-  #ze .sheet,#pds .sheet{max-width:118mm}
-  #ze .note,#pds .note{margin-top:12pt}
-  .hero .meta{display:block;margin-top:20pt;font-size:8.5pt;color:var(--mute);border:0}
-  .photo{border-radius:8pt}
-  .ring{border-width:2pt}.tag{font-size:8pt}
-  .two{gap:18pt}
-  #preparo .photo{max-height:180mm}
-  #preparo .two{grid-template-columns:.9fr 1.1fr}
-  .sheet{margin-bottom:14pt}
-  .sw{grid-template-columns:28pt 1fr;gap:8pt}
-  .sw i{width:28pt;height:28pt;border-radius:4pt}
-  .sws{gap:9pt 16pt}
-  #ze .sheet,#pds .sheet{margin-inline:auto}
-  #guias .two{grid-template-columns:.85fr 1.15fr}
-  .cards{gap:8pt}.card{padding:12pt}
-  .note{margin-top:16pt;padding:12pt}
-  .order li{padding:5pt 0}
-  .finish{margin-bottom:16pt}
-}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Pular pro conteúdo</a>
-
-<header class="top">
-  <div class="wrap top-in">
-    <a class="name" href="/">Thiago Vitamina</a>
-    <nav aria-label="Etapas">
-      <label class="sr" for="jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ir para a etapa</label>
-      <select id="jump" onchange="if(this.value)location.hash=this.value">
-        <option value="">Ir para a etapa</option>
-        <option value="materiais">01 · Materiais</option>
-        <option value="preparo">02 · Preparo</option>
-        <option value="primer">03 · Primer</option>
-        <option value="tecnicas">04 · Duas técnicas</option>
-        <option value="ze">05 · Zé Pilintra</option>
-        <option value="pds">06 · Pai de santo</option>
-        <option value="guias">07 · Guias</option>
-        <option value="base">08 · Base</option>
-        <option value="verniz">09 · Verniz e montagem</option>
-      </select>
-      <a class="dl" href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M2.5 14h11"/></svg><span>Baixar PDF</span><b class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> A4</b></a>
-    </nav>
-  </div>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
+<header class="wrap top">
+  <a class="name" href="/">Thiago Vitamina</a>
+  <nav aria-label="Guia"><a href="#etapas">Etapas</a><a href="#ze">Cores</a><a href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download>Baixar PDF</a></nav>
+  <button class="plus" type="button" aria-expanded="false" aria-controls="mnav"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
 </header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Menu do guia">
+    <a href="#etapas">Etapas</a>
+    <a href="#ze">Cores</a>
+    <a href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download>PDF</a>
+  </nav>
+  <div class="mnav-foot"><span>Guia de pintura · Estátua Zé Pilintra</span><span>thiagovitamina.com</span></div>
+</div>
 
-<main id="main">
-
-  <section class="wrap hero" aria-labelledby="h-top">
-    <div>
-      <p class="eyebrow">Guia de pintura</p>
-      <h1 id="h-top">Estátua <span>Zé Pilintra</span></h1>
-      <p class="lead">Como preparar, pintar e finalizar a estátua impressa em 3D. Peça de 50 cm em PLA branco, com o Zé Pilintra e o pai de santo sobre a base.</p>
-      <ul class="chips" aria-label="Etapas">
-        <li><a href="#materiais">Materiais</a></li><li><a href="#preparo">Preparo</a></li><li><a href="#primer">Primer</a></li><li><a href="#tecnicas">Técnicas</a></li><li><a href="#ze">Zé Pilintra</a></li><li><a href="#pds">Pai de santo</a></li><li><a href="#guias">Guias</a></li><li><a href="#base">Base</a></li><li><a href="#verniz">Verniz</a></li>
-      </ul>
-      <a class="dl" href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M2.5 14h11"/></svg>Baixar o guia em PDF (A4)</a>
-      <p class="meta pr">Etapas: preparo · primer · técnicas · cores · guias · base · verniz<br>Thiago Vitamina · dez/2026</p>
-    </div>
-    <figure><img src="/exu-do-lodo/img/estatua-frente.webp" width="973" height="1400" alt="Modelo 3D da estátua inteira, de frente: o Zé Pilintra e o pai de santo abraçados sobre a base redonda ornamentada."></figure>
-  </section>
-
-  <section class="wrap sec" id="materiais" aria-labelledby="h-01">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>01</b></div>
-    <div class="sec-head"><span class="num">01</span><div><h2 id="h-01">Materiais</h2><p>Tudo que vai precisar, separado por etapa.</p></div></div>
-    <div class="body cards">
-      <div class="card"><h3>Preparo</h3><ul><li>Lixas 220 e 400</li><li>Massa epóxi (tipo Durepoxi) ou massa acrílica de modelismo</li><li>Super bonder</li><li>Álcool isopropílico e pano</li><li>Estilete para tirar suporte</li></ul></div>
-      <div class="card"><h3>Primer</h3><ul><li>Primer em spray para plástico, cinza ou branco</li><li>Máscara e local ventilado</li></ul></div>
-      <div class="card"><h3>Pintura</h3><ul><li>Tinta acrílica de artesanato ou de modelismo</li><li>Cores: branco, preto, vermelho, marrom, tons de pele, laranja e dourado metálico</li><li>Pincel chato médio para as bases</li><li>Pincéis redondos finos (0 e 00) para detalhes e guias</li><li>Um pincel velho só para pincel seco</li><li>Paleta e copo com água</li></ul></div>
-      <div class="card"><h3>Acabamento</h3><ul><li>Verniz acrílico fosco em spray</li><li>Verniz brilhante para aplicar a pincel</li></ul></div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="preparo" aria-labelledby="h-02">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>02</b></div>
-    <div class="sec-head"><span class="num">02</span><div><h2 id="h-02">Preparo</h2><p>É o que mais faz diferença no acabamento. O PLA brilhante e as emendas aparecem através da tinta se não forem tratados antes.</p></div></div>
-    <div class="body two">
-      <div>
-        <figure class="photo"><img src="/exu-do-lodo/img/impressao.webp" width="900" height="1600" loading="lazy" alt="Busto do pai de santo já impresso em PLA branco, com a emenda entre duas peças marcada no peito."><span class="ring" aria-hidden="true"></span><span class="tag" aria-hidden="true">emenda</span></figure>
-        <p class="cap">A linha marcada é a emenda entre duas peças. É ela que a massa esconde.</p>
-      </div>
-      <ol class="steps">
-        <li><div><h3>Colar</h3><p>Monte cada figura com super bonder nos pinos, de baixo para cima. A base fica separada.</p></div></li>
-        <li><div><h3>Preencher emendas</h3><p>Massa epóxi ou acrílica nas frestas. Depois de seca, lixe rente.</p></div></li>
-        <li><div><h3>Lixar</h3><p>220 nas marcas de suporte e camadas grossas. 400 em tudo para tirar o brilho do PLA, senão o primer não segura.</p></div></li>
-        <li><div><h3>Limpar</h3><p>Pano úmido ou álcool isopropílico para tirar o pó.</p></div></li>
-      </ol>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="primer" aria-labelledby="h-03">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>03</b></div>
-    <div class="sec-head"><span class="num">03</span><div><h2 id="h-03">Primer</h2><p>O primer faz a tinta aderir no plástico e revela as falhas que sobraram. Corrija antes de pintar.</p></div></div>
-    <div class="body">
-      <ol class="flow">
-        <li><b>01</b><strong>Demão 1</strong><span>Leve, a 25 cm, em movimentos contínuos</span></li>
-        <li><b>02</b><strong>Secar</strong><span>30 minutos ou conforme a lata</span></li>
-        <li><b>03</b><strong>Demão 2</strong><span>Leve, cobrindo o que faltou</span></li>
-        <li><b>04</b><strong>Conferir</strong><span>Procurar emendas e camadas marcadas</span></li>
-      </ol>
-      <ol class="steps">
-        <li><div><h3>Cor do primer</h3><p>Cinza mostra melhor os defeitos. Branco ajuda a roupa branca do Zé a ficar mais limpa.</p></div></li>
-        <li><div><h3>Onde aplicar</h3><p>Local ventilado, com máscara. Peça apoiada num suporte para girar sem tocar.</p></div></li>
-        <li><div><h3>Se aparecer falha</h3><p>Mais massa, lixa 400 e primer só naquele ponto.</p></div></li>
-      </ol>
-      <div class="note"><b>Dica</b>Primer grosso apaga o relevo da renda e do bordado. Sempre duas demãos leves em vez de uma pesada.</div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="tecnicas" aria-labelledby="h-04">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>04</b></div>
-    <div class="sec-head"><span class="num">04</span><div><h2 id="h-04">Duas técnicas</h2><p>Quase todo o acabamento vem de duas técnicas simples, que usam o relevo da escultura a seu favor.</p></div></div>
-    <div class="body">
-      <div class="two">
-        <div class="tech">
-          <svg viewBox="0 0 380 181" role="img" aria-label="Corte do relevo: a tinta diluída se acumula nos vãos."><rect width="380" height="181" fill="#FAF8F4"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6V181H0V108.6Z" fill="#E6E0D4"/><path opacity=".75" d="M95.9048 96.835C108.571 104.98 119.429 107.695 126.667 107.695C133.905 107.695 144.762 104.98 157.429 96.835L153.81 109.505H99.5238L95.9048 96.835ZM222.571 96.835C235.238 104.98 246.095 107.695 253.333 107.695C260.571 107.695 271.429 104.98 284.095 96.835L280.476 109.505H226.19L222.571 96.835ZM0 96.835C7.2381 104.98 12.6667 107.695 0 109.505V96.835ZM380 96.835C372.762 104.98 367.333 107.695 380 109.505V96.835Z" fill="#5E5446"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6" stroke-width="2" stroke="#151515" fill="none"/></svg>
-          <div><h3>Aguada</h3><p class="sub">Escurece os vãos</p></div>
-          <p>Tinta escura bem diluída em água (1 de tinta para 4 de água). Passe por cima do relevo e deixe escorrer para os vãos. Se manchar o alto, tire com pincel limpo e seco.</p>
-        </div>
-        <div class="tech">
-          <svg viewBox="0 0 380 181" role="img" aria-label="Corte do relevo preto: o dourado pega só nas partes altas."><rect width="380" height="181" fill="#FAF8F4"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6V181H0V108.6Z" fill="#151515"/><path d="M45.2383 59.73C52.4764 52.49 74.1907 52.49 81.4288 59.73M171.905 59.73C179.143 52.49 200.857 52.49 208.095 59.73M298.572 59.73C305.81 52.49 327.524 52.49 334.762 59.73" stroke-width="8" stroke-linecap="round" stroke="#E8CB72" fill="none"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6" stroke-width="2" stroke="#151515" fill="none"/></svg>
-          <div><h3>Pincel seco</h3><p class="sub">Ilumina o relevo</p></div>
-          <p>Molhe o pincel, tire quase toda a tinta no papel e esfregue de leve por cima. Só as partes altas pegam cor. É assim que o dourado do bordado aparece.</p>
-        </div>
-      </div>
-      <div class="note"><b>Ordem que sempre funciona</b>Cor de base → aguada nos vãos → pincel seco nas partes altas → detalhes finos com pincel 00.</div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="ze" aria-labelledby="h-05">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>05</b></div>
-    <div class="sec-head"><span class="num">05</span><div><h2 id="h-05">Zé Pilintra</h2><p>Roupa toda branca com renda, chapéu panamá com fita vermelha, pele escura com barba.</p></div></div>
-    <div class="body">
-      <figure class="sheet"><img src="/exu-do-lodo/img/ze-pilintra.webp" width="1400" height="1400" loading="lazy" alt="Ficha aprovada do Zé Pilintra em quatro vistas: frente, costas e dois perfis, de terno branco e chapéu panamá com fita vermelha."></figure>
-      <ul class="sws">
-        <li class="sw"><i style="background:#EFEBE3"></i><div><b>Branco gelo <code>#EFEBE3</code></b><span>Base da roupa, calça e chapéu</span></div></li>
-        <li class="sw"><i style="background:#A89F90"></i><div><b>Cinza-bege <code>#A89F90</code></b><span>Aguada nos vãos da renda e das dobras</span></div></li>
-        <li class="sw"><i style="background:#FFFFFF"></i><div><b>Branco puro <code>#FFFFFF</code></b><span>Pincel seco no relevo da renda</span></div></li>
-        <li class="sw"><i style="background:#B11E2B"></i><div><b>Vermelho <code>#B11E2B</code></b><span>Fita do chapéu</span></div></li>
-        <li class="sw"><i style="background:#6E4431"></i><div><b>Pele <code>#6E4431</code></b><span>Base do rosto, mãos e pés</span></div></li>
-        <li class="sw"><i style="background:#3B2318"></i><div><b>Sombra da pele <code>#3B2318</code></b><span>Aguada em olhos, pescoço e dedos</span></div></li>
-        <li class="sw"><i style="background:#956249"></i><div><b>Luz da pele <code>#956249</code></b><span>Nariz, maçãs do rosto e nós dos dedos</span></div></li>
-      </ul>
-      <div class="note"><b>Como fazer</b>Não use branco puro como base: ele fica chapado e esconde a renda. O branco gelo com aguada nos vãos e branco puro só no alto do relevo é o que faz a renda aparecer.</div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="pds" aria-labelledby="h-06">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>06</b></div>
-    <div class="sec-head"><span class="num">06</span><div><h2 id="h-06">Pai de santo</h2><p>Roupa preta de cetim com bordado dourado, cartola preta com emblema, copo de bebida na mão.</p></div></div>
-    <div class="body">
-      <figure class="sheet"><img src="/exu-do-lodo/img/pai-de-santo.webp" width="1400" height="1400" loading="lazy" alt="Ficha aprovada do pai de santo em quatro vistas, de roupa preta com bordado dourado, cartola e copo na mão."></figure>
-      <ul class="sws">
-        <li class="sw"><i style="background:#151515"></i><div><b>Preto <code>#151515</code></b><span>Base da roupa, calça e cartola</span></div></li>
-        <li class="sw"><i style="background:#C8A046"></i><div><b>Dourado metálico <code>#C8A046</code></b><span>Pincel seco no bordado, emblema e barras</span></div></li>
-        <li class="sw"><i style="background:#E8CB72"></i><div><b>Dourado claro <code>#E8CB72</code></b><span>Toque final só nos pontos mais altos</span></div></li>
-        <li class="sw"><i style="background:#D8A58A"></i><div><b>Pele <code>#D8A58A</code></b><span>Base do rosto e das mãos</span></div></li>
-        <li class="sw"><i style="background:#A5684F"></i><div><b>Sombra da pele <code>#A5684F</code></b><span>Aguada nas dobras do rosto e do pescoço</span></div></li>
-        <li class="sw"><i style="background:#8E8A85"></i><div><b>Grisalho <code>#8E8A85</code></b><span>Cabelo nas laterais</span></div></li>
-        <li class="sw"><i style="background:#C4862B"></i><div><b>Âmbar <code>#C4862B</code></b><span>Bebida no copo, com verniz brilhante por cima</span></div></li>
-      </ul>
-      <div class="note"><b>Como fazer</b>O bordado já está em relevo. Pinte tudo de preto primeiro e passe o dourado quase seco por cima: ele pega só no desenho, sem precisar de pincel fino.</div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="guias" aria-labelledby="h-07">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>07</b></div>
-    <div class="sec-head"><span class="num">07</span><div><h2 id="h-07">Guias</h2><p>As contas estão esculpidas uma a uma. Pinte conta por conta com pincel 00, começando pela cor mais clara.</p></div></div>
-    <div class="body two">
-      <figure class="photo"><img src="/exu-do-lodo/img/guias.webp" width="960" height="1280" loading="lazy" alt="Foto do evento com o Zé Pilintra e o pai de santo, mostrando as guias de cada um."></figure>
-      <div>
-        <h3 class="subhead">Guia do Zé Pilintra</h3>
-        <ul class="sws" style="grid-template-columns:1fr">
-          <li class="sw"><i style="background:#B11E2B"></i><div><b>Vermelho <code>#B11E2B</code></b><span>Seções da guia</span></div></li>
-          <li class="sw"><i style="background:#F4F1EA"></i><div><b>Branco <code>#F4F1EA</code></b><span>Seções da guia</span></div></li>
-          <li class="sw"><i style="background:#141414"></i><div><b>Preto <code>#141414</code></b><span>Seções e alça de baixo</span></div></li>
-        </ul>
-        <h3 class="subhead">Guias do pai de santo</h3>
-        <ul class="sws" style="grid-template-columns:1fr">
-          <li class="sw"><i style="background:#141414"></i><div><b>Preto <code>#141414</code></b><span>Contas principais</span></div></li>
-          <li class="sw"><i style="background:#F4F1EA"></i><div><b>Branco <code>#F4F1EA</code></b><span>Contas intercaladas</span></div></li>
-        </ul>
-        <div class="note"><b>Antes de pintar</b>Confirme a ordem real das cores com a foto de perto das guias. Na foto do evento a guia do Zé é trançada em seções; na escultura as contas são redondas, então a sequência de cores é o que dá a leitura.</div>
-      </div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="base" aria-labelledby="h-08">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>08</b></div>
-    <div class="sec-head"><span class="num">08</span><div><h2 id="h-08">Base</h2><p>Preta com os ornamentos e as molduras em dourado, igual à referência aprovada.</p></div></div>
-    <div class="body">
-      <figure class="photo" style="margin-bottom:var(--sp-5)"><img src="/exu-do-lodo/img/base.webp" width="1110" height="500" loading="lazy" alt="Referência aprovada da base: redonda, preta, com arabescos e molduras douradas."></figure>
-      <div class="two">
-        <ol class="steps">
-          <li><div><h3>Preto em tudo</h3><p>Duas demãos de preto, inclusive no topo onde ficam os pés.</p></div></li>
-          <li><div><h3>Dourado de pincel seco</h3><p>Nos arabescos, na flor-de-lis central e nas molduras de cima e de baixo.</p></div></li>
-          <li><div><h3>Topo</h3><p>Deixe o topo preto. Ele some sob as figuras e realça os pés.</p></div></li>
-        </ol>
-        <ul class="sws" style="grid-template-columns:1fr">
-          <li class="sw"><i style="background:#151515"></i><div><b>Preto <code>#151515</code></b><span>Base inteira</span></div></li>
-          <li class="sw"><i style="background:#C8A046"></i><div><b>Dourado metálico <code>#C8A046</code></b><span>Ornamentos e molduras</span></div></li>
-        </ul>
-      </div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <section class="wrap sec" id="verniz" aria-labelledby="h-09">
-    <div class="pr"><span>Guia de pintura · Estátua Zé Pilintra</span><b>09</b></div>
-    <div class="sec-head"><span class="num">09</span><div><h2 id="h-09">Verniz e montagem final</h2><p>O contraste entre fosco e brilho é o que dá cara de estátua de coleção.</p></div></div>
-    <div class="body">
-      <div class="finish">
-        <div><h3>Fosco</h3><p class="sub">Spray na peça inteira</p><p>Protege a pintura e tira o aspecto de plástico. Duas demãos leves.</p></div>
-        <div><h3>Brilhante</h3><p class="sub">A pincel, só em alguns pontos</p><p>Cartola preta, cetim da roupa do pai de santo, bebida no copo e contas das guias.</p></div>
-      </div>
-      <h3 class="subhead">Ordem do trabalho</h3>
-      <ol class="order">
-        <li>Montar cada figura com cola e pinos</li>
-        <li>Massa nas emendas e lixa</li>
-        <li>Primer</li>
-        <li>Pintar cada figura já montada</li>
-        <li>Pintar a base separada</li>
-        <li>Verniz fosco, depois o brilhante</li>
-        <li>Colar as figuras na base com os pinos dos pés</li>
-      </ol>
-      <div class="note"><b>Por que nessa ordem</b>Pintando as figuras e a base separadas fica muito mais fácil alcançar tudo com o pincel. A colagem final esconde qualquer marca de manuseio.</div>
-    </div>
-    <div class="pr pf"><span>thiagovitamina.com/exu-do-lodo</span><span>Thiago Vitamina · dez/2026</span></div>
-  </section>
-
-  <div class="wrap end">
-    <p>Boa pintura.</p>
-    <a class="dl" href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M2.5 14h11"/></svg>Baixar o guia em PDF (A4)</a>
+<main id="main" tabindex="-1">
+<section class="wrap g-hero" aria-labelledby="h-top">
+  <div class="g-hero-t">
+    <p class="label">Guia de pintura</p>
+    <h1 id="h-top">Estátua Zé Pilintra</h1>
+    <p class="g-lead">Como preparar, pintar e finalizar a estátua impressa em 3D, passo a passo, com as cores de cada parte.</p>
+    <dl class="g-meta">
+      <div><dt>Peça</dt><dd>50 cm, PLA branco</dd></div>
+      <div><dt>Figuras</dt><dd>Zé Pilintra e pai de santo, sobre a base</dd></div>
+      <div><dt>Etapas</dt><dd>9, do preparo ao verniz</dd></div>
+    </dl>
+    <a class="btn-ink" href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download><span>Baixar o guia em PDF</span><span class="dl-i" aria-hidden="true"></span><span class="sr"> (A4, 10 páginas)</span></a>
   </div>
+  <figure class="g-hero-f"><img src="/exu-do-lodo/img/estatua-frente.webp" width="973" height="1400" alt="Modelo 3D da estátua inteira, de frente: o Zé Pilintra e o pai de santo abraçados sobre a base redonda ornamentada."></figure>
+</section>
 
+<section class="wrap g-sec" id="etapas" aria-labelledby="h-etapas">
+  <div class="g-head"><h2 id="h-etapas">Etapas</h2><p class="g-intro">Nove etapas, na ordem em que o trabalho acontece. Toque numa delas para ir direto.</p></div>
+  <ol class="g-index"><li><a href="#materiais"><span class="g-i-n">01</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16v12H4z"/><path d="M9 8V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V8M4 13h16"/></svg><span class="g-i-t">Materiais</span><span class="g-i-d">O que comprar antes de começar</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#preparo"><span class="g-i-n">02</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="1.5"/><path d="M5.5 19.5h2M11 19.5h2M16.5 19.5h2"/><path d="M3 4.5h18M6 2.5l-3 2 3 2M18 2.5l3 2-3 2"/></svg><span class="g-i-t">Preparo</span><span class="g-i-d">Colar, preencher emendas, lixar e limpar</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#primer"><span class="g-i-n">03</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V6h5v3M13 7h2"/><path d="M18.5 4.5h.01M21 7h.01M18.5 9.5h.01M21 2h.01" stroke-width="2.6"/></svg><span class="g-i-t">Primer</span><span class="g-i-d">Duas demãos leves e conferir</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#tecnicas"><span class="g-i-n">04</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><span class="g-i-t">Duas técnicas</span><span class="g-i-d">Aguada e pincel seco</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#ze"><span class="g-i-n">05</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 16c0 1.6 4.3 3 9.5 3s9.5-1.4 9.5-3"/><path d="M6 16c0-4.5.8-8.5 6-8.5s6 4 6 8.5"/><path d="M6.2 13.2h11.6"/></svg><span class="g-i-t">Zé Pilintra</span><span class="g-i-d">Cores da roupa branca e da pele</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#pds"><span class="g-i-n">06</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3.5h9V15h-9z"/><path d="M3 17.3c0 1 4 2.2 9 2.2s9-1.2 9-2.2-4-2.3-9-2.3-9 1.3-9 2.3z"/><path d="M7.5 12h9"/></svg><span class="g-i-t">Pai de santo</span><span class="g-i-d">Preto, dourado e pele</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#guias"><span class="g-i-n">07</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="4.5" cy="4" r="1.15"/><circle cx="5.2" cy="8" r="1.15"/><circle cx="7" cy="11.6" r="1.15"/><circle cx="9.4" cy="14.2" r="1.15"/><circle cx="12" cy="15.2" r="1.15"/><circle cx="14.6" cy="14.2" r="1.15"/><circle cx="17" cy="11.6" r="1.15"/><circle cx="18.8" cy="8" r="1.15"/><circle cx="19.5" cy="4" r="1.15"/><path d="M12 16.6V21"/></svg><span class="g-i-t">Guias</span><span class="g-i-d">Conta por conta, com pincel 00</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#base"><span class="g-i-n">08</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v9.5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="g-i-t">Base</span><span class="g-i-d">Preto com dourado nos ornamentos</span><span class="arw" aria-hidden="true"></span></a></li><li><a href="#verniz"><span class="g-i-n">09</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M19 15v5M16.5 17.5h5"/></svg><span class="g-i-t">Verniz e montagem</span><span class="g-i-d">Fosco, brilho e a ordem do trabalho</span><span class="arw" aria-hidden="true"></span></a></li></ol>
+</section>
+
+<section class="wrap g-sec" id="materiais" aria-labelledby="h-materiais"><div class="g-head"><p class="g-num">01</p><h2 id="h-materiais">Materiais</h2><p class="g-intro">Tudo que vai precisar, separado por etapa.</p></div><div class="g-cards"><div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="1.5"/><path d="M5.5 19.5h2M11 19.5h2M16.5 19.5h2"/><path d="M3 4.5h18M6 2.5l-3 2 3 2M18 2.5l3 2-3 2"/></svg><h3>Preparo</h3><ul><li>Lixas 220 e 400</li><li>Massa epóxi (tipo Durepoxi) ou massa acrílica de modelismo</li><li>Super bonder</li><li>Álcool isopropílico e pano</li><li>Estilete para tirar suporte</li></ul></div><div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V6h5v3M13 7h2"/><path d="M18.5 4.5h.01M21 7h.01M18.5 9.5h.01M21 2h.01" stroke-width="2.6"/></svg><h3>Primer</h3><ul><li>Primer em spray para plástico, cinza ou branco</li><li>Máscara e local ventilado</li></ul></div><div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><h3>Pintura</h3><ul><li>Tinta acrílica de artesanato ou de modelismo</li><li>Cores: branco, preto, vermelho, marrom, tons de pele, laranja e dourado metálico</li><li>Pincel chato médio para as bases</li><li>Pincéis redondos finos (0 e 00) para detalhes e guias</li><li>Um pincel velho só para pincel seco</li><li>Paleta e copo com água</li></ul></div><div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M19 15v5M16.5 17.5h5"/></svg><h3>Acabamento</h3><ul><li>Verniz acrílico fosco em spray</li><li>Verniz brilhante para aplicar a pincel</li></ul></div></div></section><section class="wrap g-sec" id="preparo" aria-labelledby="h-preparo"><div class="g-head"><p class="g-num">02</p><h2 id="h-preparo">Preparo</h2><p class="g-intro">É o que mais faz diferença no acabamento. O PLA brilhante e as emendas aparecem através da tinta se não forem tratados antes.</p></div><div class="g-split">
+<figure class="g-photo"><div class="g-mark"><img src="/exu-do-lodo/img/impressao.webp" width="900" height="1600" loading="lazy" alt="Busto do pai de santo já impresso em PLA branco, com a emenda entre duas peças marcada no peito."><span class="ring" aria-hidden="true"></span><span class="tag" aria-hidden="true">emenda</span></div>
+<figcaption>A linha marcada é a emenda entre duas peças. É ela que a massa esconde.</figcaption></figure>
+<ol class="g-steps c1"><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V6h4v3M12 6V3"/><path d="M12 12.8c-1.3 1.6-2 2.6-2 3.5a2 2 0 0 0 4 0c0-.9-.7-1.9-2-3.5z"/></svg><h3>Colar</h3><p>Monte cada figura com super bonder nos pinos, de baixo para cima. A base fica separada.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10.25" y="2.5" width="3.5" height="7" rx="1.5"/><path d="M11 9.5v2M13 9.5v2"/><path d="M6.5 11.5h11l1 9h-13z"/><path d="M9 17h6"/></svg><h3>Preencher emendas</h3><p>Massa epóxi ou acrílica nas frestas. Depois de seca, lixe rente.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="9" width="18" height="7" rx="1.5"/><path d="M5.5 19.5h2M11 19.5h2M16.5 19.5h2"/><path d="M3 4.5h18M6 2.5l-3 2 3 2M18 2.5l3 2-3 2"/></svg><h3>Lixar</h3><p>220 nas marcas de suporte e camadas grossas. 400 em tudo para tirar o brilho do PLA, senão o primer não segura.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15c3-2 5 2 9 0s6 2 9 0v5H3z"/><path d="M12 3v5M9.5 5.5h5M18.5 6.5v3M17 8h3"/></svg><h3>Limpar</h3><p>Pano úmido ou álcool isopropílico para tirar o pó.</p></li></ol>
+</div></section><section class="wrap g-sec" id="primer" aria-labelledby="h-primer"><div class="g-head"><p class="g-num">03</p><h2 id="h-primer">Primer</h2><p class="g-intro">O primer faz a tinta aderir no plástico e revela as falhas que sobraram. Corrija antes de pintar.</p></div><ol class="g-steps c4"><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V6h5v3M13 7h2"/><path d="M18.5 4.5h.01M21 7h.01M18.5 9.5h.01M21 2h.01" stroke-width="2.6"/></svg><h3>Demão 1</h3><p>Leve, a 25 cm, em movimentos contínuos.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3>Secar</h3><p>30 minutos ou conforme a lata.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V6h5v3M13 7h2"/><path d="M18.5 4.5h.01M21 7h.01M18.5 9.5h.01M21 2h.01" stroke-width="2.6"/></svg><h3>Demão 2</h3><p>Leve, cobrindo o que faltou.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><h3>Conferir</h3><p>Procure emendas e camadas marcadas.</p></li></ol><ol class="g-steps c3"><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.5 0-.5-.3-.9-.3-1.4 0-.8.6-1.4 1.4-1.4H17a4 4 0 0 0 4-4c0-5.4-4-9.7-9-9.7z"/><path d="M7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg><h3>Cor do primer</h3><p>Cinza mostra melhor os defeitos. Branco ajuda a roupa branca do Zé a ficar mais limpa.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9c3-1 5-2 8-2s5 1 8 2v3c0 4-4 7-8 7s-8-3-8-7z"/><path d="M4 10H2M20 10h2M8.5 12h7M9.5 15h5"/></svg><h3>Onde aplicar</h3><p>Local ventilado, com máscara. Peça apoiada num suporte para girar sem tocar.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v4M12 16.6h.01"/></svg><h3>Se aparecer falha</h3><p>Mais massa, lixa 400 e primer só naquele ponto.</p></li></ol><aside class="g-note"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div><h3>Dica</h3><p>Primer grosso apaga o relevo da renda e do bordado. Sempre duas demãos leves em vez de uma pesada.</p></div></aside></section><section class="wrap g-sec" id="tecnicas" aria-labelledby="h-tecnicas"><div class="g-head"><p class="g-num">04</p><h2 id="h-tecnicas">Duas técnicas</h2><p class="g-intro">Quase todo o acabamento vem de duas técnicas simples, que usam o relevo da escultura a seu favor.</p></div><div class="g-tech">
+<div><figure><svg viewBox="0 0 380 181" role="img" aria-label="Relevo em corte: a tinta diluída escorre e se acumula nos vãos."><rect width="380" height="181" fill="#FAF8F4"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6V181H0V108.6Z" fill="#E6E0D4"/><path opacity=".75" d="M95.9048 96.835C108.571 104.98 119.429 107.695 126.667 107.695C133.905 107.695 144.762 104.98 157.429 96.835L153.81 109.505H99.5238L95.9048 96.835ZM222.571 96.835C235.238 104.98 246.095 107.695 253.333 107.695C260.571 107.695 271.429 104.98 284.095 96.835L280.476 109.505H226.19L222.571 96.835ZM0 96.835C7.2381 104.98 12.6667 107.695 0 109.505V96.835ZM380 96.835C372.762 104.98 367.333 107.695 380 109.505V96.835Z" fill="#5E5446"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6" stroke-width="2" stroke="#151515" fill="none"/></svg></figure><div class="g-tt"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-1.9-1-3.6-2.8-5.1S12.4 6.2 12 3.5c-.4 2.7-1.9 4.9-3.7 6.4S5.5 13.1 5.5 15a6.5 6.5 0 0 0 6.5 6.5z"/></svg><div><h3>Aguada</h3><p class="g-sub">Escurece os vãos</p></div></div><p>Tinta escura bem diluída em água (1 de tinta para 4 de água). Passe por cima do relevo e deixe escorrer para os vãos. Se manchar o alto, tire com pincel limpo e seco.</p></div>
+<div><figure><svg viewBox="0 0 380 181" role="img" aria-label="Relevo preto em corte: o dourado pega só nas partes altas."><rect width="380" height="181" fill="#FAF8F4"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6V181H0V108.6Z" fill="#151515"/><path d="M45.2383 59.73C52.4764 52.49 74.1907 52.49 81.4288 59.73M171.905 59.73C179.143 52.49 200.857 52.49 208.095 59.73M298.572 59.73C305.81 52.49 327.524 52.49 334.762 59.73" stroke-width="8" stroke-linecap="round" stroke="#E8CB72" fill="none"/><path d="M0 108.6C27.1429 108.6 36.1905 54.3 63.3333 54.3C90.4762 54.3 99.5238 108.6 126.667 108.6C153.81 108.6 162.857 54.3 190 54.3C217.143 54.3 226.19 108.6 253.333 108.6C280.476 108.6 289.524 54.3 316.667 54.3C343.81 54.3 352.857 108.6 380 108.6" stroke-width="2" stroke="#151515" fill="none"/></svg></figure><div class="g-tt"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><div><h3>Pincel seco</h3><p class="g-sub">Ilumina o relevo</p></div></div><p>Molhe o pincel, tire quase toda a tinta no papel e esfregue de leve por cima. Só as partes altas pegam cor. É assim que o dourado do bordado aparece.</p></div>
+</div>
+<div class="g-flow" role="group" aria-label="Ordem que sempre funciona">
+<p class="g-flow-t">Ordem que sempre funciona</p>
+<ol><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.5 0-.5-.3-.9-.3-1.4 0-.8.6-1.4 1.4-1.4H17a4 4 0 0 0 4-4c0-5.4-4-9.7-9-9.7z"/><path d="M7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01" stroke-width="2.8"/></svg><span>Cor de base</span></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-1.9-1-3.6-2.8-5.1S12.4 6.2 12 3.5c-.4 2.7-1.9 4.9-3.7 6.4S5.5 13.1 5.5 15a6.5 6.5 0 0 0 6.5 6.5z"/></svg><span>Aguada nos vãos</span></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><span>Pincel seco nas partes altas</span></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><span>Detalhes finos com pincel 00</span></li></ol>
+</div></section><section class="wrap g-sec" id="ze" aria-labelledby="h-ze"><div class="g-head"><p class="g-num">05</p><h2 id="h-ze">Zé Pilintra</h2><p class="g-intro">Roupa toda branca com renda, chapéu panamá com fita vermelha, pele escura com barba.</p></div><div class="g-split g-color">
+<figure class="g-ficha"><img src="/exu-do-lodo/img/ze-pilintra.webp" width="1400" height="1400" loading="lazy" alt="Ficha aprovada do Zé Pilintra em quatro vistas, de roupa branca e chapéu panamá com fita vermelha."></figure>
+<div><ul class="g-sws"><li><i style="background:#EFEBE3"></i><div><b>Branco gelo</b><span class="g-hex">#EFEBE3</span><p>Base da roupa, calça e chapéu</p></div></li><li><i style="background:#A89F90"></i><div><b>Cinza-bege</b><span class="g-hex">#A89F90</span><p>Aguada nos vãos da renda e das dobras</p></div></li><li><i style="background:#FFFFFF"></i><div><b>Branco puro</b><span class="g-hex">#FFFFFF</span><p>Pincel seco no relevo da renda</p></div></li><li><i style="background:#B11E2B"></i><div><b>Vermelho</b><span class="g-hex">#B11E2B</span><p>Fita do chapéu</p></div></li><li><i style="background:#6E4431"></i><div><b>Pele</b><span class="g-hex">#6E4431</span><p>Base do rosto, mãos e pés</p></div></li><li><i style="background:#3B2318"></i><div><b>Sombra da pele</b><span class="g-hex">#3B2318</span><p>Aguada em olhos, pescoço e dedos</p></div></li><li><i style="background:#956249"></i><div><b>Luz da pele</b><span class="g-hex">#956249</span><p>Nariz, maçãs do rosto e nós dos dedos</p></div></li></ul>
+<aside class="g-note"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div><h3>Como fazer</h3><p>Não use branco puro como base: ele fica chapado e esconde a renda. O branco gelo com aguada nos vãos e branco puro só no alto do relevo é o que faz a renda aparecer.</p></div></aside></div>
+</div></section><section class="wrap g-sec" id="pds" aria-labelledby="h-pds"><div class="g-head"><p class="g-num">06</p><h2 id="h-pds">Pai de santo</h2><p class="g-intro">Roupa preta de cetim com bordado dourado, cartola preta com emblema, copo de bebida na mão.</p></div><div class="g-split g-color">
+<figure class="g-ficha"><img src="/exu-do-lodo/img/pai-de-santo.webp" width="1400" height="1400" loading="lazy" alt="Ficha aprovada do pai de santo em quatro vistas, de roupa preta com bordado dourado, cartola e copo na mão."></figure>
+<div><ul class="g-sws"><li><i style="background:#151515"></i><div><b>Preto</b><span class="g-hex">#151515</span><p>Base da roupa, calça e cartola</p></div></li><li><i style="background:#C8A046"></i><div><b>Dourado metálico</b><span class="g-hex">#C8A046</span><p>Pincel seco no bordado, emblema e barras</p></div></li><li><i style="background:#E8CB72"></i><div><b>Dourado claro</b><span class="g-hex">#E8CB72</span><p>Toque final só nos pontos mais altos</p></div></li><li><i style="background:#D8A58A"></i><div><b>Pele</b><span class="g-hex">#D8A58A</span><p>Base do rosto e das mãos</p></div></li><li><i style="background:#A5684F"></i><div><b>Sombra da pele</b><span class="g-hex">#A5684F</span><p>Aguada nas dobras do rosto e do pescoço</p></div></li><li><i style="background:#8E8A85"></i><div><b>Grisalho</b><span class="g-hex">#8E8A85</span><p>Cabelo nas laterais</p></div></li><li><i style="background:#C4862B"></i><div><b>Âmbar</b><span class="g-hex">#C4862B</span><p>Bebida no copo, com verniz brilhante por cima</p></div></li></ul>
+<aside class="g-note"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div><h3>Como fazer</h3><p>O bordado já está em relevo. Pinte tudo de preto primeiro e passe o dourado quase seco por cima: ele pega só no desenho, sem precisar de pincel fino.</p></div></aside></div>
+</div></section><section class="wrap g-sec" id="guias" aria-labelledby="h-guias"><div class="g-head"><p class="g-num">07</p><h2 id="h-guias">Guias</h2><p class="g-intro">As contas estão esculpidas uma a uma. Pinte conta por conta com pincel 00, começando pela cor mais clara.</p></div><div class="g-split g-guias">
+<figure class="g-photo"><img src="/exu-do-lodo/img/guias.webp" width="960" height="1280" loading="lazy" alt="Foto do evento com o Zé Pilintra e o pai de santo, mostrando as guias de cada um."></figure>
+<div><h3 class="g-h3"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 16c0 1.6 4.3 3 9.5 3s9.5-1.4 9.5-3"/><path d="M6 16c0-4.5.8-8.5 6-8.5s6 4 6 8.5"/><path d="M6.2 13.2h11.6"/></svg>Guia do Zé Pilintra</h3><ul class="g-sws"><li><i style="background:#B11E2B"></i><div><b>Vermelho</b><span class="g-hex">#B11E2B</span><p>Seções da guia</p></div></li><li><i style="background:#F4F1EA"></i><div><b>Branco</b><span class="g-hex">#F4F1EA</span><p>Seções da guia</p></div></li><li><i style="background:#141414"></i><div><b>Preto</b><span class="g-hex">#141414</span><p>Seções e alça de baixo</p></div></li></ul>
+<h3 class="g-h3"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 3.5h9V15h-9z"/><path d="M3 17.3c0 1 4 2.2 9 2.2s9-1.2 9-2.2-4-2.3-9-2.3-9 1.3-9 2.3z"/><path d="M7.5 12h9"/></svg>Guias do pai de santo</h3><ul class="g-sws"><li><i style="background:#141414"></i><div><b>Preto</b><span class="g-hex">#141414</span><p>Contas principais</p></div></li><li><i style="background:#F4F1EA"></i><div><b>Branco</b><span class="g-hex">#F4F1EA</span><p>Contas intercaladas</p></div></li></ul>
+<aside class="g-note"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><div><h3>Antes de pintar</h3><p>Confirme a ordem real das cores com a foto de perto das guias. Na foto do evento a guia do Zé é trançada em seções; na escultura as contas são redondas, então a sequência de cores é o que dá a leitura.</p></div></aside></div>
+</div></section><section class="wrap g-sec" id="base" aria-labelledby="h-base"><div class="g-head"><p class="g-num">08</p><h2 id="h-base">Base</h2><p class="g-intro">Preta com os ornamentos e as molduras em dourado, igual à referência aprovada.</p></div><figure class="g-wide"><img src="/exu-do-lodo/img/base.webp" width="1110" height="500" loading="lazy" alt="Referência aprovada da base: redonda, preta, com arabescos e molduras douradas."></figure>
+<div class="g-split">
+<ol class="g-steps c1"><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><h3>Preto em tudo</h3><p>Duas demãos de preto, inclusive no topo onde ficam os pés.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M19 15v5M16.5 17.5h5"/></svg><h3>Dourado de pincel seco</h3><p>Nos arabescos, na flor-de-lis central e nas molduras de cima e de baixo.</p></li><li><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v9.5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Topo</h3><p>Deixe o topo preto. Ele some sob as figuras e realça os pés.</p></li></ol>
+<div><ul class="g-sws"><li><i style="background:#151515"></i><div><b>Preto</b><span class="g-hex">#151515</span><p>Base inteira</p></div></li><li><i style="background:#C8A046"></i><div><b>Dourado metálico</b><span class="g-hex">#C8A046</span><p>Ornamentos e molduras</p></div></li></ul></div>
+</div></section><section class="wrap g-sec" id="verniz" aria-labelledby="h-verniz"><div class="g-head"><p class="g-num">09</p><h2 id="h-verniz">Verniz e montagem final</h2><p class="g-intro">O contraste entre fosco e brilho é o que dá cara de estátua de coleção.</p></div><div class="g-cards c2">
+<div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16" stroke-dasharray="1.5 2.5"/></svg><h3>Fosco</h3><p class="g-sub">Spray na peça inteira</p><p>Protege a pintura e tira o aspecto de plástico. Duas demãos leves.</p></div>
+<div class="g-card"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M19 15v5M16.5 17.5h5"/></svg><h3>Brilhante</h3><p class="g-sub">A pincel, só em alguns pontos</p><p>Cartola preta, cetim da roupa do pai de santo, bebida no copo e contas das guias.</p></div>
+</div>
+<h3 class="g-h3 g-ord-t"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 6h11M9.5 12h11M9.5 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.8"/></svg>Ordem do trabalho</h3>
+<ol class="g-order"><li><span class="g-o-n">01</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="13" width="16" height="7" rx="1.5"/><rect x="6.5" y="3.5" width="11" height="6" rx="1.5"/><path d="M9.5 9.5v3.5M14.5 9.5v3.5"/></svg><span>Montar cada figura com cola e pinos</span></li><li><span class="g-o-n">02</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10.25" y="2.5" width="3.5" height="7" rx="1.5"/><path d="M11 9.5v2M13 9.5v2"/><path d="M6.5 11.5h11l1 9h-13z"/><path d="M9 17h6"/></svg><span>Massa nas emendas e lixa</span></li><li><span class="g-o-n">03</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V6h5v3M13 7h2"/><path d="M18.5 4.5h.01M21 7h.01M18.5 9.5h.01M21 2h.01" stroke-width="2.6"/></svg><span>Primer</span></li><li><span class="g-o-n">04</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 3.5l-8 8"/><path d="M10 10.5l3.5 3.5"/><path d="M11.8 12.2c-1.6-1.6-4.2-1.6-5.5.4-1 1.6-.4 3.2-1.4 4.6-.6.9-1.6 1.6-2.4 2.3 3.6.5 6.8 0 8.6-1.8 1.8-1.8 2.3-3.9.7-5.5z"/></svg><span>Pintar cada figura já montada</span></li><li><span class="g-o-n">05</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v9.5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Pintar a base separada</span></li><li><span class="g-o-n">06</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3l1.7 5.3L18 10l-5.3 1.7L11 17l-1.7-5.3L4 10l5.3-1.7z"/><path d="M19 15v5M16.5 17.5h5"/></svg><span>Verniz fosco, depois o brilhante</span></li><li><span class="g-o-n">07</span><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V6h4v3M12 6V3"/><path d="M12 12.8c-1.3 1.6-2 2.6-2 3.5a2 2 0 0 0 4 0c0-.9-.7-1.9-2-3.5z"/></svg><span>Colar as figuras na base com os pinos dos pés</span></li></ol>
+<aside class="g-note"><svg class="g-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><div><h3>Por que nessa ordem</h3><p>Pintando as figuras e a base separadas fica muito mais fácil alcançar tudo com o pincel. A colagem final esconde qualquer marca de manuseio.</p></div></aside></section>
+
+<nav class="wrap g-next" aria-label="Fim do guia">
+  <a class="open" href="#main">Voltar ao início<span class="arw" aria-hidden="true"></span></a>
+  <a class="btn-ink" href="/exu-do-lodo/guia-de-pintura-ze-pilintra.pdf" download><span>Baixar o guia em PDF</span><span class="dl-i" aria-hidden="true"></span><span class="sr"> (A4, 10 páginas)</span></a>
+</nav>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><span>© 2026 Thiago Vitamina · guia feito para a estátua do terreiro</span><a href="/">thiagovitamina.com</a></div>
-</footer>
+<footer class="wrap g-foot"><span>Thiago Vitamina</span><span>São Paulo, 2026</span></footer>
+
+<script>
+/* ink hover on the guide rows: same ink-text as the site, from where the cursor enters */
+(()=>{if(!matchMedia('(hover: hover)').matches)return;
+document.querySelectorAll('.g-index a').forEach(a=>{const el=a.querySelector('.g-i-t');el.classList.add('ink-text');
+  const at=e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')};
+  a.addEventListener('pointerenter',e=>{at(e);el.classList.add('is-in')});
+  a.addEventListener('pointerleave',e=>{at(e);el.classList.remove('is-in')})})})();
+</script>
 </body>
 </html>
