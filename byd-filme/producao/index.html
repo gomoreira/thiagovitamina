@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Diário de produção do filme BYD Energia Solar Residencial · Thiago Vitamina">
+<title>BYD Energia Solar · Diário de produção</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="/byd-filme/assets/fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/byd-filme/producao/img/casa.webp">
+<style>
+@font-face { font-family:"Source Sans 3"; src:url(/byd-filme/assets/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
+:root {
+  --ink:#1E2124; --gray:#696D71; --soft:#9A9EA2; --line:#E3E5E8; --paper:#F5F6F7; --white:#FFFFFF;
+  --blue:#4F9EDD; --night:#111417;
+  --gx:clamp(20px, 5vw, 88px);
+  --fs-s:15px; --fs-m:18px; --fs-l:clamp(19px, 1.5vw, 23px); --fs-xl:clamp(26px, 2.6vw, 40px);
+  --fs-2xl:clamp(34px, 4.6vw, 76px); --fs-3xl:clamp(42px, 6.6vw, 112px);
+  --sec:clamp(80px, 10vw, 168px);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { font-family:"Source Sans 3", system-ui, sans-serif; font-size:var(--fs-m); line-height:1.6; color:var(--ink); background:var(--white); }
+img { display:block; width:100%; height:auto; }
+a { color:inherit; }
+.wrap { padding-inline:var(--gx); max-width:1680px; margin-inline:auto; }
+.label { font-size:var(--fs-s); font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gray); }
+.label b { color:var(--blue); font-weight:600; }
+.h1 { font-size:var(--fs-3xl); font-weight:300; line-height:.98; letter-spacing:-.02em; }
+.h2 { font-size:var(--fs-2xl); font-weight:300; line-height:1.04; letter-spacing:-.015em; text-wrap:balance; }
+.h1 em, .h2 em { font-style:normal; color:var(--blue); }
+.lead { font-size:var(--fs-l); line-height:1.55; color:var(--gray); max-width:46ch; }
+section { padding-block:var(--sec); }
+.split { display:grid; grid-template-columns:35fr 65fr; gap:clamp(24px, 5vw, 96px); align-items:end; }
+@media (max-width:860px) { .split { grid-template-columns:1fr; } }
+
+.bar { position:fixed; inset:0 0 auto; z-index:20; display:flex; justify-content:space-between; padding:18px var(--gx); color:var(--white); mix-blend-mode:difference; pointer-events:none; }
+.bar span { font-size:13px; letter-spacing:.24em; text-transform:uppercase; font-weight:600; }
+
+/* topo */
+.hero { position:relative; min-height:86svh; display:flex; align-items:flex-end; color:var(--white); overflow:hidden; background:var(--night); }
+.hero img { position:absolute; inset:0; height:100%; object-fit:cover; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(17,20,23,.2) 0%, rgba(17,20,23,.15) 35%, rgba(17,20,23,.9) 100%); }
+.hero .wrap { position:relative; z-index:2; width:100%; padding-bottom:clamp(36px, 6vw, 88px); }
+.hero .label { color:rgba(255,255,255,.78); margin-bottom:20px; }
+.hero .h1 em { color:#9FCBEE; }
+.hero .meta { display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:28px; font-size:var(--fs-s); color:rgba(255,255,255,.82); }
+
+/* status */
+.status { padding-block:clamp(40px, 5vw, 72px); background:var(--paper); }
+.status .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+.status .cell { background:var(--white); padding:clamp(22px, 2.4vw, 36px); }
+.status .cell p:last-child { font-size:var(--fs-l); margin-top:10px; line-height:1.4; }
+.status .cell.now { background:var(--night); color:var(--white); }
+.status .cell.now .label { color:#9FCBEE; }
+.status ol { margin-top:10px; padding-left:1.1em; font-size:var(--fs-l); line-height:1.45; }
+@media (max-width:860px) { .status .grid { grid-template-columns:1fr; } }
+
+/* etapas */
+.steps { display:grid; grid-template-columns:repeat(5, 1fr); gap:clamp(14px, 2vw, 28px); margin-top:clamp(36px, 4vw, 64px); }
+.steps li { list-style:none; border-top:2px solid var(--line); padding-top:18px; }
+.steps li.done { border-color:var(--ink); }
+.steps li.on { border-color:var(--blue); }
+.steps .n { font-size:var(--fs-xl); font-weight:300; color:var(--soft); }
+.steps li.on .n { color:var(--blue); }
+.steps h3 { font-size:var(--fs-l); font-weight:600; margin-top:6px; }
+.steps p { font-size:var(--fs-s); color:var(--gray); margin-top:4px; }
+.tag { display:inline-block; margin-top:12px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:4px 10px; border:1px solid var(--line); color:var(--gray); }
+.on .tag { border-color:var(--blue); color:var(--blue); }
+@media (max-width:980px) { .steps { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+
+/* elenco */
+.cast { background:var(--paper); }
+.families { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 3vw, 56px); margin-top:clamp(40px, 5vw, 72px); }
+.family h3 { font-size:var(--fs-xl); font-weight:300; letter-spacing:-.005em; }
+.family h3 b { font-weight:600; color:var(--blue); margin-right:10px; }
+.family > p { font-size:var(--fs-s); color:var(--gray); margin-top:6px; max-width:48ch; }
+.family .portrait { margin-top:20px; }
+.family .portrait img, .family .sheets img { aspect-ratio:16/9; object-fit:cover; background:var(--line); }
+.family .sheets { display:grid; gap:10px; margin-top:10px; }
+.family figcaption { font-size:13px; color:var(--gray); margin-top:8px; }
+.family figcaption b { color:var(--ink); font-weight:600; letter-spacing:.12em; margin-right:6px; text-transform:uppercase; }
+.pending { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:var(--white); border:1px dashed var(--soft); color:var(--gray); font-size:var(--fs-s); text-align:center; padding:20px; }
+.also { display:grid; grid-template-columns:65fr 35fr; gap:clamp(20px, 3vw, 56px); margin-top:clamp(48px, 6vw, 96px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid var(--line); align-items:start; }
+.also h3 { font-size:var(--fs-l); font-weight:600; }
+.also p { font-size:var(--fs-s); color:var(--gray); margin-top:6px; }
+@media (max-width:860px) { .families, .also { grid-template-columns:1fr; } }
+
+/* locação */
+.place figure { margin-top:clamp(36px, 4vw, 64px); }
+.place figcaption { margin-top:14px; font-size:var(--fs-s); color:var(--gray); max-width:70ch; }
+.place figcaption b { color:var(--ink); font-weight:600; }
+
+/* decidido */
+.spec { margin-top:clamp(36px, 4vw, 64px); border-top:1px solid var(--ink); }
+.spec div { display:grid; grid-template-columns:minmax(140px, 3fr) 7fr 2fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); }
+.spec dt { color:var(--gray); }
+.spec .d { color:var(--soft); font-size:var(--fs-s); text-align:right; align-self:center; }
+.spec .open dd { color:var(--blue); }
+@media (max-width:560px) { .spec div { grid-template-columns:1fr; gap:2px; } .spec .d { text-align:left; } }
+
+footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:13px; color:var(--soft); }
+footer a { text-decoration:none; border-bottom:1px solid var(--line); }
+
+.r { opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.r.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { .r { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<div class="bar" aria-hidden="true"><span>BYD Energia Solar</span><span>Produção</span></div>
+
+<header class="hero">
+  <img src="/byd-filme/producao/img/casa.webp" alt="Casa de bairro com placas solares no telhado de telha e garagem aberta ao fim da tarde" fetchpriority="high">
+  <div class="wrap">
+    <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
+    <h1 class="h1">Diário de<br><em>produção.</em></h1>
+    <div class="meta"><span>Atualizado em 07.12</span><span>Etapa 1 de 5</span><span>Entrega 18.12</span></div>
+  </div>
+</header>
+
+<main>
+
+<section class="status">
+  <div class="wrap">
+    <div class="grid">
+      <div class="cell now r">
+        <p class="label">Agora</p>
+        <p>Definindo o elenco e a casa do filme.</p>
+      </div>
+      <div class="cell r">
+        <p class="label">Precisamos de vocês</p>
+        <ol>
+          <li>Escolher a família A ou B</li>
+          <li>Formato: vertical, horizontal ou os dois</li>
+        </ol>
+      </div>
+      <div class="cell r">
+        <p class="label">Em seguida</p>
+        <p>Frames dos 13 planos, já com o elenco escolhido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>01</b> &nbsp;Etapas</p>
+      <h2 class="h2">Cinco etapas, aprovação em <em>cada uma.</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Em andamento · rodada 1 de 2</span></li>
+      <li class="r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">A seguir</span></li>
+      <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">A seguir</span></li>
+      <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">A seguir</span></li>
+      <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Master final e versões.</p><span class="tag">18.12</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cast" style="margin-top:var(--sec)">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>02</b> &nbsp;Elenco</p>
+      <div>
+        <h2 class="h2">Duas famílias. <em>Vocês escolhem.</em></h2>
+        <p class="lead" style="margin-top:24px">O filho é o mesmo nas duas. A família escolhida aparece igual do primeiro ao último plano.</p>
+      </div>
+    </div>
+
+    <div class="families">
+      <article class="family r">
+        <h3><b>A</b>Família A</h3>
+        <p>Casal de pele mais clara, com o filho moreno de cabelo cacheado.</p>
+        <figure class="portrait">
+          <img src="/byd-filme/producao/img/a-familia.webp" alt="Família A junta na garagem da casa: pai, mãe de cabelo ondulado e o filho de camiseta azul-clara" loading="lazy">
+          <figcaption><b>Retrato</b>A família A junta, na garagem da casa do filme</figcaption>
+        </figure>
+        <div class="sheets">
+          <figure><img src="/byd-filme/producao/img/a-motorista.webp" alt="Ficha do motorista da família A: homem de 38 anos, camisa de linho off-white e calça bege" loading="lazy"><figcaption><b>Motorista</b>38 anos, camisa de linho</figcaption></figure>
+          <figure><img src="/byd-filme/producao/img/a-esposa.webp" alt="Ficha da esposa da família A: mulher de 35 anos, cabelo ondulado, blusa branca e calça marinho" loading="lazy"><figcaption><b>Esposa</b>35 anos, blusa branca</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="family r">
+        <h3><b>B</b>Família B</h3>
+        <p>Casal negro, com o filho parecido com os dois.</p>
+        <figure class="portrait">
+          <img src="/byd-filme/producao/img/b-familia.webp" alt="Família B junta na garagem da casa: pai, mãe com coque alto e o filho de camiseta azul-clara" loading="lazy">
+          <figcaption><b>Retrato</b>A família B junta, na garagem da casa do filme</figcaption>
+        </figure>
+        <div class="sheets">
+          <figure><img src="/byd-filme/producao/img/b-motorista.webp" alt="Ficha do motorista da família B: homem pardo de 38 anos, barba cheia, camisa de linho" loading="lazy"><figcaption><b>Motorista</b>38 anos, camisa de linho</figcaption></figure>
+          <figure><img src="/byd-filme/producao/img/b-esposa.webp" alt="Ficha da esposa da família B: mulher negra de 35 anos, cabelo cacheado em coque alto, blusa branca" loading="lazy"><figcaption><b>Esposa</b>35 anos, blusa branca</figcaption></figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="also">
+      <figure class="r"><img src="/byd-filme/producao/img/filho.webp" alt="Ficha do filho: menino de 8 anos, cabelo cacheado, camiseta azul-clara" loading="lazy"></figure>
+      <div class="r"><h3>Filho</h3><p>8 anos, camiseta azul-clara. Igual nas duas famílias.</p></div>
+    </div>
+    <div class="also">
+      <figure class="r"><img src="/byd-filme/producao/img/instaladores.webp" alt="Ficha dos dois instaladores de macacão amarelo" loading="lazy"></figure>
+      <div class="r"><h3>Instaladores</h3><p>A dupla que instala o kit na casa. Macacão amarelo, sem marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="place">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>03</b> &nbsp;A casa</p>
+      <h2 class="h2">Uma casa de bairro, com o <em>kit de verdade.</em></h2>
+    </div>
+    <figure class="r">
+      <img src="/byd-filme/producao/img/casa.webp" alt="Casa com placas solares no telhado de telha cerâmica e garagem aberta" loading="lazy">
+      <figcaption><b>Feita a partir das fotos das instalações reais.</b> Placas no telhado de telha, inversor e carregador de parede na garagem. É a mesma casa em todos os planos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>04</b> &nbsp;Já combinado</p>
+      <h2 class="h2">O que já está <em>definido.</em></h2>
+    </div>
+    <dl class="spec r">
+      <div><dt>Carro</dt><dd>BYD Seal preto</dd><span class="d">07.12</span></div>
+      <div><dt>Carregador</dt><dd>De parede, na garagem</dd><span class="d">07.12</span></div>
+      <div><dt>Kit solar</dt><dd>Placas no telhado de telha e inversor na garagem</dd><span class="d">04.12</span></div>
+      <div><dt>Locução</dt><dd>Voz masculina</dd><span class="d">04.12</span></div>
+      <div><dt>Final</dt><dd>Logo BYD</dd><span class="d">04.12</span></div>
+      <div><dt>Veiculação</dt><dd>Internet</dd><span class="d">04.12</span></div>
+      <div><dt>Entrega</dt><dd>18.12</dd><span class="d">04.12</span></div>
+      <div class="open"><dt>Formato</dt><dd>Aguardando: vertical, horizontal ou os dois</dd><span class="d">—</span></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer><span>© 2026 Vitamina Interativa Ltda · Confidencial</span><span><a href="/byd-filme">Ver o treatment</a></span></footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.r');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
