@@ -24,7 +24,7 @@ if VARIANT == "vitamina":
 
 # imagens: WebP + JPEG em várias larguras, gerados a partir de src/img/*.jpg
 from PIL import Image
-WIDTHS = (480, 800, 1200, 1600)
+WIDTHS = (160, 320, 480, 800, 1200, 1600)
 IMGS = {}
 (OUT / "assets/img").mkdir(parents=True, exist_ok=True)
 for src in sorted((SRC / "img").glob("*.jpg")):
@@ -42,7 +42,7 @@ def img(name, cls="", alt="", loading="lazy", sizes="(min-width:1100px) 50vw, 10
     style = f' style="object-position:{pos}"' if pos else ""
     fetch = ' fetchpriority="high"' if loading == "eager" else ""
     return (f'<picture><source type="image/webp" srcset="{sset("webp")}" sizes="{sizes}">'
-            f'<img class="{cls}" src="{BASE}/assets/img/{name}-{ws[min(1,len(ws)-1)]}.jpg" srcset="{sset("jpg")}" sizes="{sizes}" '
+            f'<img class="{cls}" src="{BASE}/assets/img/{name}-{(ws[-3:] or ws)[0] if len(ws) > 2 else ws[min(1,len(ws)-1)]}.jpg" srcset="{sset("jpg")}" sizes="{sizes}" '
             f'width="{big}" height="{hh}" alt="{alt}" loading="{loading}" decoding="async"{fetch}{style}></picture>')
 
 site = json.loads((SRC / "data/site.json").read_text())
@@ -140,6 +140,15 @@ def seo(path, title, description, og_img, og_type, ld):
     if ld: tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(tags)
 
+_CSS = None
+def inline_css():
+    global _CSS
+    if _CSS is None:
+        _CSS = "\n".join((OUT / f"assets/css/{n}.css").read_text() for n in ("fonts", "tokens", "site"))
+        _CSS = _CSS.replace('url("../', f'url("{BASE}/assets/').replace("url('../", f"url('{BASE}/assets/")
+    return _CSS
+
+import re
 def page(path, title, content, current="", description=site["descricao"], og_img="/assets/og/inicio.jpg", og_type="website", ld=None):
     html = tpl
     for k, v in {"title": title, "description": description, "base": BASE, "content": content,
@@ -150,6 +159,9 @@ def page(path, title, content, current="", description=site["descricao"], og_img
                  "body_class": f' class="v-{VARIANT}"' if VARIANT else "",
                  "variant_bar": wa_float() + variant_bar(path)}.items():
         html = html.replace("{{" + k + "}}", v)
+    if not PREVIEW:  # produção: CSS no próprio HTML, sem esperar três arquivos antes de desenhar a página
+        html = re.sub(r'<link rel="stylesheet" href="[^"]*/assets/css/(fonts|tokens|site)\.css">\n?', "", html, count=0)
+        html = html.replace("</head>", f"<style>{inline_css()}</style>\n</head>", 1)
     dest = OUT / path / "index.html"; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_text(html)
     PAGES.append(path)
 
