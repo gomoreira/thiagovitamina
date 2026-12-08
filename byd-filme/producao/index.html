@@ -9,7 +9,7 @@
 <title>BYD Energia Solar · Diário de produção</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="/byd-filme/assets/fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/byd-filme/producao/img/casa-v2.webp">
+<link rel="preload" as="image" href="/byd-filme/producao/img/casa-v3.webp">
 <style>
 @font-face { font-family:"Source Sans 3"; src:url(/byd-filme/assets/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
 :root {
@@ -63,6 +63,8 @@ section { padding-block:var(--sec); }
 .steps li { list-style:none; border-top:2px solid var(--line); padding-top:18px; }
 .steps li.done { border-color:var(--ink); }
 .steps li.on { border-color:var(--blue); }
+.steps li.done .n { color:var(--ink); }
+.done .tag { border-color:var(--ink); color:var(--ink); }
 .steps .n { font-size:var(--fs-xl); font-weight:300; color:var(--soft); }
 .steps li.on .n { color:var(--blue); }
 .steps h3 { font-size:var(--fs-l); font-weight:600; margin-top:6px; }
@@ -146,11 +148,11 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <div class="bar" aria-hidden="true"><span>BYD Energia Solar</span><span>Produção</span></div>
 
 <header class="hero">
-  <img src="/byd-filme/producao/img/casa-v2.webp" alt="Casa contemporânea de condomínio com placas solares no telhado, jardim sem muro e garagem aberta ao fim da tarde" fetchpriority="high">
+  <img src="/byd-filme/producao/img/casa-v3.webp" alt="Casa contemporânea de condomínio com placas solares no telhado, jardim sem muro e garagem aberta ao fim da tarde" fetchpriority="high">
   <div class="wrap">
     <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
     <h1 class="h1">Diário de<br><em>produção.</em></h1>
-    <div class="meta"><span>Atualizado em 08.12</span><span>Etapa 1 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
+    <div class="meta"><span>Atualizado em 08.12</span><span>Etapa 2 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
   </div>
 </header>
 
@@ -161,18 +163,17 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="grid">
       <div class="cell now r">
         <p class="label">Agora</p>
-        <p>Ajustes pedidos por vocês: casa de condomínio e filho parecido com os pais.</p>
+        <p>Elenco e casa aprovados. Frames dos 13 planos em produção, já na vertical.</p>
       </div>
       <div class="cell r">
-        <p class="label">Precisamos de vocês hoje</p>
+        <p class="label">Precisamos de vocês</p>
         <ol>
-          <li>Aprovar a casa nova e o filho</li>
           <li>Dar o ok no cronograma abaixo</li>
         </ol>
       </div>
       <div class="cell r">
         <p class="label">Em seguida</p>
-        <p>Frames dos 13 planos com a família escolhida, para aprovação em 10.12.</p>
+        <p>Os 13 frames para aprovação em 10.12.</p>
       </div>
     </div>
   </div>
@@ -185,8 +186,8 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <h2 class="h2">Cinco etapas, aprovação em <em>cada uma.</em></h2>
     </div>
     <ol class="steps">
-      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Rodada 2 de 2 · 08.12</span></li>
-      <li class="r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">09 e 10.12</span></li>
+      <li class="done r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Aprovado · 08.12</span></li>
+      <li class="on r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">Em andamento · 09 e 10.12</span></li>
       <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">11 e 14.12</span></li>
       <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">15 a 17.12</span></li>
       <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Filme final na vertical.</p><span class="tag">18.12</span></li>
@@ -207,8 +208,8 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <table class="sched r">
       <thead><tr><th>Dia</th><th>O que acontece</th><th>Aprovação de vocês</th></tr></thead>
       <tbody>
-        <tr class="today"><td>ter 08.12</td><td>Família A escolhida. Ajustes de casa e filho, 2ª rodada do elenco</td><td><b>Casa e filho</b></td></tr>
-        <tr><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
+        <tr><td>ter 08.12</td><td>Família A escolhida. Ajustes de casa e filho, 2ª rodada do elenco</td><td><b>Casa e filho ✓</b></td></tr>
+        <tr class="today"><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
         <tr><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
         <tr><td>sex 11.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
         <tr><td>seg 14.12</td><td>Movimento, 2ª rodada</td><td></td></tr>
@@ -227,7 +228,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <p class="label"><b>03</b> &nbsp;Elenco</p>
       <div>
         <h2 class="h2">A família do filme: <em>família A.</em></h2>
-        <p class="lead" style="margin-top:24px">Escolhida por vocês em 08.12. O filho foi refeito para parecer com o pai e a mãe.</p>
+        <p class="lead" style="margin-top:24px">Escolhida em 08.12 e aprovada com o filho refeito para parecer com o pai e a mãe.</p>
       </div>
     </div>
     <div class="chosen">
@@ -255,8 +256,8 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <h2 class="h2">Uma casa de condomínio, com o <em>kit de verdade.</em></h2>
     </div>
     <figure class="r">
-      <img src="/byd-filme/producao/img/casa-v2.webp" alt="Casa contemporânea de condomínio com placas solares no telhado, jardim sem muro e garagem aberta" loading="lazy">
-      <figcaption><b>À altura do Seal.</b> Condomínio fechado no interior de São Paulo: sem muro, jardim na frente, madeira, pedra e vidro. O kit continua o das instalações reais: placas no telhado, inversor e carregador de parede na garagem. É a mesma casa em todos os planos.</figcaption>
+      <img src="/byd-filme/producao/img/casa-v3.webp" alt="Casa contemporânea de condomínio com placas solares, jardim sem muro e garagem aberta com inversor, bateria e carregador" loading="lazy">
+      <figcaption><b>Aprovada em 08.12.</b> Condomínio fechado no interior de São Paulo: sem muro, jardim na frente, madeira, pedra e vidro. Na garagem, o kit completo: placas no telhado, inversor, bateria BYD Battery-Box HVM e carregador de parede. É a mesma casa em todos os planos.</figcaption>
     </figure>
   </div>
 </section>
@@ -270,10 +271,11 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <dl class="spec r">
       <div><dt>Família</dt><dd>Família A, com o filho refeito</dd><span class="d">08.12</span></div>
       <div><dt>Casa</dt><dd>Casa de condomínio, sem muro</dd><span class="d">08.12</span></div>
+      <div><dt>Bateria</dt><dd>BYD Battery-Box Premium HVM, na garagem</dd><span class="d">08.12</span></div>
       <div><dt>Formato</dt><dd>Só vertical 9:16, 30 segundos</dd><span class="d">08.12</span></div>
       <div><dt>Carro</dt><dd>BYD Seal preto</dd><span class="d">07.12</span></div>
       <div><dt>Carregador</dt><dd>De parede, na garagem</dd><span class="d">07.12</span></div>
-      <div><dt>Kit solar</dt><dd>Placas no telhado de telha e inversor na garagem</dd><span class="d">04.12</span></div>
+      <div><dt>Kit solar</dt><dd>Placas no telhado, inversor, bateria e carregador na garagem</dd><span class="d">04.12</span></div>
       <div><dt>Locução</dt><dd>Voz masculina</dd><span class="d">04.12</span></div>
       <div><dt>Final</dt><dd>Logo BYD</dd><span class="d">04.12</span></div>
       <div><dt>Veiculação</dt><dd>Internet</dd><span class="d">04.12</span></div>
