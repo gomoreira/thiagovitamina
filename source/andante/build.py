@@ -91,7 +91,7 @@ def footer():
 <nav class="footer__nav" aria-label="Rodapé">
 <div class="footer__col"><h2>Viagens</h2><a href="{home}#grupos">Grupos</a>{trips}</div>
 <div class="footer__col"><h2>Andante</h2><a href="{home}">Home</a><a href="{home}#por-que-viajar">Por que viajar</a><a href="{home}#quem-somos">Quem somos</a><a href="{home}#contato">Faça parte</a></div>
-<div class="footer__col"><h2>Fale com a gente</h2><a href="{whatsapp()}" data-track="whatsapp" data-viagem="rodape">WhatsApp {contato_txt()[1]}</a><a href="tel:+{re.sub(r"\D","",site.get("telefone",""))}">Telefone {contato_txt()[0]}</a></div>
+<div class="footer__col"><h2>Fale com a gente</h2><a href="{whatsapp()}" data-track="whatsapp" data-viagem="rodape">WhatsApp {site.get("whatsapp") or "[WHATSAPP]"}</a>{f'<a href="tel:+{re.sub(r"[^0-9]","",site["telefone"])}">Telefone {site["telefone"]}</a>' if site.get("telefone") else ""}{f'<a href="mailto:{site["email"]}">{site["email"]}</a>' if site.get("email") else ""}</div>
 </nav></div>
 <p class="footer__tag tagline"><b>{site["tagline_b"]}</b> <i>{site["tagline_i"]}</i></p>
 <p class="footer__copy">© Andante</p>
