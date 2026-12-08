@@ -109,7 +109,7 @@ def wa_float():
     return f'<aside aria-label="Contato rápido"><a class="wa-float" href="{whatsapp()}" data-track="whatsapp" data-viagem="flutuante" aria-label="Falar com a Andante no WhatsApp">{WA_ICO}<span>WhatsApp</span></a></aside>' + WA_JS
 
 def variant_bar(path):
-    if not VARIANT: return ""
+    if not VARIANT or not PREVIEW: return ""
     root = BASE.rsplit("/", 1)[0]
     sub = f"/{path}" if path else "/"
     other = "vitamina" if VARIANT == "original" else "original"
@@ -123,7 +123,7 @@ def variant_bar(path):
 
 import html as _html
 # endereço absoluto para canonical, Open Graph e dados estruturados
-HOST = ("https://" + site["dominio"].removeprefix("https://").strip("/")) if site.get("dominio") else os.environ.get("ANDANTE_HOST", "https://thiagovitamina.com")
+HOST = ("https://" + site["dominio"].removeprefix("https://").strip("/")) if (site.get("dominio") and not PREVIEW) else os.environ.get("ANDANTE_HOST", "https://thiagovitamina.com")
 def absu(p): return HOST + BASE + p
 PAGES = []
 
