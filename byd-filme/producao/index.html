@@ -72,6 +72,28 @@ section { padding-block:var(--sec); }
 @media (max-width:980px) { .steps { grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
 
+.steps-note { margin-top:24px; color:var(--gray); font-size:var(--fs-s); }
+
+/* cronograma */
+.sched { width:100%; border-collapse:collapse; margin-top:clamp(36px, 4vw, 64px); border-top:1px solid var(--ink); font-size:var(--fs-l); }
+.sched th { text-align:left; font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gray); padding:16px 16px 16px 0; border-bottom:1px solid var(--line); }
+.sched td { padding:18px 16px 18px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.sched td:first-child { white-space:nowrap; color:var(--gray); width:1%; }
+.sched td:last-child b { color:var(--blue); font-weight:600; }
+.sched tr.today td { background:var(--paper); }
+.sched tr.today td:first-child { color:var(--blue); font-weight:600; padding-left:12px; }
+.sched tr.last td { font-weight:600; }
+@media (max-width:640px) {
+  .sched thead { display:none; }
+  .sched, .sched tbody, .sched tr, .sched td { display:block; width:100%; }
+  .sched tr { padding:14px 0; border-bottom:1px solid var(--line); }
+  .sched td { border:none; padding:2px 0; }
+  .sched td:empty { display:none; }
+  .sched tr.today { background:var(--paper); padding-inline:12px; }
+  .sched tr.today td { background:none; }
+  .sched tr.today td:first-child { padding-left:0; }
+}
+
 /* elenco */
 .cast { background:var(--paper); }
 .families { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 3vw, 56px); margin-top:clamp(40px, 5vw, 72px); }
@@ -119,7 +141,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
   <div class="wrap">
     <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
     <h1 class="h1">Diário de<br><em>produção.</em></h1>
-    <div class="meta"><span>Atualizado em 07.12</span><span>Etapa 1 de 5</span><span>Entrega 18.12</span></div>
+    <div class="meta"><span>Atualizado em 08.12</span><span>Etapa 1 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
   </div>
 </header>
 
@@ -130,43 +152,70 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="grid">
       <div class="cell now r">
         <p class="label">Agora</p>
-        <p>Definindo o elenco e a casa do filme.</p>
+        <p>Elenco e os primeiros frames, já na vertical.</p>
       </div>
       <div class="cell r">
-        <p class="label">Precisamos de vocês</p>
+        <p class="label">Precisamos de vocês hoje</p>
         <ol>
           <li>Escolher a família A ou B</li>
-          <li>Formato: vertical, horizontal ou os dois</li>
+          <li>Dar o ok no cronograma abaixo</li>
         </ol>
       </div>
       <div class="cell r">
         <p class="label">Em seguida</p>
-        <p>Frames dos 13 planos, já com o elenco escolhido.</p>
+        <p>Frames dos 13 planos com a família escolhida, para aprovação em 10.12.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section style="padding-bottom:0">
+<section>
   <div class="wrap">
     <div class="split r">
       <p class="label"><b>01</b> &nbsp;Etapas</p>
       <h2 class="h2">Cinco etapas, aprovação em <em>cada uma.</em></h2>
     </div>
     <ol class="steps">
-      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Em andamento · rodada 1 de 2</span></li>
-      <li class="r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">A seguir</span></li>
-      <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">A seguir</span></li>
-      <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">A seguir</span></li>
-      <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Master final e versões.</p><span class="tag">18.12</span></li>
+      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Em andamento · 08.12</span></li>
+      <li class="r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">09 e 10.12</span></li>
+      <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">11 e 14.12</span></li>
+      <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">15 a 17.12</span></li>
+      <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Filme final na vertical.</p><span class="tag">18.12</span></li>
     </ol>
+    <p class="steps-note r">Duas rodadas de ajuste por etapa.</p>
   </div>
 </section>
 
-<section class="cast" style="margin-top:var(--sec)">
+<section class="plan" style="padding-top:0">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>02</b> &nbsp;Elenco</p>
+      <p class="label"><b>02</b> &nbsp;Cronograma</p>
+      <div>
+        <h2 class="h2">Do elenco à entrega, <em>dia a dia.</em></h2>
+        <p class="lead" style="margin-top:24px">Três momentos pedem a aprovação de vocês. Para manter o dia 18, cada resposta precisa chegar no mesmo dia.</p>
+      </div>
+    </div>
+    <table class="sched r">
+      <thead><tr><th>Dia</th><th>O que acontece</th><th>Aprovação de vocês</th></tr></thead>
+      <tbody>
+        <tr class="today"><td>ter 08.12</td><td>Escolha da família e primeiros frames, dos planos sem elenco</td><td><b>Família A ou B</b></td></tr>
+        <tr><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
+        <tr><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
+        <tr><td>sex 11.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
+        <tr><td>seg 14.12</td><td>Movimento, 2ª rodada</td><td></td></tr>
+        <tr><td>ter 15.12</td><td>Montagem, locução e trilha</td><td></td></tr>
+        <tr><td>qua 16.12</td><td>Letreiros, outdoor, fluxo de energia e logo. 1º corte</td><td><b>Corte</b></td></tr>
+        <tr><td>qui 17.12</td><td>Ajustes finais e finalização em 4k</td><td></td></tr>
+        <tr class="last"><td>sex 18.12</td><td>Entrega do filme</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cast">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>03</b> &nbsp;Elenco</p>
       <div>
         <h2 class="h2">Duas famílias. <em>Vocês escolhem.</em></h2>
         <p class="lead" style="margin-top:24px">O filho é o mesmo nas duas. A família escolhida aparece igual do primeiro ao último plano.</p>
@@ -215,7 +264,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section class="place">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>03</b> &nbsp;A casa</p>
+      <p class="label"><b>04</b> &nbsp;A casa</p>
       <h2 class="h2">Uma casa de bairro, com o <em>kit de verdade.</em></h2>
     </div>
     <figure class="r">
@@ -228,10 +277,11 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section style="padding-top:0">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>04</b> &nbsp;Já combinado</p>
+      <p class="label"><b>05</b> &nbsp;Já combinado</p>
       <h2 class="h2">O que já está <em>definido.</em></h2>
     </div>
     <dl class="spec r">
+      <div><dt>Formato</dt><dd>Só vertical 9:16, 30 segundos</dd><span class="d">08.12</span></div>
       <div><dt>Carro</dt><dd>BYD Seal preto</dd><span class="d">07.12</span></div>
       <div><dt>Carregador</dt><dd>De parede, na garagem</dd><span class="d">07.12</span></div>
       <div><dt>Kit solar</dt><dd>Placas no telhado de telha e inversor na garagem</dd><span class="d">04.12</span></div>
@@ -239,7 +289,6 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <div><dt>Final</dt><dd>Logo BYD</dd><span class="d">04.12</span></div>
       <div><dt>Veiculação</dt><dd>Internet</dd><span class="d">04.12</span></div>
       <div><dt>Entrega</dt><dd>18.12</dd><span class="d">04.12</span></div>
-      <div class="open"><dt>Formato</dt><dd>Aguardando: vertical, horizontal ou os dois</dd><span class="d">—</span></div>
     </dl>
   </div>
 </section>
