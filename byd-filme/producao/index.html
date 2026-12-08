@@ -9,7 +9,7 @@
 <title>BYD Energia Solar · Diário de produção</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="/byd-filme/assets/fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/byd-filme/producao/img/casa.webp">
+<link rel="preload" as="image" href="/byd-filme/producao/img/casa-v2.webp">
 <style>
 @font-face { font-family:"Source Sans 3"; src:url(/byd-filme/assets/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
 :root {
@@ -111,6 +111,15 @@ section { padding-block:var(--sec); }
 .also p { font-size:var(--fs-s); color:var(--gray); margin-top:6px; }
 @media (max-width:860px) { .families, .also { grid-template-columns:1fr; } }
 
+.chosen { display:grid; grid-template-columns:35fr 65fr; gap:clamp(16px, 2vw, 32px); margin-top:clamp(40px, 5vw, 72px); align-items:start; }
+.chosen .tall img { aspect-ratio:9/16; object-fit:cover; background:var(--line); }
+.chosen .sheets { display:grid; gap:12px; }
+.chosen .sheets img { aspect-ratio:16/9; object-fit:cover; background:var(--line); }
+.chosen .sheets .nat img { aspect-ratio:auto; }
+.chosen figcaption { font-size:13px; color:var(--gray); margin-top:8px; }
+.chosen figcaption b { color:var(--ink); font-weight:600; letter-spacing:.12em; margin-right:6px; text-transform:uppercase; }
+@media (max-width:860px) { .chosen { grid-template-columns:1fr; } }
+
 /* locação */
 .place figure { margin-top:clamp(36px, 4vw, 64px); }
 .place figcaption { margin-top:14px; font-size:var(--fs-s); color:var(--gray); max-width:70ch; }
@@ -137,7 +146,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <div class="bar" aria-hidden="true"><span>BYD Energia Solar</span><span>Produção</span></div>
 
 <header class="hero">
-  <img src="/byd-filme/producao/img/casa.webp" alt="Casa de bairro com placas solares no telhado de telha e garagem aberta ao fim da tarde" fetchpriority="high">
+  <img src="/byd-filme/producao/img/casa-v2.webp" alt="Casa contemporânea de condomínio com placas solares no telhado, jardim sem muro e garagem aberta ao fim da tarde" fetchpriority="high">
   <div class="wrap">
     <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
     <h1 class="h1">Diário de<br><em>produção.</em></h1>
@@ -152,12 +161,12 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="grid">
       <div class="cell now r">
         <p class="label">Agora</p>
-        <p>Elenco e os primeiros frames, já na vertical.</p>
+        <p>Ajustes pedidos por vocês: casa de condomínio e filho parecido com os pais.</p>
       </div>
       <div class="cell r">
         <p class="label">Precisamos de vocês hoje</p>
         <ol>
-          <li>Escolher a família A ou B</li>
+          <li>Aprovar a casa nova e o filho</li>
           <li>Dar o ok no cronograma abaixo</li>
         </ol>
       </div>
@@ -176,7 +185,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <h2 class="h2">Cinco etapas, aprovação em <em>cada uma.</em></h2>
     </div>
     <ol class="steps">
-      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Em andamento · 08.12</span></li>
+      <li class="on r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Rodada 2 de 2 · 08.12</span></li>
       <li class="r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">09 e 10.12</span></li>
       <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">11 e 14.12</span></li>
       <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">15 a 17.12</span></li>
@@ -198,7 +207,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <table class="sched r">
       <thead><tr><th>Dia</th><th>O que acontece</th><th>Aprovação de vocês</th></tr></thead>
       <tbody>
-        <tr class="today"><td>ter 08.12</td><td>Escolha da família e primeiros frames, dos planos sem elenco</td><td><b>Família A ou B</b></td></tr>
+        <tr class="today"><td>ter 08.12</td><td>Família A escolhida. Ajustes de casa e filho, 2ª rodada do elenco</td><td><b>Casa e filho</b></td></tr>
         <tr><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
         <tr><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
         <tr><td>sex 11.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
@@ -217,42 +226,20 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="split r">
       <p class="label"><b>03</b> &nbsp;Elenco</p>
       <div>
-        <h2 class="h2">Duas famílias. <em>Vocês escolhem.</em></h2>
-        <p class="lead" style="margin-top:24px">O filho é o mesmo nas duas. A família escolhida aparece igual do primeiro ao último plano.</p>
+        <h2 class="h2">A família do filme: <em>família A.</em></h2>
+        <p class="lead" style="margin-top:24px">Escolhida por vocês em 08.12. O filho foi refeito para parecer com o pai e a mãe.</p>
       </div>
     </div>
-
-    <div class="families">
-      <article class="family r">
-        <h3><b>A</b>Família A</h3>
-        <p>Casal de pele mais clara, com o filho moreno de cabelo cacheado.</p>
-        <figure class="portrait">
-          <img src="/byd-filme/producao/img/a-familia.webp" alt="Família A junta na garagem da casa: pai, mãe de cabelo ondulado e o filho de camiseta azul-clara" loading="lazy">
-          <figcaption><b>Retrato</b>A família A junta, na garagem da casa do filme</figcaption>
-        </figure>
-        <div class="sheets">
-          <figure><img src="/byd-filme/producao/img/a-motorista.webp" alt="Ficha do motorista da família A: homem de 38 anos, camisa de linho off-white e calça bege" loading="lazy"><figcaption><b>Motorista</b>38 anos, camisa de linho</figcaption></figure>
-          <figure><img src="/byd-filme/producao/img/a-esposa.webp" alt="Ficha da esposa da família A: mulher de 35 anos, cabelo ondulado, blusa branca e calça marinho" loading="lazy"><figcaption><b>Esposa</b>35 anos, blusa branca</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="family r">
-        <h3><b>B</b>Família B</h3>
-        <p>Casal negro, com o filho parecido com os dois.</p>
-        <figure class="portrait">
-          <img src="/byd-filme/producao/img/b-familia.webp" alt="Família B junta na garagem da casa: pai, mãe com coque alto e o filho de camiseta azul-clara" loading="lazy">
-          <figcaption><b>Retrato</b>A família B junta, na garagem da casa do filme</figcaption>
-        </figure>
-        <div class="sheets">
-          <figure><img src="/byd-filme/producao/img/b-motorista.webp" alt="Ficha do motorista da família B: homem pardo de 38 anos, barba cheia, camisa de linho" loading="lazy"><figcaption><b>Motorista</b>38 anos, camisa de linho</figcaption></figure>
-          <figure><img src="/byd-filme/producao/img/b-esposa.webp" alt="Ficha da esposa da família B: mulher negra de 35 anos, cabelo cacheado em coque alto, blusa branca" loading="lazy"><figcaption><b>Esposa</b>35 anos, blusa branca</figcaption></figure>
-        </div>
-      </article>
-    </div>
-
-    <div class="also">
-      <figure class="r"><img src="/byd-filme/producao/img/filho.webp" alt="Ficha do filho: menino de 8 anos, cabelo cacheado, camiseta azul-clara" loading="lazy"></figure>
-      <div class="r"><h3>Filho</h3><p>8 anos, camiseta azul-clara. Igual nas duas famílias.</p></div>
+    <div class="chosen">
+      <figure class="tall r">
+        <img src="/byd-filme/producao/img/a-familia-v2.webp" alt="Família A na garagem da casa de condomínio: pai de camisa de linho, mãe de blusa branca e o filho de camiseta azul-clara" loading="lazy">
+        <figcaption><b>Retrato</b>A família na casa nova, já na vertical</figcaption>
+      </figure>
+      <div class="sheets r">
+        <figure><img src="/byd-filme/producao/img/a-motorista.webp" alt="Ficha do motorista: homem de 38 anos, camisa de linho off-white e calça bege" loading="lazy"><figcaption><b>Motorista</b>38 anos, camisa de linho</figcaption></figure>
+        <figure><img src="/byd-filme/producao/img/a-esposa.webp" alt="Ficha da esposa: mulher de 35 anos, cabelo ondulado, blusa branca e calça marinho" loading="lazy"><figcaption><b>Esposa</b>35 anos, blusa branca</figcaption></figure>
+        <figure class="nat"><img src="/byd-filme/producao/img/filho-v2.webp" alt="Ficha do filho: menino de 8 anos, cabelo castanho ondulado, camiseta azul-clara" loading="lazy"><figcaption><b>Filho</b>8 anos, a mistura dos dois</figcaption></figure>
+      </div>
     </div>
     <div class="also">
       <figure class="r"><img src="/byd-filme/producao/img/instaladores.webp" alt="Ficha dos dois instaladores de macacão amarelo" loading="lazy"></figure>
@@ -265,11 +252,11 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
   <div class="wrap">
     <div class="split r">
       <p class="label"><b>04</b> &nbsp;A casa</p>
-      <h2 class="h2">Uma casa de bairro, com o <em>kit de verdade.</em></h2>
+      <h2 class="h2">Uma casa de condomínio, com o <em>kit de verdade.</em></h2>
     </div>
     <figure class="r">
-      <img src="/byd-filme/producao/img/casa.webp" alt="Casa com placas solares no telhado de telha cerâmica e garagem aberta" loading="lazy">
-      <figcaption><b>Feita a partir das fotos das instalações reais.</b> Placas no telhado de telha, inversor e carregador de parede na garagem. É a mesma casa em todos os planos.</figcaption>
+      <img src="/byd-filme/producao/img/casa-v2.webp" alt="Casa contemporânea de condomínio com placas solares no telhado, jardim sem muro e garagem aberta" loading="lazy">
+      <figcaption><b>À altura do Seal.</b> Condomínio fechado no interior de São Paulo: sem muro, jardim na frente, madeira, pedra e vidro. O kit continua o das instalações reais: placas no telhado, inversor e carregador de parede na garagem. É a mesma casa em todos os planos.</figcaption>
     </figure>
   </div>
 </section>
@@ -281,6 +268,8 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <h2 class="h2">O que já está <em>definido.</em></h2>
     </div>
     <dl class="spec r">
+      <div><dt>Família</dt><dd>Família A, com o filho refeito</dd><span class="d">08.12</span></div>
+      <div><dt>Casa</dt><dd>Casa de condomínio, sem muro</dd><span class="d">08.12</span></div>
       <div><dt>Formato</dt><dd>Só vertical 9:16, 30 segundos</dd><span class="d">08.12</span></div>
       <div><dt>Carro</dt><dd>BYD Seal preto</dd><span class="d">07.12</span></div>
       <div><dt>Carregador</dt><dd>De parede, na garagem</dd><span class="d">07.12</span></div>
@@ -295,7 +284,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 
 </main>
 
-<footer><span>© 2026 Vitamina Interativa Ltda · Confidencial</span><span><a href="/byd-filme">Ver o treatment</a></span></footer>
+<footer><span>© 2026 Vitamina Interativa Ltda · Confidencial</span><span><a href="/byd-filme/producao/historico">Histórico de decisões</a> &nbsp;·&nbsp; <a href="/byd-filme">Ver o treatment</a></span></footer>
 
 <script>
 (() => {
