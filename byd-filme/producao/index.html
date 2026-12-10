@@ -141,6 +141,31 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 .r { opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .r.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce) { .r { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+
+/* frames */
+.frames { background:var(--night); color:var(--white); }
+.frames .label { color:rgba(255,255,255,.7); }
+.frames .label b { color:#9FCBEE; }
+.frames .h2 em { color:#9FCBEE; }
+.frames .lead { color:rgba(255,255,255,.72); }
+.blk { margin-top:clamp(48px, 6vw, 96px); }
+.blk-h { font-size:var(--fs-l); line-height:1.45; max-width:52ch; color:rgba(255,255,255,.9); }
+.blk-h span { display:block; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#9FCBEE; margin-bottom:6px; }
+.fr-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:clamp(10px, 1.4vw, 20px); margin-top:20px; }
+.fr button { display:block; width:100%; border:0; padding:0; background:#1d2226; cursor:zoom-in; }
+.fr img { aspect-ratio:9/16; object-fit:cover; }
+.fr figcaption { margin-top:10px; font-size:var(--fs-s); line-height:1.35; color:rgba(255,255,255,.85); }
+.fr figcaption b { display:block; font-size:var(--fs-xl); font-weight:300; color:var(--white); line-height:1; margin-bottom:6px; }
+.fr .nt { display:block; margin-top:4px; font-size:13px; color:#9FCBEE; }
+.after { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 4vw, 72px); margin-top:clamp(56px, 7vw, 112px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid rgba(255,255,255,.18); }
+.after p:last-child { font-size:var(--fs-l); margin-top:10px; line-height:1.45; color:rgba(255,255,255,.85); }
+.after b { color:var(--white); }
+@media (max-width:980px) { .fr-grid { grid-template-columns:repeat(3, 1fr); } }
+@media (max-width:560px) { .fr-grid { grid-template-columns:repeat(2, 1fr); } .after { grid-template-columns:1fr; } }
+.lb { position:fixed; inset:0; z-index:50; background:rgba(10,12,14,.94); display:flex; align-items:center; justify-content:center; padding:24px; }
+.lb[hidden] { display:none; }
+.lb img { width:auto; max-width:100%; max-height:92svh; }
+.lb button { position:absolute; top:12px; right:16px; background:none; border:0; color:#fff; font-size:40px; line-height:1; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -152,7 +177,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
   <div class="wrap">
     <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
     <h1 class="h1">Diário de<br><em>produção.</em></h1>
-    <div class="meta"><span>Atualizado em 08.12</span><span>Etapa 2 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
+    <div class="meta"><span>Atualizado em 10.12</span><span>Etapa 2 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
   </div>
 </header>
 
@@ -163,31 +188,102 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="grid">
       <div class="cell now r">
         <p class="label">Agora</p>
-        <p>Elenco e casa aprovados. Frames dos 13 planos em produção, já na vertical.</p>
+        <p>Os frames do filme estão prontos para a aprovação de vocês, logo abaixo.</p>
       </div>
       <div class="cell r">
         <p class="label">Precisamos de vocês</p>
         <ol>
-          <li>Dar o ok no cronograma abaixo</li>
+          <li>Aprovar os frames hoje</li>
+          <li>Dar o ok no cronograma</li>
         </ol>
       </div>
       <div class="cell r">
         <p class="label">Em seguida</p>
-        <p>Os 13 frames para aprovação em 10.12.</p>
+        <p>Amanhã, 11.12, os planos começam a ganhar movimento.</p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="frames" id="frames">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>01</b> &nbsp;Frames · para aprovar hoje</p>
+      <div>
+        <h2 class="h2">O filme, <em>plano a plano.</em></h2>
+        <p class="lead" style="margin-top:24px">Cada imagem é um plano do filme, na ordem e já na vertical. A partir de amanhã, elas ganham movimento.</p>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 1</span>“No Brasil, os preços dos combustíveis sobem mês após mês, e todo mundo sente o peso no bolso.”</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p01.webp" aria-label="Ampliar o frame 01"><img src="/byd-filme/producao/img/frames/p01.webp" alt="Frame 01: O preço subindo" loading="lazy" width="540" height="960"></button><figcaption><b>01</b>O preço subindo<span class="nt">O letreiro com os preços entra na finalização.</span></figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p02.webp" aria-label="Ampliar o frame 02"><img src="/byd-filme/producao/img/frames/p02.webp" alt="Frame 02: A fila no posto" loading="lazy" width="540" height="960"></button><figcaption><b>02</b>A fila no posto</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03.webp" aria-label="Ampliar o frame 03a"><img src="/byd-filme/producao/img/frames/p03.webp" alt="Frame 03a: O casal preso na fila" loading="lazy" width="540" height="960"></button><figcaption><b>03a</b>O casal preso na fila</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03b.webp?v=2" aria-label="Ampliar o frame 03b"><img src="/byd-filme/producao/img/frames/p03b.webp?v=2" alt="Frame 03b: Ele, cansado, olha para ela" loading="lazy" width="540" height="960"></button><figcaption><b>03b</b>Ele, cansado, olha para ela</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03c.webp?v=2" aria-label="Ampliar o frame 03c"><img src="/byd-filme/producao/img/frames/p03c.webp?v=2" alt="Frame 03c: Ela vira o rosto para ele" loading="lazy" width="540" height="960"></button><figcaption><b>03c</b>Ela vira o rosto para ele</figcaption></figure>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 2</span>“Até que uma solução aparece: painéis solares da BYD.”</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04.webp" aria-label="Ampliar o frame 04a"><img src="/byd-filme/producao/img/frames/p04.webp" alt="Frame 04a: O tanque na reserva" loading="lazy" width="540" height="960"></button><figcaption><b>04a</b>O tanque na reserva</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04b.webp" aria-label="Ampliar o frame 04b"><img src="/byd-filme/producao/img/frames/p04b.webp" alt="Frame 04b: O ponteiro no fim" loading="lazy" width="540" height="960"></button><figcaption><b>04b</b>O ponteiro no fim</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p05.webp" aria-label="Ampliar o frame 05"><img src="/byd-filme/producao/img/frames/p05.webp" alt="Frame 05: Ele olha em volta" loading="lazy" width="540" height="960"></button><figcaption><b>05</b>Ele olha em volta</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p06.webp" aria-label="Ampliar o frame 06"><img src="/byd-filme/producao/img/frames/p06.webp" alt="Frame 06: O outdoor da BYD" loading="lazy" width="540" height="960"></button><figcaption><b>06</b>O outdoor da BYD<span class="nt">A arte do outdoor entra na finalização.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 3</span>“Placas solares em casa.”</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p07.webp" aria-label="Ampliar o frame 07"><img src="/byd-filme/producao/img/frames/p07.webp" alt="Frame 07: A instalação" loading="lazy" width="540" height="960"></button><figcaption><b>07</b>A instalação<span class="nt">O Seal já está na garagem: a família leva o carro junto com as placas.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 4</span>“Carregador na garagem. Carga no dia a dia.”</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p08.webp" aria-label="Ampliar o frame 08"><img src="/byd-filme/producao/img/frames/p08.webp" alt="Frame 08: A chegada em casa" loading="lazy" width="540" height="960"></button><figcaption><b>08</b>A chegada em casa</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p09.webp" aria-label="Ampliar o frame 09"><img src="/byd-filme/producao/img/frames/p09.webp" alt="Frame 09: O plug" loading="lazy" width="540" height="960"></button><figcaption><b>09</b>O plug</figcaption></figure>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 5</span>“Enquanto eles pagam caro no combustível, o dono de BYD economiza.”</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p10.webp?v=2" aria-label="Ampliar o frame 10"><img src="/byd-filme/producao/img/frames/p10.webp?v=2" alt="Frame 10: A casa carregando o carro" loading="lazy" width="540" height="960"></button><figcaption><b>10</b>A casa carregando o carro<span class="nt">O fluxo de energia (placas, inversor, bateria e carro) entra na finalização.</span></figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p11.webp" aria-label="Ampliar o frame 11"><img src="/byd-filme/producao/img/frames/p11.webp" alt="Frame 11: A família na sala" loading="lazy" width="540" height="960"></button><figcaption><b>11</b>A família na sala<span class="nt">O carro carregando aparece no plano 10, então a sala fica sem o carro.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="blk r">
+      <p class="blk-h"><span>Bloco 6</span>Final</p>
+      <div class="fr-grid">
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/frames/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
+        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/frames/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="after r">
+      <div>
+        <p class="label">Ainda vem na finalização</p>
+        <p>Letreiro de preço, arte do outdoor, fluxo de energia, logo BYD na tela final e a cor final do filme.</p>
+      </div>
+      <div>
+        <p class="label">Como responder</p>
+        <p>No grupo, com <b>“aprovado”</b> ou com o número do frame e o ajuste. Por exemplo: <b>“05: …”</b>. Esta é a 2ª e última rodada de frames.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lb" hidden><img alt=""><button type="button" aria-label="Fechar">×</button></div>
+
 <section>
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>01</b> &nbsp;Etapas</p>
+      <p class="label"><b>02</b> &nbsp;Etapas</p>
       <h2 class="h2">Cinco etapas, aprovação em <em>cada uma.</em></h2>
     </div>
     <ol class="steps">
       <li class="done r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Aprovado · 08.12</span></li>
-      <li class="on r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">Em andamento · 09 e 10.12</span></li>
+      <li class="on r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">Aprovação hoje · 10.12</span></li>
       <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">11 e 14.12</span></li>
       <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">15 a 17.12</span></li>
       <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Filme final na vertical.</p><span class="tag">18.12</span></li>
@@ -199,7 +295,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section class="plan" style="padding-top:0">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>02</b> &nbsp;Cronograma</p>
+      <p class="label"><b>03</b> &nbsp;Cronograma</p>
       <div>
         <h2 class="h2">Do elenco à entrega, <em>dia a dia.</em></h2>
         <p class="lead" style="margin-top:24px">Três momentos pedem a aprovação de vocês. Para manter o dia 18, cada resposta precisa chegar no mesmo dia.</p>
@@ -209,8 +305,8 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <thead><tr><th>Dia</th><th>O que acontece</th><th>Aprovação de vocês</th></tr></thead>
       <tbody>
         <tr><td>ter 08.12</td><td>Família A escolhida. Ajustes de casa e filho, 2ª rodada do elenco</td><td><b>Casa e filho ✓</b></td></tr>
-        <tr class="today"><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
-        <tr><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
+        <tr><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
+        <tr class="today"><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
         <tr><td>sex 11.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
         <tr><td>seg 14.12</td><td>Movimento, 2ª rodada</td><td></td></tr>
         <tr><td>ter 15.12</td><td>Montagem, locução e trilha</td><td></td></tr>
@@ -225,7 +321,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section class="cast">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>03</b> &nbsp;Elenco</p>
+      <p class="label"><b>04</b> &nbsp;Elenco</p>
       <div>
         <h2 class="h2">A família do filme: <em>família A.</em></h2>
         <p class="lead" style="margin-top:24px">Escolhida em 08.12 e aprovada com o filho refeito para parecer com o pai e a mãe.</p>
@@ -252,7 +348,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section class="place">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>04</b> &nbsp;A casa</p>
+      <p class="label"><b>05</b> &nbsp;A casa</p>
       <h2 class="h2">Uma casa de condomínio, com o <em>kit de verdade.</em></h2>
     </div>
     <figure class="r">
@@ -265,7 +361,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section style="padding-top:0">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>05</b> &nbsp;Já combinado</p>
+      <p class="label"><b>06</b> &nbsp;Já combinado</p>
       <h2 class="h2">O que já está <em>definido.</em></h2>
     </div>
     <dl class="spec r">
@@ -296,6 +392,12 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
   els.forEach(e => io.observe(e));
+})();
+(() => {
+  const lb=document.querySelector('.lb'), im=lb.querySelector('img');
+  document.querySelectorAll('.fr button').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.hidden=false;}));
+  lb.addEventListener('click',()=>{lb.hidden=true;im.src='';});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
 })();
 </script>
 </body>
