@@ -166,6 +166,11 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 .lb[hidden] { display:none; }
 .lb img { width:auto; max-width:100%; max-height:92svh; }
 .lb button { position:absolute; top:12px; right:16px; background:none; border:0; color:#fff; font-size:40px; line-height:1; cursor:pointer; }
+.anim { display:grid; grid-template-columns:1fr minmax(260px, 360px); gap:clamp(24px, 4vw, 72px); align-items:center; margin-top:clamp(56px, 7vw, 112px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid rgba(255,255,255,.18); }
+.anim h3 { font-size:var(--fs-xl); font-weight:300; margin-top:10px; line-height:1.15; }
+.anim-txt p:last-child { font-size:var(--fs-l); color:rgba(255,255,255,.8); margin-top:14px; max-width:44ch; line-height:1.5; }
+.anim video { width:100%; aspect-ratio:9/16; background:#000; display:block; }
+@media (max-width:860px) { .anim { grid-template-columns:1fr; } .anim video { max-width:360px; } }
 </style>
 </head>
 <body>
@@ -259,6 +264,14 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
         <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/frames/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
         <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/frames/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
       </div>
+    </div>
+    <div class="anim r">
+      <div class="anim-txt">
+        <p class="label">Animatic · ritmo e voz</p>
+        <h3>Os mesmos frames, no tempo do filme.</h3>
+        <p>Para sentir o ritmo dos 30 segundos com a locução. A voz é a que vai no filme. A trilha e a mixagem ainda são provisórias, e o movimento entra a partir de amanhã.</p>
+      </div>
+      <video src="/byd-filme/producao/v/animatic.mp4" poster="/byd-filme/producao/img/frames/p10.webp?v=2" controls playsinline preload="metadata"></video>
     </div>
     <div class="after r">
       <div>
