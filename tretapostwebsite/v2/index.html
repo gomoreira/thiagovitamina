@@ -185,6 +185,17 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .panel .btn { justify-self: start; }
 .panel.ink .btn { --frame-c: #000; } .panel.film .btn { --frame-c: var(--film); }
 
+
+/* ---------- painéis com frame de filme no fundo (no lugar das cartelas de cor) ---------- */
+.panel--frame { background: #000; }
+.panel--frame::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--bg) center/cover; filter: brightness(.9) contrast(1.05);
+  transform: scale(calc(1.06 - (1 - min(1, abs(var(--off)))) * .06)); }
+.panel--frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.1) 30%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.82)); }
+.panel--frame .leak { opacity: calc((.35 + (1 - min(1, abs(var(--off)) * 3)) * .45) * .45); }
+.panel--frame .panel__grain { opacity: .3; }
+/* Pipeline: a película chega queimada e se recompõe quando o painel assenta (qualidade preservada até o fim) */
+.panel__burn { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: hard-light; }
 .panel--intro { background: transparent; }
 .panel--intro .t-h2 { grid-column: 1 / span 9; grid-row: 1; }
 .panel--intro .intro__text { grid-column: 1 / span 6; grid-row: 3; align-self: end; margin: 0; font-size: var(--fs-l); line-height: 1.5; max-width: 46ch; }
@@ -363,6 +374,10 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .bar__nav, .burger, .bar__tools { display: none !important; }
 .bar__mark { font-size: clamp(40px, 5.1vw, 74px); line-height: 1; letter-spacing: -.04em; }
 @media (max-width: 760px) { .bar__mark { font-size: 9.5vw; } }
+/* o logo é grande na abertura e encolhe quando o site começa, para não brigar com as bordas de película */
+.bar__mark { transition: font-size .5s cubic-bezier(.2,.7,.2,1), color .3s; }
+body.logo-small .bar__mark { font-size: 24px; }
+@media (max-width: 760px) { body.logo-small .bar__mark { font-size: 21px; } }
 .projector__strip, .projector__leak { display: none; }
 .projector__bg { object-fit: cover; opacity: .5; }
 .projector__grain { opacity: .12; }
@@ -392,6 +407,27 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .stack__title { position: relative; display: grid; gap: 8px; }
 .stack__title strong { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 125%; letter-spacing: -.035em; line-height: .95; font-size: var(--fs-2xl); }
 .stack__title span { font-size: var(--fs-l); opacity: .85; }
+
+/* ---------- frames de cada trabalho na horizontal (tipo carrossel do Instagram) ---------- */
+.stack__inner { position: absolute; inset: 0; color: var(--film); transform: scale(calc(1 - var(--cv) * .06)); filter: brightness(calc(1 - var(--cv) * .65)); transform-origin: 50% 30%; }
+.stack__frames { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.stack__frames::-webkit-scrollbar { display: none; }
+.stack__frames.drag { cursor: grabbing; scroll-snap-type: none; }
+.stack__frames img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; user-select: none; -webkit-user-drag: none; }
+.stack__inner::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 45% at 50% 50%, rgba(0,0,0,calc(.5 * (1 - var(--fi)))), transparent 75%), linear-gradient(rgba(0,0,0,.25), transparent 30%, transparent 70%, rgba(0,0,0,.45)); }
+.stack__item { --fi: 0; }
+.stack__inner .stack__title { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 10px; z-index: 2; pointer-events: none;
+  opacity: calc(1 - var(--fi)); transform: translateY(calc(var(--fi) * -12px)); transition: opacity .45s, transform .45s; }
+.stack__cap { position: absolute; z-index: 2; left: var(--gate-x); bottom: 28px; display: flex; gap: 14px; align-items: baseline; font-size: var(--fs-s); pointer-events: none; }
+.stack__cap b { font-weight: 700; opacity: var(--fi); transition: opacity .45s; }
+.stack__dots { position: absolute; z-index: 2; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: none; }
+.stack__dots i { width: 22px; height: 2px; background: var(--film-faint); transition: background .3s; } .stack__dots i.on { background: var(--film); }
+.stack__arrow { position: absolute; z-index: 3; top: 50%; width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; border: 1px solid var(--film-faint); background: rgba(0,0,0,.35); color: var(--film); cursor: pointer; transition: opacity .3s, border-color .2s; }
+.stack__arrow:hover { border-color: var(--film); } .stack__arrow[disabled] { opacity: 0; pointer-events: none; }
+.stack__arrow--l { left: var(--gate-x); } .stack__arrow--r { right: var(--gate-x); }
+.stack__arrow svg { width: 20px; height: 20px; }
+@media (hover: none) { .stack__arrow { display: none; } }
+@media (max-width: 760px) { .stack__dots { bottom: 74px; } }
 .stack__n { position: absolute; left: var(--gate-x); bottom: 28px; font-size: var(--fs-s); }
 @media (prefers-reduced-motion: reduce) { .stack__item { position: relative; } .stack__link { transform: none; filter: none; } }
 .panel__items dd { padding-left: 16px; }
@@ -435,7 +471,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
           <span class="abre__label"><b>Pipeline</b><span>Color management, mídia, workflow, automação e IA.</span></span>
         </a>
       </div>
-      <canvas class="abre__burn" aria-hidden="true"></canvas>
+      <canvas class="abre__burn" aria-hidden="true" hidden></canvas>
       <h1 class="sr-only" id="abre-t">TretaPost, Post production Management</h1>
       <div class="abre__after wrap">
         <p class="t-h3">Deixa a treta da pós com a gente.</p>
@@ -458,7 +494,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
         <p class="intro__text dim">Pós-produção costuma ser corrida de revezamento: cada etapa num fornecedor, o arquivo trocando de mão e a culpa também. Aqui é um time só, com gestão da pós do começo ao fim. Você contrata uma etapa ou o filme inteiro, e nada se perde no caminho.</p>
         <ul class="index"><li><a href="#sound" style="--c:#ff5a1f"><i></i>Sound</a></li><li><a href="#color" style="--c:#c44dff"><i></i>Color</a></li><li><a href="#pipeline" style="--c:#d81e1e"><i></i>Pipeline</a></li></ul>
       </section>
-      <article class="panel film" id="sound" style="--c:#ff5a1f" aria-labelledby="sound-t">
+      <article class="panel film panel--frame" id="sound" style="--c:#ff5a1f;--bg:url('/tretapostwebsite/assets/abertura/sound.jpg')" aria-labelledby="sound-t">
         <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
         <div class="panel__grain" aria-hidden="true"></div>
         <div class="rim rim--top" aria-hidden="true">
@@ -483,7 +519,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
           <a class="btn" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Pedir orçamento</a>
         </div>
       </article>
-      <article class="panel ink" id="color" style="--c:#c44dff" aria-labelledby="color-t">
+      <article class="panel film panel--frame" id="color" style="--c:#c44dff;--bg:url('/tretapostwebsite/assets/abertura/color.jpg')" aria-labelledby="color-t">
         <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
         <div class="panel__grain" aria-hidden="true"></div>
         <div class="rim rim--top" aria-hidden="true">
@@ -508,7 +544,8 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
           <a class="btn" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Pedir orçamento</a>
         </div>
       </article>
-      <article class="panel ink" id="pipeline" style="--c:#d81e1e" aria-labelledby="pipeline-t">
+      <article class="panel film panel--frame" id="pipeline" style="--c:#d81e1e;--bg:url('/tretapostwebsite/assets/abertura/pipeline.jpg')" aria-labelledby="pipeline-t">
+        <canvas class="panel__burn" aria-hidden="true"></canvas>
         <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
         <div class="panel__grain" aria-hidden="true"></div>
         <div class="rim rim--top" aria-hidden="true">
@@ -543,43 +580,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
       <h2 class="t-h2" id="trabalhos-t">O que a gente já fez</h2>
       <p class="dim">Uma parte do que já passou pela nossa ilha: campanhas, sessões e filmes de marca.</p>
     </div>
-    <ul class="stack">
-      <li class="stack__item" style="--img:url('/tretapostwebsite/assets/abertura/ppm.jpg')">
-        <a class="stack__link" href="#">
-          <span class="stack__media" aria-hidden="true"></span>
-          <span class="stack__title"><strong>Nome do projeto</strong><span>Post-production management</span></span>
-          <span class="stack__n dim">01 / 05</span>
-        </a>
-      </li>
-      <li class="stack__item" style="--img:url('/tretapostwebsite/assets/works/work1.jpg')">
-        <a class="stack__link" href="#">
-          <span class="stack__media" aria-hidden="true"></span>
-          <span class="stack__title"><strong>Nusa Coffee Mate</strong><span>Paid socials 2026</span></span>
-          <span class="stack__n dim">02 / 05</span>
-        </a>
-      </li>
-      <li class="stack__item" style="--img:url('/tretapostwebsite/assets/works/work2.jpg')">
-        <a class="stack__link" href="#">
-          <span class="stack__media" aria-hidden="true"></span>
-          <span class="stack__title"><strong>Abbott Libre Duo</strong><span>Campanha para redes</span></span>
-          <span class="stack__n dim">03 / 05</span>
-        </a>
-      </li>
-      <li class="stack__item" style="--img:url('/tretapostwebsite/assets/works/work3.jpg')">
-        <a class="stack__link" href="#">
-          <span class="stack__media" aria-hidden="true"></span>
-          <span class="stack__title"><strong>Primo Pobre Sessions</strong><span>Letícia Fialho</span></span>
-          <span class="stack__n dim">04 / 05</span>
-        </a>
-      </li>
-      <li class="stack__item" style="--img:url('/tretapostwebsite/assets/works/work4.jpg')">
-        <a class="stack__link" href="#">
-          <span class="stack__media" aria-hidden="true"></span>
-          <span class="stack__title"><strong>Muzak</strong><span>Clube da Escuta</span></span>
-          <span class="stack__n dim">05 / 05</span>
-        </a>
-      </li>
-    </ul>
+    <ul class="stack" id="stack"></ul>
   </section>
 
   <section class="section wrap grid crew" aria-labelledby="equipe-t">
@@ -749,14 +750,14 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     const p = reduce ? 1 : clamp(-r.top / (sec.offsetHeight - innerHeight));
     const st = pin.style;
     st.setProperty('--p', p.toFixed(4));
-    st.setProperty('--s', seg(p, .08, .40).toFixed(4));
-    st.setProperty('--side', seg(p, .38, .5).toFixed(4));
-    st.setProperty('--lab', seg(p, .78, .9).toFixed(4));
+    st.setProperty('--s', seg(p, .05, .55).toFixed(4));
+    st.setProperty('--side', seg(p, .35, .7).toFixed(4));
+    st.setProperty('--lab', seg(p, .62, .85).toFixed(4));
     // película entra em .40–.44, queima até .76 e o que sobra some até .80
-    const fl = reduce ? 0 : Math.min(clamp((p - .40) / .04), 1 - clamp((p - .74) / .06));
+    const fl = 0; // a queima saiu da abertura e foi para o Pipeline, ao contrário
     st.setProperty('--fl', fl.toFixed(4));
-    drawBurn(clamp((p - .42) / .34));
     pin.classList.toggle('is-open', p > .85);
+    document.body.classList.toggle('logo-small', r.bottom <= innerHeight + 2);
     const hp = clamp(p / .85);
     st.setProperty('--hp', hp.toFixed(4));
     hintN.textContent = String(Math.round(hp * 24)).padStart(2, '0');
@@ -781,7 +782,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
     cx.restore();
   }
-  if (!reduce) addEventListener('load', () => {
+  if (false) addEventListener('load', () => {
     for (let n = 0; n < N; n++) { const im = new Image(); im.decoding = 'async'; im.src = `/tretapostwebsite/assets/burn/b${String(n).padStart(2, '0')}.webp`; im.onload = () => frame(); frames.push(im); }
   });
   sizeBurn(); addEventListener('resize', sizeBurn);
@@ -836,6 +837,51 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 })();
 </script>
 <script>
+// trabalhos: para trocar ou somar projetos, é só editar esta lista (frames em ordem; o primeiro é a capa)
+const WORKS = [
+  { t: 'Nome do projeto', s: 'Post-production management', f: ['abertura/ppm.jpg', 'abertura/color.jpg', 'abertura/pipeline.jpg', 'abertura/sound.jpg'] },
+  { t: 'Nusa Coffee Mate', s: 'Paid socials 2026', f: ['works/work1.jpg', 'works/work2.jpg', 'works/work3.jpg'] },
+  { t: 'Abbott Libre Duo', s: 'Campanha para redes', f: ['works/work2.jpg', 'works/work4.jpg', 'works/work1.jpg'] },
+  { t: 'Primo Pobre Sessions', s: 'Letícia Fialho', f: ['works/work3.jpg', 'works/work5.jpg', 'works/work2.jpg'] },
+  { t: 'Muzak', s: 'Clube da Escuta', f: ['works/work4.jpg', 'works/work1.jpg', 'works/work5.jpg'] },
+];
+(() => {
+  const base = '/tretapostwebsite/assets/', ul = document.getElementById('stack'), n2 = v => String(v).padStart(2, '0');
+  const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+  ul.innerHTML = WORKS.map((w, i) => `
+      <li class="stack__item" aria-label="${w.t}, ${w.s}">
+        <div class="stack__inner">
+          <div class="stack__frames" tabindex="0" aria-label="Frames de ${w.t}">${w.f.map((f, j) => `<img src="${base + f}" alt="${w.t}, frame ${j + 1} de ${w.f.length}" draggable="false" loading="${i ? 'lazy' : 'eager'}" decoding="async">`).join('')}</div>
+          <span class="stack__title"><strong>${w.t}</strong><span>${w.s}</span></span>
+          <span class="stack__cap dim"><span>${n2(i + 1)} / ${n2(WORKS.length)}</span><b>${w.t}</b></span>
+          ${w.f.length > 1 ? `<span class="stack__dots" aria-hidden="true">${w.f.map((_, j) => `<i${j ? '' : ' class="on"'}></i>`).join('')}</span>
+          <button class="stack__arrow stack__arrow--l" type="button" aria-label="Frame anterior" disabled>${arrow('M15 5l-7 7 7 7')}</button>
+          <button class="stack__arrow stack__arrow--r" type="button" aria-label="Próximo frame">${arrow('M9 5l7 7-7 7')}</button>` : ''}
+        </div>
+      </li>`).join('');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ul.querySelectorAll('.stack__item').forEach(li => {
+    const r = li.querySelector('.stack__frames'), dots = [...li.querySelectorAll('.stack__dots i')], [l, rt] = li.querySelectorAll('.stack__arrow'), n = r.children.length;
+    const idx = () => Math.round(r.scrollLeft / r.clientWidth);
+    const go = d => r.scrollTo({ left: Math.max(0, Math.min(n - 1, idx() + d)) * r.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    r.addEventListener('scroll', () => {
+      const i = idx(), f = Math.min(1, r.scrollLeft / r.clientWidth);
+      li.style.setProperty('--fi', f.toFixed(3));                       // depois do primeiro frame o título dá lugar à imagem
+      dots.forEach((d, j) => d.classList.toggle('on', j === i));
+      if (l) { l.disabled = i === 0; rt.disabled = i === n - 1; }
+    }, { passive: true });
+    l?.addEventListener('click', () => go(-1)); rt?.addEventListener('click', () => go(1));
+    r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
+    // arrastar com o mouse
+    let dg = null;
+    r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; dg = { x: e.clientX, sl: r.scrollLeft, moved: false }; });
+    addEventListener('pointermove', e => { if (!dg) return; const dx = e.clientX - dg.x; if (!dg.moved && Math.abs(dx) < 6) return; dg.moved = true; r.classList.add('drag'); r.scrollLeft = dg.sl - dx; });
+    addEventListener('pointerup', e => { if (!dg) return; const d = dg; dg = null; if (!d.moved) return; const dx = e.clientX - d.x, w = r.clientWidth;
+      r.classList.remove('drag'); r.scrollTo({ left: Math.max(0, Math.min(n - 1, Math.round(d.sl / w) + (dx < -50 ? 1 : dx > 50 ? -1 : 0))) * w, behavior: reduce ? 'auto' : 'smooth' }); });
+  });
+})();
+</script>
+<script>
 (() => {
   const items = [...document.querySelectorAll('.stack__item')];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -847,6 +893,30 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     });
   }
   addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
+})();
+</script>
+
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const panel = document.getElementById('pipeline'), cv = panel.querySelector('.panel__burn'), cx = cv.getContext('2d');
+  const N = 49, frames = [];
+  function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(panel.clientWidth * r); cv.height = Math.round(panel.clientHeight * r); }
+  function draw() {
+    const off = Math.max(0, parseFloat(getComputedStyle(panel).getPropertyValue('--off')) || 0);
+    // off 1 = painel entrando (filme destruído); off 0 = painel no lugar (imagem íntegra)
+    const q = Math.min(1, off / .75), alpha = Math.min(1, off / .12);
+    cx.clearRect(0, 0, cv.width, cv.height);
+    if (alpha <= 0) return;
+    const im = frames[Math.round(8 + q * (N - 9))]; if (!im || !im.complete || !im.naturalWidth) return;
+    const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    cx.globalAlpha = alpha; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); cx.globalAlpha = 1;
+  }
+  addEventListener('load', () => {
+    for (let n = 0; n < N; n++) { const im = new Image(); im.decoding = 'async'; im.src = `/tretapostwebsite/assets/burn/b${String(n).padStart(2, '0')}.webp`; im.onload = draw; frames.push(im); }
+  });
+  size(); addEventListener('resize', () => { size(); draw(); });
+  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
 })();
 </script>
 </body>
