@@ -193,7 +193,7 @@ inicio = re.sub(r"\{\{img:([^|}]+)\|([^|}]*)\|([^|}]*)(?:\|([^}]*))?\}\}",
                 lambda m: img(m[1], m[2], m[3], m[4] or "lazy", sizes="100vw" if m[1] == "hero" else "(min-width:820px) 42vw, 100vw"), inicio)
 inicio = inicio.replace("{{symbol}}", symbol).replace("{{cards}}", "".join(card(v) for v in viagens)).replace("{{whatsapp}}", whatsapp())
 import og
-og.make(SRC / "img/hero.jpg", OUT / "assets/og/inicio.jpg", "O que interessa é o", "tempo vivido", "Viagens em pequenos grupos", focus=(0.5, 0.7))
+og.make(SRC / "img/hero.jpg", OUT / "assets/og/inicio.jpg", "Viagens", "bem vividas", "Viagens em pequenos grupos", focus=(0.5, 0.7))
 AGENCIA = {"@type": "TravelAgency", "name": "Andante", "description": site["descricao"], "url": absu("/"),
            "logo": absu("/assets/icons/icon-512.png"), "image": absu("/assets/og/inicio.jpg"), "slogan": "Viagens bem vividas."}
 page("", "Andante · Viagens bem vividas", inicio, "home",
