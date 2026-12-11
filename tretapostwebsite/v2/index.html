@@ -428,6 +428,17 @@ body.logo-small .bar__mark { font-size: 24px; }
 .stack__arrow svg { width: 20px; height: 20px; }
 @media (hover: none) { .stack__arrow { display: none; } }
 @media (max-width: 760px) { .stack__dots { bottom: 74px; } }
+.stack__credits { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 10px; font-size: var(--fs-s); opacity: .9; }
+.stack__credits em { font-style: normal; opacity: .6; margin-right: 4px; }
+/* celular em pé: o frame aparece inteiro (sem cortar o scope) e o título vai para baixo dele */
+@media (orientation: portrait) {
+  .stack__frames img { object-fit: contain; background: #000; }
+  .stack__inner .stack__title { place-content: start center; padding: calc(50svh + 25vw) 20px 0; }
+  .stack__inner .stack__title strong { font-size: 9vw; }
+  .stack__inner::after { background: none; }
+  .stack__arrow { display: none; }
+  .stack__dots { gap: 5px; } .stack__dots i { width: 10px; }
+}
 .stack__n { position: absolute; left: var(--gate-x); bottom: 28px; font-size: var(--fs-s); }
 @media (prefers-reduced-motion: reduce) { .stack__item { position: relative; } .stack__link { transform: none; filter: none; } }
 .panel__items dd { padding-left: 16px; }
@@ -839,11 +850,9 @@ body.logo-small .bar__mark { font-size: 24px; }
 <script>
 // trabalhos: para trocar ou somar projetos, é só editar esta lista (frames em ordem; o primeiro é a capa)
 const WORKS = [
-  { t: 'Nome do projeto', s: 'Post-production management', f: ['abertura/ppm.jpg', 'abertura/color.jpg', 'abertura/pipeline.jpg', 'abertura/sound.jpg'] },
-  { t: 'Nusa Coffee Mate', s: 'Paid socials 2026', f: ['works/work1.jpg', 'works/work2.jpg', 'works/work3.jpg'] },
-  { t: 'Abbott Libre Duo', s: 'Campanha para redes', f: ['works/work2.jpg', 'works/work4.jpg', 'works/work1.jpg'] },
-  { t: 'Primo Pobre Sessions', s: 'Letícia Fialho', f: ['works/work3.jpg', 'works/work5.jpg', 'works/work2.jpg'] },
-  { t: 'Muzak', s: 'Clube da Escuta', f: ['works/work4.jpg', 'works/work1.jpg', 'works/work5.jpg'] },
+  { t: 'Sportingbet Werdum', s: 'Publicidade', c: [['Cor', 'Luca Leocádio'], ['Direção', 'Antonio Torriani']], f: ['trabalhos/sportingbet/01.jpg', 'trabalhos/sportingbet/02.jpg', 'trabalhos/sportingbet/03.jpg', 'trabalhos/sportingbet/04.jpg', 'trabalhos/sportingbet/05.jpg', 'trabalhos/sportingbet/06.jpg', 'trabalhos/sportingbet/07.jpg', 'trabalhos/sportingbet/08.jpg', 'trabalhos/sportingbet/09.jpg'] },
+  { t: 'Maldivas', s: 'Série', c: [['Cor', 'Adonias Dantas'], ['Direção', 'José Alvarenga Jr. e Daina Giannecchini'], ['Fotografia', 'André Faccioli']], f: ['trabalhos/maldivas/01.jpg', 'trabalhos/maldivas/02.jpg', 'trabalhos/maldivas/03.jpg', 'trabalhos/maldivas/04.jpg', 'trabalhos/maldivas/05.jpg', 'trabalhos/maldivas/06.jpg', 'trabalhos/maldivas/07.jpg', 'trabalhos/maldivas/08.jpg', 'trabalhos/maldivas/09.jpg', 'trabalhos/maldivas/10.jpg', 'trabalhos/maldivas/11.jpg', 'trabalhos/maldivas/12.jpg', 'trabalhos/maldivas/13.jpg', 'trabalhos/maldivas/14.jpg', 'trabalhos/maldivas/15.jpg', 'trabalhos/maldivas/16.jpg'] },
+  { t: 'Seara Gourmet', s: 'Publicidade', c: [['Cor', 'Luca Leocádio'], ['Direção', 'Fred Luz'], ['Fotografia', 'JR Junior']], f: ['trabalhos/seara/01.jpg', 'trabalhos/seara/02.jpg', 'trabalhos/seara/03.jpg', 'trabalhos/seara/04.jpg', 'trabalhos/seara/05.jpg', 'trabalhos/seara/06.jpg'] },
 ];
 (() => {
   const base = '/tretapostwebsite/assets/', ul = document.getElementById('stack'), n2 = v => String(v).padStart(2, '0');
@@ -852,7 +861,7 @@ const WORKS = [
       <li class="stack__item" aria-label="${w.t}, ${w.s}">
         <div class="stack__inner">
           <div class="stack__frames" tabindex="0" aria-label="Frames de ${w.t}">${w.f.map((f, j) => `<img src="${base + f}" alt="${w.t}, frame ${j + 1} de ${w.f.length}" draggable="false" loading="${i ? 'lazy' : 'eager'}" decoding="async">`).join('')}</div>
-          <span class="stack__title"><strong>${w.t}</strong><span>${w.s}</span></span>
+          <span class="stack__title"><strong>${w.t}</strong><span>${w.s}</span>${w.c ? `<span class="stack__credits">${w.c.map(([r, n]) => `<span><em>${r}</em> ${n}</span>`).join('')}</span>` : ''}</span>
           <span class="stack__cap dim"><span>${n2(i + 1)} / ${n2(WORKS.length)}</span><b>${w.t}</b></span>
           ${w.f.length > 1 ? `<span class="stack__dots" aria-hidden="true">${w.f.map((_, j) => `<i${j ? '' : ' class="on"'}></i>`).join('')}</span>
           <button class="stack__arrow stack__arrow--l" type="button" aria-label="Frame anterior" disabled>${arrow('M15 5l-7 7 7 7')}</button>
