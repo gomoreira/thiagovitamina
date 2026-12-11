@@ -347,6 +347,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__burn::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,240,220,.0) 0 18px, rgba(255,240,220,.18) 19px, rgba(255,240,220,0) 22px 61px); mix-blend-mode: screen; }
 .abre__title { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; opacity: var(--t); transform: scale(calc(1 - (1 - var(--t)) * .08)); pointer-events: none;
   background: radial-gradient(60% 50% at 50% 50%, rgba(0,0,0,.45), transparent 75%); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .abre__mark { margin: 0; font-size: var(--fs-3xl); line-height: .9; }
 .abre__tag { margin: 0; font-family: "Archivo", sans-serif; font-weight: 300; font-stretch: 125%; letter-spacing: .32em; font-size: clamp(13px, 1.2vw, 18px); text-transform: uppercase; }
 .abre__sub { margin: 0; display: flex; align-items: center; gap: .8em; font-family: "Archivo", sans-serif; font-weight: 700; font-stretch: 125%; letter-spacing: .02em; font-size: clamp(14px, 1.4vw, 21px); }
@@ -395,7 +396,6 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     <a href="#contato">Contato</a>
   </nav>
   <div class="bar__tools">
-    <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Ligar o som"><svg class="spk" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><path d="M5 12h5l7-6v20l-7-6H5z"/><path class="spk__x" d="M22 12l7 8M29 12l-7 8"/><path class="spk__w spk__w1" d="M21 12.5a5 5 0 0 1 0 7"/><path class="spk__w spk__w2" d="M24.5 9a10 10 0 0 1 0 14"/></svg></button>
     <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
   </div>
 </header>
@@ -409,13 +409,13 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
   <section class="abre" id="abre" aria-labelledby="abre-t">
     <div class="abre__pin">
       <div class="abre__stage">
-        <a class="abre__card abre__card--l" href="#picture" style="--img:url('/tretapostwebsite/assets/works/work2.jpg')">
-          <span class="abre__img" aria-hidden="true"></span>
-          <span class="abre__label"><b>Picture</b><span>Cor, conform, finishing, HDR e VFX.</span></span>
-        </a>
-        <a class="abre__card abre__card--c" href="#sound" style="--img:url('/tretapostwebsite/assets/works/work1.jpg')">
+        <a class="abre__card abre__card--l" href="#sound" style="--img:url('/tretapostwebsite/assets/works/work1.jpg')">
           <span class="abre__img" aria-hidden="true"></span>
           <span class="abre__label"><b>Sound</b><span>Produção de áudio, sound design, mix e finalização.</span></span>
+        </a>
+        <a class="abre__card abre__card--c" href="#color" style="--img:url('/tretapostwebsite/assets/works/work2.jpg')">
+          <span class="abre__img" aria-hidden="true"></span>
+          <span class="abre__label"><b>Color</b><span>Cor, conform, finishing, HDR e VFX.</span></span>
         </a>
         <a class="abre__card abre__card--r" href="#pipeline" style="--img:url('/tretapostwebsite/assets/works/work3.jpg')">
           <span class="abre__img" aria-hidden="true"></span>
@@ -423,11 +423,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
         </a>
       </div>
       <div class="abre__burn" aria-hidden="true"></div>
-      <div class="abre__title">
-        <h1 class="wordmark abre__mark" id="abre-t" data-flicker>TretaPost</h1>
-        <p class="abre__tag">Picture - Sound - Pipeline</p>
-        <p class="abre__sub"><i></i>Post production Management<i></i></p>
-      </div>
+      <h1 class="sr-only" id="abre-t">TretaPost, Post production Management</h1>
       <div class="abre__after wrap">
         <p class="t-h3">Deixa a treta da pós com a gente.</p>
         <a class="btn btn--solid" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Mandar um briefing</a>
@@ -447,33 +443,8 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
         </pattern></defs><rect width="100%" height="30" fill="url(#kpi1)"/></svg></div>
         <h2 class="t-h2" id="servicos-t">O que a gente faz</h2>
         <p class="intro__text dim">Pós-produção costuma ser corrida de revezamento: cada etapa num fornecedor, o arquivo trocando de mão e a culpa também. Aqui é um time só, com gestão da pós do começo ao fim. Você contrata uma etapa ou o filme inteiro, e nada se perde no caminho.</p>
-        <ul class="index"><li><a href="#picture" style="--c:#c44dff"><i></i>Picture</a></li><li><a href="#sound" style="--c:#ff5a1f"><i></i>Sound</a></li><li><a href="#pipeline" style="--c:#d81e1e"><i></i>Pipeline</a></li></ul>
+        <ul class="index"><li><a href="#sound" style="--c:#ff5a1f"><i></i>Sound</a></li><li><a href="#color" style="--c:#c44dff"><i></i>Color</a></li><li><a href="#pipeline" style="--c:#d81e1e"><i></i>Pipeline</a></li></ul>
       </section>
-      <article class="panel ink" id="picture" style="--c:#c44dff" aria-labelledby="picture-t">
-        <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
-        <div class="panel__grain" aria-hidden="true"></div>
-        <div class="rim rim--top" aria-hidden="true">
-      <svg class="rim__holes" width="100%" height="30"><defs>
-        <pattern id="kpt2" width="34" height="30" patternUnits="userSpaceOnUse">
-          <rect x="10" y="5" width="14" height="20" rx="2.6"/>
-        </pattern></defs><rect width="100%" height="30" fill="url(#kpt2)"/></svg><div class="rim__codes" aria-hidden="true"><span>TP 5219    4</span><span>TP 5220   20</span><span>TP 5221   36</span><span>TP 5222   52</span><span>TP 5223   68</span><span>TP 5224   84</span><span>TP 5225  100</span><span>TP 5226  116</span><span>TP 5227  132</span><span>TP 5228  148</span><span>TP 5229  164</span><span>TP 5230  180</span><span>TP 5231  196</span><span>TP 5232  212</span></div></div>
-        <div class="rim rim--bottom" aria-hidden="true">
-      <svg class="rim__holes" width="100%" height="30"><defs>
-        <pattern id="kpb2" width="34" height="30" patternUnits="userSpaceOnUse">
-          <rect x="10" y="5" width="14" height="20" rx="2.6"/>
-        </pattern></defs><rect width="100%" height="30" fill="url(#kpb2)"/></svg><div class="rim__codes" aria-hidden="true"><span>TP 5219    4</span><span>TP 5220   20</span><span>TP 5221   36</span><span>TP 5222   52</span><span>TP 5223   68</span><span>TP 5224   84</span><span>TP 5225  100</span><span>TP 5226  116</span><span>TP 5227  132</span><span>TP 5228  148</span><span>TP 5229  164</span><span>TP 5230  180</span><span>TP 5231  196</span><span>TP 5232  212</span></div></div>
-        <h3 class="panel__name t-display" id="picture-t">Picture</h3>
-        <div class="panel__lead">
-          <p class="t-h3">Cor que conta a história.</p>
-          <p>Color grading, conform, finishing e VFX no mesmo lugar. Do look ao master, HDR para as telas que brilham e SDR fiel para todo o resto.</p>
-          <p class="muted">Montamos o look junto com você, aplicamos no corte inteiro, resolvemos os efeitos e entregamos uma versão para cada saída, conferida antes de ir pro ar.</p>
-        </div>
-        <div class="panel__side">
-          <dl class="panel__items"><dt>Color</dt><dd>look, grading e mastering em HDR e SDR</dd><dt>Finishing</dt><dd>conform e acabamento do corte final</dd><dt>VFX</dt><dd>composição, limpeza e integração com artistas parceiros</dd></dl>
-          <p class="panel__meta"><span><b>Entregamos em</b> HDR10 e HLG, SDR Rec.709, EXR para VFX.</span><span><b>Bom para</b> publicidade, cinema e conteúdo para streaming.</span></p>
-          <a class="btn" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Pedir orçamento</a>
-        </div>
-      </article>
       <article class="panel film" id="sound" style="--c:#ff5a1f" aria-labelledby="sound-t">
         <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
         <div class="panel__grain" aria-hidden="true"></div>
@@ -496,6 +467,31 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
         <div class="panel__side">
           <dl class="panel__items"><dt>Edição</dt><dd>montagem de som e diálogo</dd><dt>Sound design</dt><dd>efeitos, ambiências e foley</dd><dt>Mixagem</dt><dd>mix final para cada tela onde o filme vai passar</dd></dl>
           <p class="panel__meta"><span><b>Entregamos em</b> Stems separados, Mix 5.1 e estéreo, Versões para redes.</span><span><b>Bom para</b> campanhas, filmes de marca, clipes e séries.</span></p>
+          <a class="btn" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Pedir orçamento</a>
+        </div>
+      </article>
+      <article class="panel ink" id="color" style="--c:#c44dff" aria-labelledby="color-t">
+        <div class="leak leak--a" aria-hidden="true"></div><div class="leak leak--b" aria-hidden="true"></div>
+        <div class="panel__grain" aria-hidden="true"></div>
+        <div class="rim rim--top" aria-hidden="true">
+      <svg class="rim__holes" width="100%" height="30"><defs>
+        <pattern id="kpt2" width="34" height="30" patternUnits="userSpaceOnUse">
+          <rect x="10" y="5" width="14" height="20" rx="2.6"/>
+        </pattern></defs><rect width="100%" height="30" fill="url(#kpt2)"/></svg><div class="rim__codes" aria-hidden="true"><span>TP 5219    4</span><span>TP 5220   20</span><span>TP 5221   36</span><span>TP 5222   52</span><span>TP 5223   68</span><span>TP 5224   84</span><span>TP 5225  100</span><span>TP 5226  116</span><span>TP 5227  132</span><span>TP 5228  148</span><span>TP 5229  164</span><span>TP 5230  180</span><span>TP 5231  196</span><span>TP 5232  212</span></div></div>
+        <div class="rim rim--bottom" aria-hidden="true">
+      <svg class="rim__holes" width="100%" height="30"><defs>
+        <pattern id="kpb2" width="34" height="30" patternUnits="userSpaceOnUse">
+          <rect x="10" y="5" width="14" height="20" rx="2.6"/>
+        </pattern></defs><rect width="100%" height="30" fill="url(#kpb2)"/></svg><div class="rim__codes" aria-hidden="true"><span>TP 5219    4</span><span>TP 5220   20</span><span>TP 5221   36</span><span>TP 5222   52</span><span>TP 5223   68</span><span>TP 5224   84</span><span>TP 5225  100</span><span>TP 5226  116</span><span>TP 5227  132</span><span>TP 5228  148</span><span>TP 5229  164</span><span>TP 5230  180</span><span>TP 5231  196</span><span>TP 5232  212</span></div></div>
+        <h3 class="panel__name t-display" id="color-t">Color</h3>
+        <div class="panel__lead">
+          <p class="t-h3">Cor que conta a história.</p>
+          <p>Color grading, conform, finishing e VFX no mesmo lugar. Do look ao master, HDR para as telas que brilham e SDR fiel para todo o resto.</p>
+          <p class="muted">Montamos o look junto com você, aplicamos no corte inteiro, resolvemos os efeitos e entregamos uma versão para cada saída, conferida antes de ir pro ar.</p>
+        </div>
+        <div class="panel__side">
+          <dl class="panel__items"><dt>Color</dt><dd>look, grading e mastering em HDR e SDR</dd><dt>Finishing</dt><dd>conform e acabamento do corte final</dd><dt>VFX</dt><dd>composição, limpeza e integração com artistas parceiros</dd></dl>
+          <p class="panel__meta"><span><b>Entregamos em</b> HDR10 e HLG, SDR Rec.709, EXR para VFX.</span><span><b>Bom para</b> publicidade, cinema e conteúdo para streaming.</span></p>
           <a class="btn" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Pedir orçamento</a>
         </div>
       </article>
