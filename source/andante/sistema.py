@@ -27,6 +27,10 @@ TOKENS = """
 """
 
 MANUAL = """
+/* menu aberto na sem serifa, como no wireframe da Andante (Tiago, 11/12) */
+.menu__list a{font-family:var(--sans);font-weight:500;font-style:normal}
+.menu__list a[aria-current=page]{font-style:normal}
+@media (hover:hover){.menu__list a:hover{font-style:normal;color:var(--red)}}
 /* faixa preta da abertura, só no desktop (Lucas, 25/11): frase mais delicada e respiro maior antes da próxima faixa */
 @media (min-width:820px){.intro{padding-bottom:var(--s24)}.intro__text{font-size:20px;line-height:28px}}
 @media (min-width:1100px){.intro{padding-top:160px;padding-bottom:160px}} /* Lucas, 9/12: mais respiro em cima e embaixo da faixa preta no desktop */
