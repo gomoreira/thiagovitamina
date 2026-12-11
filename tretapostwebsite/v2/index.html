@@ -325,7 +325,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; --p: 0; --s: 0; --side: 0; --lab: 0; --t: 1; --fl: 0; }
 .abre__stage { position: absolute; inset: 0; }
 .abre__card { position: absolute; top: 50%; left: 50%; display: block; overflow: hidden; color: var(--film); text-decoration: none; background: #000; }
-.abre__img { position: absolute; inset: 0; background: var(--img) center/cover; filter: brightness(.92) contrast(1.06); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.abre__img { position: absolute; inset: 0; background: var(--img) var(--pos, center)/cover; filter: brightness(.92) contrast(1.06); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .abre__card:hover .abre__img { transform: scale(1.04); }
 .abre__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.82)); opacity: var(--lab); }
 /* card do meio: começa em tela cheia e encolhe até virar card */
@@ -409,15 +409,15 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
   <section class="abre" id="abre" aria-labelledby="abre-t">
     <div class="abre__pin">
       <div class="abre__stage">
-        <a class="abre__card abre__card--l" href="#sound" style="--img:url('/tretapostwebsite/assets/works/work1.jpg')">
+        <a class="abre__card abre__card--l" href="#sound" style="--img:url('/tretapostwebsite/assets/abertura/sound.jpg');--pos:62% center">
           <span class="abre__img" aria-hidden="true"></span>
           <span class="abre__label"><b>Sound</b><span>Produção de áudio, sound design, mix e finalização.</span></span>
         </a>
-        <a class="abre__card abre__card--c" href="#color" style="--img:url('/tretapostwebsite/assets/works/work2.jpg')">
+        <a class="abre__card abre__card--c" href="#color" style="--img:url('/tretapostwebsite/assets/abertura/color.jpg')">
           <span class="abre__img" aria-hidden="true"></span>
           <span class="abre__label"><b>Color</b><span>Cor, conform, finishing, HDR e VFX.</span></span>
         </a>
-        <a class="abre__card abre__card--r" href="#pipeline" style="--img:url('/tretapostwebsite/assets/works/work3.jpg')">
+        <a class="abre__card abre__card--r" href="#pipeline" style="--img:url('/tretapostwebsite/assets/abertura/pipeline.jpg');--pos:58% center">
           <span class="abre__img" aria-hidden="true"></span>
           <span class="abre__label"><b>Pipeline</b><span>Color management, mídia, workflow, automação e IA.</span></span>
         </a>
