@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF7F2">
-<title>Fazmie · auditoria e plano de redesign · Thiago Vitamina</title>
+<title>Fazmie · prévia da auditoria e proposta · Thiago Vitamina</title>
 <meta name="description" content="Auditoria de UX, posicionamento de marca, posicionamento dos canais, mascote e o plano de execução do redesign do Fazmie.">
 <link rel="canonical" href="https://thiagovitamina.com/fazmie">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fazmie · auditoria e plano de redesign">
-<meta property="og:description" content="O que ouvimos, o que encontramos no app e como chegar lá em cerca de 10 semanas.">
+<meta property="og:title" content="Fazmie · prévia da auditoria e proposta">
+<meta property="og:description" content="Uma prévia da auditoria completa do app e uma proposta para resolver tudo em cerca de 12 semanas.">
 <meta property="og:image" content="https://thiagovitamina.com/fazmie/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -199,7 +199,7 @@ button.tile:hover{transform:translateY(-3px)}
 /* plano */
 .gantt-scroll{overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 8px}
 .gantt{--name:240px;position:relative;min-width:780px;background:var(--paper);border-radius:32px;padding:24px 28px 56px}
-.gantt .head,.gantt .row{display:grid;grid-template-columns:var(--name) repeat(11,1fr);align-items:center}
+.gantt .head,.gantt .row{display:grid;grid-template-columns:var(--name) repeat(12,1fr);align-items:center}
 .gantt .head span{font-size:13px;color:var(--mute);text-align:center;padding-bottom:10px}
 .gantt .head span:first-child{text-align:left}
 .gantt .row{border-top:1px solid var(--rule);min-height:64px}
@@ -210,7 +210,7 @@ button.tile:hover{transform:translateY(-3px)}
 .bar.opt{background:transparent;border:1.5px dashed #CDBFC5;color:var(--mute)}
 .gantt.in .bar{transform:scaleX(1)}
 .gantt .row:nth-child(3) .bar{transition-delay:.1s}.gantt .row:nth-child(4) .bar{transition-delay:.2s}.gantt .row:nth-child(5) .bar{transition-delay:.3s}.gantt .row:nth-child(6) .bar{transition-delay:.4s}.gantt .row:nth-child(7) .bar{transition-delay:.5s}.gantt .row:nth-child(8) .bar{transition-delay:.6s}
-.gate{position:absolute;top:20px;bottom:20px;left:calc(28px + var(--name) + (100% - 56px - var(--name)) * 3 / 11);border-left:2px dashed var(--rose);pointer-events:none}
+.gate{position:absolute;top:20px;bottom:20px;left:calc(28px + var(--name) + (100% - 56px - var(--name)) * 4 / 12);border-left:2px dashed var(--rose);pointer-events:none}
 .gate span{position:absolute;bottom:0;left:10px;white-space:nowrap;font-weight:800;font-size:13px;color:var(--rose)}
 .plan-notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:40px 0 80px}
 .plan-notes p{font-size:18px;text-wrap:pretty}
@@ -252,6 +252,24 @@ button.tile:hover{transform:translateY(-3px)}
 .moods{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .moods li{border:1px solid var(--rule);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:600}
 
+
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:-8px 0 36px}
+.pill.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.pill.ghost:hover{background:var(--wine);color:#fff}
+.hero .kicker{display:block;margin-bottom:16px}
+.full{margin-top:112px;scroll-margin-top:72px}
+.areas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.areas li{background:var(--paper);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.areas h3{font-family:var(--display);font-weight:500;font-size:20px;line-height:1.2}
+.areas p{font-size:15px;color:var(--mute);text-wrap:pretty}
+.st{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--cream-2);color:var(--mute)}
+.st.on{background:var(--rose);color:#fff}
+.full-cta{margin-top:24px;background:var(--wine);color:#fff;border-radius:32px;padding:36px 40px;display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center}
+.full-cta p{font-size:19px;max-width:56ch;text-wrap:pretty}
+.full-cta .pill{background:#fff;color:var(--wine)}
+.full-cta .pill:hover{background:var(--mark-deep);color:var(--deep)}
+.full-cta .pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+
 /* fechamento escuro */
 .deep{background:var(--deep);color:var(--on-deep);padding:112px 0 96px;text-align:center}
 .deep .rir{margin-bottom:28px}
@@ -272,6 +290,8 @@ footer a{color:var(--on-deep)}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.bar{transform:none;transition:none}.rir{animation:none}html{scroll-behavior:auto}}
 
 @media (max-width:1060px){
+  .areas{grid-template-columns:1fr 1fr}
+  .full-cta{grid-template-columns:1fr}
   .channels{grid-template-columns:1fr 1fr}
   .cols3.four{grid-template-columns:1fr 1fr}
   .audit{grid-template-columns:1fr 1fr}
@@ -283,7 +303,9 @@ footer a{color:var(--on-deep)}
   .top nav{display:none}
   section.band{padding:80px 0}
   .hero{padding:48px 0 72px}
-  .cols3,.cols3.four,.channels{grid-template-columns:1fr;gap:28px}
+  .cols3,.cols3.four,.channels,.areas{grid-template-columns:1fr;gap:28px}
+  .areas{gap:12px}
+  .full-cta{padding:28px 24px}
   .channels{gap:16px}
   .consult{grid-template-columns:1fr;padding:32px 24px;gap:24px}
   .audit{grid-template-columns:1fr}
@@ -325,15 +347,17 @@ footer a{color:var(--on-deep)}
 <section class="hero" id="topo" aria-labelledby="titulo">
   <div class="wrap">
     <div class="rir"><img src="/fazmie/mascote.webp" width="640" height="616" alt="O mascote do Fazmie, um bichinho de feltro branco com anteninhas azuis, gargalhando."></div>
+    <span class="kicker">Auditoria do aplicativo · prévia</span>
     <h1 id="titulo" class="display h-xl">Um app de finanças para quem <mark>não gosta de app de finanças.</mark></h1>
-    <p class="lede">A leitura do Fazmie depois da nossa conversa de 10/12: o que ouvimos, o que encontramos no app, como a marca e cada canal devem se posicionar, e quanto tempo leva para chegar lá, sem mexer no que já funciona.</p>
+    <p class="lede">Uma prévia da auditoria do Fazmie, depois da nossa conversa de 10/12: alguns dos problemas que já aparecem na tela principal. A auditoria completa cobre experiência, acessibilidade, contraste, performance, conteúdo, mensagens, marca e canais, e vem com uma proposta para resolver tudo sem parar o app.</p>
+    <div class="hero-cta"><a class="pill" href="#completa">Ver a auditoria completa</a><a class="pill ghost" href="#plano">Ver a proposta</a></div>
     <ul class="chips">
-      <li><b>236 h</b>de trabalho</li>
-      <li><b>~11</b>semanas em meio período</li>
+      <li><b>252 h</b>de trabalho</li>
+      <li><b>~12</b>semanas em meio período</li>
       <li><b>6</b>canais posicionados</li>
-      <li><b>S3</b>marco do posicionamento</li>
+      <li><b>8</b>frentes auditadas</li>
     </ul>
-    <p class="meta">Auditoria e plano de redesign · 10 de dezembro de 2026</p>
+    <p class="meta">Prévia da auditoria e proposta · 10 de dezembro de 2026</p>
   </div>
 </section>
 
@@ -359,7 +383,7 @@ footer a{color:var(--on-deep)}
 <section class="band cream" id="auditoria" aria-labelledby="h-auditoria">
   <div class="wrap">
     <div class="sec-head rise">
-      <span class="kicker">02 · Auditoria de UX</span>
+      <span class="kicker">02 · Prévia da auditoria</span>
       <h2 id="h-auditoria" class="display h-lg">A lógica é forte. O problema é <mark>a quantidade de coisa</mark> na frente da pessoa.</h2>
     </div>
 
@@ -378,34 +402,37 @@ footer a{color:var(--on-deep)}
             <span class="box" data-b="1"></span>
           </div>
         </div>
-        <figcaption>A tela Hoje como está no ar, no modo Ciclo com folga. Toque nos cards para ver cada ponto.</figcaption>
+        <figcaption>A tela Hoje como está no ar, no modo Ciclo com folga. Toque nos 4 primeiros cards para ver cada ponto na tela.</figcaption>
       </figure>
 
       <div class="side">
-        <div class="tile good rise"><h3>O que funciona e fica</h3><ul>
-          <li><b>Os 4 modos do ciclo.</b> No modo Falta nunca aparece número negativo, só o que já está coberto.</li>
-          <li><b>Uma pergunta no topo:</b> quanto dá para viver esta semana.</li>
-          <li><b>A régua documentada no Figma</b>, com os textos ligados ao código.</li>
-          <li><b>O Priorizar como simulação:</b> nada muda até tocar em Aplicar.</li>
-        </ul></div>
         <div class="tile rise"><span class="row"><span class="num">5</span><span class="tag media">Média</span></span><h3>Configurar é complexo</h3><p>Perfil, Orçamento, Conexões e WhatsApp com muitas opções de uma vez. Trava a ativação logo no começo.</p></div>
         <div class="tile rise"><span class="row"><span class="num">6</span><span class="tag media">Média</span></span><h3>O cartão confunde</h3><p>O valor é uma referência, não o extrato. Quem vem de app de banco espera outra coisa.</p></div>
         <div class="tile rise"><span class="row"><span class="num">7</span><span class="tag alta">Alta</span></span><h3>Ainda sem números de base</h3><p>Faltam ativação e retenção D1, D7 e D30 de hoje. Sem a base, não dá para provar que o redesign melhorou algo.</p></div>
+        <div class="tile rise"><span class="row"><span class="num">8</span><span class="tag alta">Alta</span></span><h3>Contraste abaixo do mínimo</h3><p>Os textos pequenos dentro do card rosa ficam entre 4,1 e 4,4 para 1, abaixo dos 4,5 para 1 que o WCAG AA pede. "Livre nesta semana" ainda vem em caixa alta.</p></div>
       </div>
     </div>
 
-    <div class="sec-head rise" style="margin:112px 0 48px">
-      <span class="kicker">O que fazer com isso</span>
-      <h2 class="display h-md">Seis ajustes que <mark>tiram peso</mark> sem tirar função.</h2>
+    <div id="completa" class="full rise">
+      <div class="sec-head" style="margin-bottom:48px">
+        <span class="kicker">A auditoria completa</span>
+        <h2 class="display h-md">O que você viu é uma amostra. A completa olha <mark>o app inteiro, em 8 frentes.</mark></h2>
+      </div>
+      <ul class="areas">
+        <li><span class="st on">Na prévia</span><h3>Experiência e jornadas</h3><p>As 13 jornadas do Figma, do cadastro ao Pro, com o que trava, confunde ou sobra.</p></li>
+        <li><span class="st on">Na prévia</span><h3>Contraste e cor</h3><p>Cada combinação de texto e fundo medida, nos 4 modos do ciclo.</p></li>
+        <li><span class="st">Só na completa</span><h3>Acessibilidade</h3><p>WCAG 2.2 AA: leitor de tela, tamanho de toque, fonte ampliada, foco e movimento.</p></li>
+        <li><span class="st">Só na completa</span><h3>Performance</h3><p>Abertura do app, tempo até a tela Hoje aparecer, telas brancas e erros registrados.</p></li>
+        <li><span class="st on">Na prévia</span><h3>Conteúdo e UX writing</h3><p>Termos, tom, consistência e o glossário do produto.</p></li>
+        <li><span class="st">Só na completa</span><h3>Régua de mensagens</h3><p>Os 11 avisos, o aviso das 8h, pushes e e-mails: quando falam, o que dizem e se trazem a pessoa de volta.</p></li>
+        <li><span class="st">Só na completa</span><h3>Posicionamento de marca</h3><p>A promessa, a voz e a identidade visual, contra o que o produto entrega de verdade.</p></li>
+        <li><span class="st">Só na completa</span><h3>Canais</h3><p>Instagram, canal do WhatsApp, e-mails, transacionais, site e App Store.</p></li>
+      </ul>
+      <div class="full-cta">
+        <p>A auditoria completa é a primeira fase da proposta: <b>2 semanas, cerca de 32 horas.</b> Cada problema sai priorizado, com o impacto e a solução indicada, junto com as métricas de partida do painel de admin.</p>
+        <div class="hero-cta" style="justify-content:flex-start;margin:0"><a class="pill" href="https://wa.me/5511956299380?text=oi%20thiago%2C%20quero%20a%20auditoria%20completa%20do%20fazmie" rel="noopener" target="_blank">Quero a auditoria completa →</a><a class="pill ghost" href="#plano">Ver a proposta</a></div>
+      </div>
     </div>
-    <ol class="cols3 rise">
-      <li><h3>Um número por tela</h3><p>No hero fica só o livre da semana. O resto abre com um toque.</p></li>
-      <li><h3>Adeus, vermelho</h3><p>Estados neutros como "vence hoje" e "ficou para trás", com cor de atenção suave.</p></li>
-      <li><h3>Um glossário curto</h3><p>Feito com a Paty, cortando os termos que podem virar palavras comuns.</p></li>
-      <li><h3>Três avisos, não onze</h3><p>O resto vai para dentro das telas, em estados vazios e dicas na hora certa.</p></li>
-      <li><h3>Configurar em dois níveis</h3><p>O mínimo para começar. O resto em "Mais ajustes".</p></li>
-      <li><h3>Medir antes de mudar</h3><p>Registrar as métricas de base antes de mexer em qualquer tela.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -444,7 +471,7 @@ footer a{color:var(--on-deep)}
     <div class="sec-head rise" style="margin:104px 0 0">
       <span class="kicker">Direção visual · Serena</span>
       <h2 class="display h-md">Mais Headspace e fintech do que jogo. O rosa vira <mark>destaque, não fundo.</mark></h2>
-      <p class="lede">Cores calmas, muito respiro, nada de caixa alta, sombra pesada ou cara de IA genérica.</p>
+      <p class="lede">Cores calmas, muito respiro e uma tipografia sóbria, sem cantos arredondados, no lugar da Nunito. Nada de caixa alta, sombra pesada ou cara de IA genérica.</p>
       <div class="swatches" aria-hidden="true">
         <span style="background:var(--cream-2)">papel</span>
         <span style="background:var(--rose);color:#fff">rosa</span>
@@ -569,32 +596,32 @@ footer a{color:var(--on-deep)}
   <div class="wrap">
     <div class="sec-head rise">
       <span class="kicker">06 · Plano e tempo</span>
-      <h2 id="h-plano" class="display h-lg">Cerca de 236 horas. <mark>Umas 11 semanas</mark> em meio período.</h2>
-      <p class="lede">Ou 6 a 7 semanas em período integral. Dados e posicionamento antes de qualquer tela, e a Hoje antes do resto, porque é ali que se ganha ou se perde a pessoa.</p>
+      <h2 id="h-plano" class="display h-lg">Uma proposta fazível: <mark>umas 12 semanas</mark> em meio período.</h2>
+      <p class="lede">Cerca de 252 horas, ou 7 semanas em período integral. Primeiro a auditoria completa e o posicionamento, depois as telas, e a Hoje antes do resto, porque é ali que se ganha ou se perde a pessoa.</p>
     </div>
 
     <div class="gantt-scroll rise">
       <div class="gantt" id="gantt" role="table" aria-label="Cronograma por semana">
-        <div class="head" role="row"><span role="columnheader">Fase</span><span role="columnheader">S1</span><span role="columnheader">S2</span><span role="columnheader">S3</span><span role="columnheader">S4</span><span role="columnheader">S5</span><span role="columnheader">S6</span><span role="columnheader">S7</span><span role="columnheader">S8</span><span role="columnheader">S9</span><span role="columnheader">S10</span><span role="columnheader">S11</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>0 · Diagnóstico</b><span>semana 1</span></div><span class="bar" role="cell" style="grid-column:2 / 3">16 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>1 · Posicionamento e marca</b><span>semanas 2 e 3</span></div><span class="bar key" role="cell" style="grid-column:3 / 5">32 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>2 · Design system e Hoje</b><span>semanas 4 e 5</span></div><span class="bar" role="cell" style="grid-column:5 / 7">40 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>Kit do mascote</b><span>semanas 5 e 6</span></div><span class="bar" role="cell" style="grid-column:6 / 8">20 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>3 · Demais jornadas</b><span>semanas 6 a 8</span></div><span class="bar" role="cell" style="grid-column:7 / 10">60 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>4 · Canais e consultoria</b><span>semanas 7 a 10</span></div><span class="bar" role="cell" style="grid-column:8 / 12">56 h</span></div>
-        <div class="row" role="row"><div class="nm" role="rowheader"><b>Handoff e QA</b><span>semanas 10 e 11</span></div><span class="bar" role="cell" style="grid-column:11 / 13">12 h</span></div>
+        <div class="head" role="row"><span role="columnheader">Fase</span><span role="columnheader">S1</span><span role="columnheader">S2</span><span role="columnheader">S3</span><span role="columnheader">S4</span><span role="columnheader">S5</span><span role="columnheader">S6</span><span role="columnheader">S7</span><span role="columnheader">S8</span><span role="columnheader">S9</span><span role="columnheader">S10</span><span role="columnheader">S11</span><span role="columnheader">S12</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>0 · Auditoria completa</b><span>semanas 1 e 2</span></div><span class="bar" role="cell" style="grid-column:2 / 4">32 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>1 · Posicionamento e marca</b><span>semanas 3 e 4</span></div><span class="bar key" role="cell" style="grid-column:4 / 6">32 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>2 · Design system e Hoje</b><span>semanas 5 e 6</span></div><span class="bar" role="cell" style="grid-column:6 / 8">40 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>Kit do mascote</b><span>semanas 6 e 7</span></div><span class="bar" role="cell" style="grid-column:7 / 9">20 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>3 · Demais jornadas</b><span>semanas 7 a 9</span></div><span class="bar" role="cell" style="grid-column:8 / 11">60 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>4 · Canais e consultoria</b><span>semanas 8 a 11</span></div><span class="bar" role="cell" style="grid-column:9 / 13">56 h</span></div>
+        <div class="row" role="row"><div class="nm" role="rowheader"><b>Handoff e QA</b><span>semanas 11 e 12</span></div><span class="bar" role="cell" style="grid-column:12 / 14">12 h</span></div>
         <div class="gate" aria-hidden="true"><span>Marco: posicionamento aprovado</span></div>
       </div>
     </div>
 
     <div class="plan-notes rise">
-      <p>Nenhuma tela nova antes do marco da semana 3. As fases 3 e 4 correm juntas porque usam a mesma marca, a mesma voz e o mesmo design system.</p>
-      <p>Se começarmos em 15/12, as festas de fim de ano empurram o fim para o fim de março. As horas consideram cerca de 22 h por semana. O acompanhamento depois disso pode virar um formato mensal.</p>
+      <p>Nenhuma tela nova antes do marco da semana 4. As fases 3 e 4 correm juntas porque usam a mesma marca, a mesma voz e o mesmo design system.</p>
+      <p>Se começarmos em 15/12, as festas de fim de ano empurram o fim para o começo de abril. As horas consideram cerca de 22 h por semana. O acompanhamento depois disso pode virar um formato mensal.</p>
     </div>
 
     <div class="faq rise">
-      <details><summary><b>0 · Diagnóstico e métricas</b><span>16 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Leitura do painel de admin, métricas de base (ativação, retenção D1, D7 e D30, quem sai em cada modo do ciclo) e 5 conversas rápidas com usuários.</p></div><div><h4>Pronto quando</h4><p>Marcus e eu concordamos com os números de partida.</p></div></div></details>
-      <details><summary><b>1 · Posicionamento e marca</b><span>32 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Plataforma de marca, guia de voz com exemplos lado a lado, paleta, tipografia e ícone do app.</p></div><div><h4>Pronto quando</h4><p>Marcus aprova a frase de posicionamento e a direção visual.</p></div></div></details>
+      <details><summary><b>0 · Auditoria completa e métricas</b><span>32 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>A auditoria das 8 frentes (experiência, acessibilidade, contraste, performance, conteúdo, régua de mensagens, marca e canais), cada problema com impacto e solução, mais as métricas de base do painel de admin e 5 conversas rápidas com usuários.</p></div><div><h4>Pronto quando</h4><p>Marcus e eu concordamos com a lista priorizada e os números de partida.</p></div></div></details>
+      <details><summary><b>1 · Posicionamento e marca</b><span>32 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Plataforma de marca, guia de voz com exemplos lado a lado, paleta, ícone do app e a troca da tipografia: sair da Nunito arredondada para uma família mais sóbria, no app, no site e nos canais.</p></div><div><h4>Pronto quando</h4><p>Marcus aprova a frase de posicionamento e a direção visual.</p></div></div></details>
       <details><summary><b>2 · Design system e tela Hoje</b><span>40 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Tokens e componentes no Figma novo, a Hoje redesenhada nos 4 modos e a lista de contas sem vermelho de pânico.</p></div><div><h4>Pronto quando</h4><p>O dev consegue construir a Hoje por cima do app atual.</p></div></div></details>
       <details><summary><b>3 · Demais jornadas</b><span>60 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Onboarding, lançamentos, chat, Configurar em dois níveis, Priorizar, Pro e avisos reduzidos a 3.</p></div><div><h4>Pronto quando</h4><p>Todas as jornadas do Figma atual têm versão nova.</p></div></div></details>
       <details><summary><b>4 · Canais e consultoria</b><span>56 h</span></summary><div class="body"><div><h4>Entregáveis</h4><p>Workshop de posicionamento, guia dos 6 canais, kit de templates e fluxo de vídeo com IA para o Instagram, mensagens do WhatsApp, e-mails e transacionais reescritas, landing e um mês de acompanhamento.</p></div><div><h4>Pronto quando</h4><p>O time publica 3 posts por semana sozinho e todos os canais falam com a mesma voz.</p></div></div></details>
@@ -624,7 +651,7 @@ footer a{color:var(--on-deep)}
 </section>
 
 <footer>
-  <div class="wrap"><span>Fazmie · auditoria e plano de redesign · dezembro de 2026</span><span>Por <a href="/">Thiago Vitamina</a></span></div>
+  <div class="wrap"><span>Fazmie · prévia da auditoria e proposta · dezembro de 2026</span><span>Por <a href="/">Thiago Vitamina</a></span></div>
 </footer>
 
 <script>
