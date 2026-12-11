@@ -270,13 +270,23 @@ button.tile:hover{transform:translateY(-3px)}
 .full-cta .pill:hover{background:var(--mark-deep);color:var(--deep)}
 .full-cta .pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 
+
+.data{margin-top:112px}
+.stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stats.two{grid-template-columns:1fr 1fr;margin-top:16px}
+.stats li{background:var(--paper);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.stats b{font-family:var(--display);font-weight:300;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--rose)}
+.stats span{font-size:15px;color:var(--mute);text-wrap:pretty}
+.source{margin-top:16px;font-size:13px;color:var(--mute);max-width:80ch}
+
 /* fechamento escuro */
 .deep{background:var(--deep);color:var(--on-deep);padding:112px 0 96px;text-align:center}
 .deep .rir{margin-bottom:28px}
 .deep h2{max-width:18ch;margin:0 auto 48px}
 .todo{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin:0 auto 48px;text-align:left}
 .todo li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:20px;padding:16px 18px;font-size:16px}
-.todo li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--mark-deep);border-radius:6px}
+.todo li::before{content:"✓";flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;background:var(--mark-deep);color:var(--deep);font-weight:800;font-size:14px;display:grid;place-items:center}
+.todo li{color:var(--mute-deep)}
 .deep small{display:block;margin-top:14px;color:var(--mute-deep);font-size:13px}
 .deep :focus-visible{outline-color:var(--mark-deep)}
 
@@ -290,6 +300,7 @@ footer a{color:var(--on-deep)}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.bar{transform:none;transition:none}.rir{animation:none}html{scroll-behavior:auto}}
 
 @media (max-width:1060px){
+  .stats{grid-template-columns:1fr 1fr}
   .areas{grid-template-columns:1fr 1fr}
   .full-cta{grid-template-columns:1fr}
   .channels{grid-template-columns:1fr 1fr}
@@ -303,7 +314,7 @@ footer a{color:var(--on-deep)}
   .top nav{display:none}
   section.band{padding:80px 0}
   .hero{padding:48px 0 72px}
-  .cols3,.cols3.four,.channels,.areas{grid-template-columns:1fr;gap:28px}
+  .cols3,.cols3.four,.channels,.areas,.stats.two{grid-template-columns:1fr;gap:28px}
   .areas{gap:12px}
   .full-cta{padding:28px 24px}
   .channels{gap:16px}
@@ -349,7 +360,7 @@ footer a{color:var(--on-deep)}
     <div class="rir"><img src="/fazmie/mascote.webp" width="640" height="616" alt="O mascote do Fazmie, um bichinho de feltro branco com anteninhas azuis, gargalhando."></div>
     <span class="kicker">Auditoria do aplicativo · prévia</span>
     <h1 id="titulo" class="display h-xl">Um app de finanças para quem <mark>não gosta de app de finanças.</mark></h1>
-    <p class="lede">Uma prévia da auditoria do Fazmie, depois da nossa conversa de 10/12: alguns dos problemas que já aparecem na tela principal. A auditoria completa cobre experiência, acessibilidade, contraste, performance, conteúdo, mensagens, marca e canais, e vem com uma proposta para resolver tudo sem parar o app.</p>
+    <p class="lede">Uma prévia da auditoria do Fazmie, depois da nossa conversa de 10/12: alguns dos problemas que já aparecem na tela principal. Ela já usa os dados reais do app. A auditoria completa cobre experiência, acessibilidade, contraste, performance, conteúdo, mensagens, marca e canais, e vem com uma proposta para resolver tudo sem parar o app.</p>
     <div class="hero-cta"><a class="pill" href="#completa">Ver a auditoria completa</a><a class="pill ghost" href="#plano">Ver a proposta</a></div>
     <ul class="chips">
       <li><b>252 h</b>de trabalho</li>
@@ -408,11 +419,28 @@ footer a{color:var(--on-deep)}
       <div class="side">
         <div class="tile rise"><span class="row"><span class="num">5</span><span class="tag media">Média</span></span><h3>Configurar é complexo</h3><p>Perfil, Orçamento, Conexões e WhatsApp com muitas opções de uma vez. Trava a ativação logo no começo.</p></div>
         <div class="tile rise"><span class="row"><span class="num">6</span><span class="tag media">Média</span></span><h3>O cartão confunde</h3><p>O valor do cartão é uma estimativa mensal. Quem vem de app de banco espera ver cada compra.</p></div>
-        <div class="tile rise"><span class="row"><span class="num">7</span><span class="tag alta">Alta</span></span><h3>Ainda sem números de base</h3><p>Faltam ativação e retenção D1, D7 e D30 de hoje. Sem a base, não dá para provar que o redesign melhorou algo.</p></div>
+        <div class="tile rise"><span class="row"><span class="num">7</span><span class="tag alta">Alta</span></span><h3>Login que não entra</h3><p>Foram 438 tentativas de login com erro em 90 dias, de 53 pessoas. 72 pessoas conseguiram entrar no mesmo período. A causa mais comum é senha errada, seguida de código que não chegou.</p></div>
         <div class="tile rise"><span class="row"><span class="num">8</span><span class="tag alta">Alta</span></span><h3>Contraste abaixo do mínimo</h3><p>Os textos pequenos dentro do card rosa ficam entre 4,1 e 4,4 para 1, abaixo dos 4,5 para 1 que o WCAG AA pede. "Livre nesta semana" ainda vem em caixa alta.</p></div>
       </div>
     </div>
 
+    <div class="data rise">
+      <div class="sec-head" style="margin-bottom:40px">
+        <span class="kicker">O que os números mostram</span>
+        <h2 class="display h-md">Quase todo mundo termina o cadastro. <mark>Pouca gente volta.</mark></h2>
+      </div>
+      <ul class="stats">
+        <li><b>35 de 36</b><span>pessoas que criaram conta terminaram o onboarding</span></li>
+        <li><b>8 de 36</b><span>voltaram ao app no dia seguinte</span></li>
+        <li><b>10 de 34</b><span>usaram o app na segunda semana</span></li>
+        <li><b>1 de 11</b><span>ainda usava na quinta semana</span></li>
+      </ul>
+      <ul class="stats two">
+        <li><b>8 de 9</b><span>pessoas no modo Sobra estão há mais de 7 dias sem abrir o app. No Justo e no Falta, foi 1 de 5 em cada. Quem tem dinheiro sobrando é quem mais some.</span></li>
+        <li><b>56 pessoas</b><span>tiveram erro registrado no app em 90 dias, e 10 desistiram numa tela que não terminou de carregar. O erro mais comum vem da versão web chamando uma função de notificação que só existe no celular.</span></li>
+      </ul>
+      <p class="source">Fonte: PostHog do Fazmie, últimos 90 dias até 11/12/2026. A base ainda é pequena e inclui contas de teste do time, então os números indicam direção e serão refeitos na auditoria completa.</p>
+    </div>
     <div id="completa" class="full rise">
       <div class="sec-head" style="margin-bottom:48px">
         <span class="kicker">A auditoria completa</span>
@@ -422,14 +450,14 @@ footer a{color:var(--on-deep)}
         <li><span class="st on">Na prévia</span><h3>Experiência e jornadas</h3><p>As 13 jornadas do Figma, do cadastro ao Pro, com o que trava, confunde ou sobra.</p></li>
         <li><span class="st on">Na prévia</span><h3>Contraste e cor</h3><p>Cada combinação de texto e fundo medida, nos 4 modos do ciclo.</p></li>
         <li><span class="st">Só na completa</span><h3>Acessibilidade</h3><p>WCAG 2.2 AA: leitor de tela, tamanho de toque, fonte ampliada, foco e movimento.</p></li>
-        <li><span class="st">Só na completa</span><h3>Performance</h3><p>Abertura do app, tempo até a tela Hoje aparecer, telas brancas e erros registrados.</p></li>
+        <li><span class="st on">Na prévia</span><h3>Performance e erros</h3><p>Abertura do app, tempo até a tela Hoje aparecer, telas brancas e erros registrados.</p></li>
         <li><span class="st on">Na prévia</span><h3>Conteúdo e UX writing</h3><p>Termos, tom, consistência e o glossário do produto.</p></li>
         <li><span class="st">Só na completa</span><h3>Régua de mensagens</h3><p>Os 11 avisos, o aviso das 8h, pushes e e-mails: quando falam, o que dizem e se trazem a pessoa de volta.</p></li>
         <li><span class="st">Só na completa</span><h3>Posicionamento de marca</h3><p>A promessa, a voz e a identidade visual, contra o que o produto entrega de verdade.</p></li>
         <li><span class="st">Só na completa</span><h3>Canais</h3><p>Instagram, canal do WhatsApp, e-mails, transacionais, site e App Store.</p></li>
       </ul>
       <div class="full-cta">
-        <p>A auditoria completa é a primeira fase da proposta: <b>2 semanas, cerca de 32 horas.</b> Cada problema sai priorizado, com o impacto e a solução indicada, junto com as métricas de partida do painel de admin.</p>
+        <p>A auditoria completa é a primeira fase da proposta: <b>2 semanas, cerca de 32 horas.</b> Cada problema sai priorizado, com o impacto e a solução indicada, com os números do PostHog refeitos sem as contas de teste.</p>
         <div class="hero-cta" style="justify-content:flex-start;margin:0"><a class="pill" href="https://wa.me/5511956299380?text=oi%20thiago%2C%20quero%20a%20auditoria%20completa%20do%20fazmie" rel="noopener" target="_blank">Quero a auditoria completa →</a><a class="pill ghost" href="#plano">Ver a proposta</a></div>
       </div>
     </div>
@@ -636,9 +664,9 @@ footer a{color:var(--on-deep)}
 <section class="deep" aria-labelledby="h-next">
   <div class="wrap">
     <div class="rir" aria-hidden="true"><img src="/fazmie/mascote.webp" width="640" height="616" alt=""></div>
-    <h2 id="h-next" class="display h-lg">O que precisamos <mark>para começar</mark></h2>
+    <h2 id="h-next" class="display h-lg">Acessos recebidos. <mark>Dá para começar.</mark></h2>
     <ul class="todo">
-      <li>Acesso de admin ao painel do Fazmie</li>
+      <li>Acesso de admin ao painel do Fazmie e ao PostHog</li>
       <li>Os arquivos originais do mascote de feltro</li>
       <li>Acesso ao Jira, para subir este plano como timeline</li>
       <li>Acesso às contas de Figma e Magnific, ao Instagram e ao canal do WhatsApp</li>
