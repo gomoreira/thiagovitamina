@@ -353,14 +353,16 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__pin.is-open .abre__after, .abre__pin.is-open .abre__card { pointer-events: auto; }
 .abre__card { pointer-events: none; }
 /* "role para abrir": respira parado, vira contador de película enquanto abre, some quando os cards abrem e volta se a pessoa parar no meio */
-.abre__hint { position: absolute; left: 50%; bottom: 6svh; z-index: 4; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; width: 160px; margin: 0; font-size: var(--fs-s); pointer-events: none; opacity: calc(1 - var(--lab) * 4); transition: opacity .4s; }
+.abre__hint { position: absolute; left: 50%; bottom: 6svh; z-index: 4; transform: translateX(-50%); display: grid; justify-items: center; gap: 14px; width: 240px; margin: 0; font-size: calc(var(--fs-s) * 1.5); pointer-events: none; opacity: calc(1 - var(--lab) * 4); transition: opacity .4s; }
 .abre__hint span { transition: opacity .5s, transform .5s; animation: hintb 2.4s ease-in-out infinite; }
 .abre__hint i { position: relative; display: block; width: 100%; height: 1px; background: var(--film-faint); overflow: hidden; }
 .abre__hint i b { position: absolute; inset: 0; background: var(--film); transform-origin: 0 50%; transform: scaleX(var(--hp, 0)); }
-.abre__hint em { font-style: normal; font-variant-numeric: tabular-nums; font-size: 11px; letter-spacing: .08em; opacity: .6; }
+.abre__hint em { font-style: normal; font-variant-numeric: tabular-nums; font-size: 14px; letter-spacing: .08em; opacity: .6; }
 .abre__pin.is-moving .abre__hint span { opacity: 0; transform: translateY(6px); }
 @keyframes hintb { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .55; transform: translateY(4px); } }
 .bar__nav, .burger, .bar__tools { display: none !important; }
+.bar__mark { font-size: clamp(40px, 5.1vw, 74px); line-height: 1; letter-spacing: -.04em; }
+@media (max-width: 760px) { .bar__mark { font-size: 9.5vw; } }
 .projector__strip, .projector__leak { display: none; }
 .projector__bg { object-fit: cover; opacity: .5; }
 .projector__grain { opacity: .12; }
@@ -368,7 +370,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
   /* no celular: o central em cima e os dois laterais lado a lado embaixo */
   .abre__pin { --u: min(1vw, calc((100svh - 290px) / 146)); --cw: calc(var(--u) * 56); --ch: calc(var(--cw) / .7); --g: 12px;
     --sw: calc((var(--u) * 92 - var(--g)) / 2); --sh: calc(var(--sw) / .7);
-    --cy: calc(-12svh - (var(--g) + var(--sh)) / 2); --sy: calc(-12svh + (var(--ch) + var(--g)) / 2); }
+    --cy: calc(-8svh - (var(--g) + var(--sh)) / 2); --sy: calc(-8svh + (var(--ch) + var(--g)) / 2); }
   .abre__card--l { transform: translate(calc(-50% - var(--g) / 2 - var(--sw) / 2 - (1 - var(--side)) * 60vw), calc(-50% + var(--sy))); }
   .abre__card--r { transform: translate(calc(-50% + var(--g) / 2 + var(--sw) / 2 + (1 - var(--side)) * 60vw), calc(-50% + var(--sy))); }
   .abre__label { padding: 10px; } .abre__label b { font-size: 17px; } .abre__label span { display: none; }
@@ -791,6 +793,46 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     idle = setTimeout(() => pin.classList.remove('is-moving'), 2500);
   }, { passive: true });
   addEventListener('resize', frame); frame();
+
+  // ---------- um toque abre: qualquer gesto para baixo na abertura toca a sequência inteira até os três cards (e para cima, volta ao frame cheio) ----------
+  const OPEN = .92, T = 2600;
+  const openY = () => sec.offsetTop + (sec.offsetHeight - innerHeight) * OPEN;
+  let anim = false, lockUntil = 0;
+  function goTo(y) {
+    const y0 = scrollY, d = y - y0;
+    if (reduce || Math.abs(d) < 2) { scrollTo(0, y); return; }
+    anim = true; const t0 = performance.now(), io = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    (function step(n) { const k = Math.min(1, (n - t0) / T); scrollTo(0, y0 + d * io(k)); if (k < 1) requestAnimationFrame(step); else { anim = false; lockUntil = performance.now() + 450; } })(t0);
+  }
+  function snap(dir) {
+    const y = scrollY, t = openY();
+    if (dir > 0 && y < t - 2) { goTo(t); return true; }
+    if (dir < 0 && y > 0 && y <= t + innerHeight * .15) { goTo(0); return true; }
+    return false;
+  }
+  const busy = () => anim || performance.now() < lockUntil;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    if (busy()) { if (scrollY <= openY() + 2) e.preventDefault(); return; }
+    if (Math.abs(e.deltaY) < 2) return;
+    if (snap(Math.sign(e.deltaY))) e.preventDefault();
+  }, { passive: false });
+  let ty = null;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (ty == null) return;
+    const dy = ty - e.touches[0].clientY, y = scrollY, t = openY();
+    if (busy() || y < t - 2 || (dy < 0 && y > 0 && y <= t + innerHeight * .15)) e.preventDefault();
+  }, { passive: false });
+  addEventListener('touchend', e => {
+    if (ty == null) return; const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (busy() || Math.abs(dy) < 20) return; snap(Math.sign(dy));
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (d && !busy() && snap(e.shiftKey && e.key === ' ' ? -1 : d)) e.preventDefault();
+  });
 })();
 </script>
 <script>
