@@ -340,7 +340,8 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__label b { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; font-size: clamp(28px, 2.6vw, 42px); line-height: 1; }
 .abre__label span { font-size: var(--fs-s); line-height: 1.4; opacity: .82; }
 /* film burn de verdade (película queimando, quadro a quadro pela rolagem): os furos brancos viram transparência e revelam os três cards */
-.abre__burn { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: var(--fl); }
+.abre__burn { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: var(--fl); mix-blend-mode: hard-light; }
+/* a queima é desenhada só dentro dos cards e em hard-light: escurece onde carboniza, esquenta onde a película derrete e abre furo onde queima */
 .abre__title { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; opacity: var(--t); transform: scale(calc(1 - (1 - var(--t)) * .08)); pointer-events: none;
   background: radial-gradient(60% 50% at 50% 50%, rgba(0,0,0,.45), transparent 75%); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -361,7 +362,8 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 @keyframes hintb { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .55; transform: translateY(4px); } }
 .bar__nav, .burger, .bar__tools { display: none !important; }
 .projector__strip, .projector__leak { display: none; }
-.projector__bg { object-fit: cover; opacity: .55; }
+.projector__bg { object-fit: cover; opacity: .5; }
+.projector__grain { opacity: .12; }
 @media (max-width: 760px) {
   /* no celular: o central em cima e os dois laterais lado a lado embaixo */
   .abre__pin { --u: min(1vw, calc((100svh - 290px) / 146)); --cw: calc(var(--u) * 56); --ch: calc(var(--cw) / .7); --g: 12px;
@@ -746,7 +748,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     const st = pin.style;
     st.setProperty('--p', p.toFixed(4));
     st.setProperty('--s', seg(p, .08, .40).toFixed(4));
-    st.setProperty('--side', seg(p, .42, .46).toFixed(4));
+    st.setProperty('--side', seg(p, .38, .5).toFixed(4));
     st.setProperty('--lab', seg(p, .78, .9).toFixed(4));
     // película entra em .40–.44, queima até .76 e o que sobra some até .80
     const fl = reduce ? 0 : Math.min(clamp((p - .40) / .04), 1 - clamp((p - .74) / .06));
@@ -760,18 +762,25 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
   const hintN = pin.querySelector('.abre__hint em');
   // ---------- film burn: 49 quadros com transparência, carregados depois da página ----------
   const cv = pin.querySelector('.abre__burn'), cx = cv.getContext('2d');
-  const N = 49, frames = []; let lastI = -1;
-  function sizeBurn() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(pin.clientWidth * r); cv.height = Math.round(pin.clientHeight * r); lastI = -1; }
+  const N = 49, frames = [];
+  function sizeBurn() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(pin.clientWidth * r); cv.height = Math.round(pin.clientHeight * r); }
+  const cards = [...pin.querySelectorAll('.abre__card')];
   function drawBurn(q) {
     if (reduce || !frames.length) return;
     const i = Math.round(8 + q * (N - 9));   // pula o começo parado da película
-    const im = frames[i]; if (i === lastI || !im || !im.complete || !im.naturalWidth) return;
-    lastI = i;
-    const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
-    cx.clearRect(0, 0, W, H); cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return;
+    const W = cv.width, H = cv.height, r = W / pin.clientWidth;
+    cx.clearRect(0, 0, W, H);
+    if (q <= 0 || q >= 1.2) return;
+    cx.save(); cx.beginPath();
+    for (const c of cards) { const b = c.getBoundingClientRect(); if (b.width > 1) cx.rect(b.left * r, b.top * r, b.width * r, b.height * r); }
+    cx.clip();
+    const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    cx.restore();
   }
   if (!reduce) addEventListener('load', () => {
-    for (let n = 0; n < N; n++) { const im = new Image(); im.decoding = 'async'; im.src = `/tretapostwebsite/assets/burn/b${String(n).padStart(2, '0')}.webp`; im.onload = () => { lastI = -1; frame(); }; frames.push(im); }
+    for (let n = 0; n < N; n++) { const im = new Image(); im.decoding = 'async'; im.src = `/tretapostwebsite/assets/burn/b${String(n).padStart(2, '0')}.webp`; im.onload = () => frame(); frames.push(im); }
   });
   sizeBurn(); addEventListener('resize', sizeBurn);
   let idle = 0;
