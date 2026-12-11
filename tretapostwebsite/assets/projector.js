@@ -9,10 +9,12 @@
 
   /* ---------- montagem das camadas ---------- */
   const base = host.dataset.assets || "assets/";
+  const bg = host.dataset.bg || "bg";                       // nome do vídeo de fundo (bg-avc.mp4, bg50d-avc.mp4...)
+  const poster = bg === "bg" ? "poster.jpg" : `${bg}-poster.jpg`;
   host.innerHTML = `
-    <video class="projector__bg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="${base}poster.jpg" aria-hidden="true">
-      <source src="${base}bg-hevc.mp4" type='video/mp4; codecs="hvc1"'>
-      <source src="${base}bg-avc.mp4" type="video/mp4">
+    <video class="projector__bg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="${base}${poster}" aria-hidden="true">
+      <source src="${base}${bg}-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+      <source src="${base}${bg}-avc.mp4" type="video/mp4">
     </video>
     <div class="projector__leak"></div>
     <canvas class="projector__strip" aria-hidden="true"></canvas>
@@ -27,7 +29,7 @@
   const fallback = () => {
     if (!video.isConnected) return;
     const img = document.createElement("img");
-    img.className = "projector__bg"; img.alt = ""; img.src = `${base}poster.jpg`;
+    img.className = "projector__bg"; img.alt = ""; img.src = `${base}${poster}`;
     video.replaceWith(img);
   };
   if (reduce) fallback();

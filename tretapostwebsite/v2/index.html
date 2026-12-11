@@ -328,23 +328,19 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__img { position: absolute; inset: 0; background: var(--img) var(--pos, center)/cover; filter: brightness(.92) contrast(1.06); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .abre__card:hover .abre__img { transform: scale(1.04); }
 .abre__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.82)); opacity: var(--lab); }
+/* geometria dos cards: central maior, laterais a 91,5% e juntinhos (proporções do protótipo do Luca) */
+.abre__pin { --cw: min(43.4svh, 448px, 31vw); --ch: calc(var(--cw) / .7); --sw: calc(var(--cw) * .915); --sh: calc(var(--ch) * .915); --g: max(14px, 1.4vw); --cy: 0px; --sy: 0px; }
 /* card do meio: começa em tela cheia e encolhe até virar card */
-.abre__card--c { --cw: min(30vw, 440px); --ch: min(66svh, 640px);
-  width: calc(100vw - (100vw - var(--cw)) * var(--s)); height: calc(100svh - (100svh - var(--ch)) * var(--s));
-  transform: translate(-50%, -50%); z-index: 2; }
-.abre__card--l, .abre__card--r { --cw: min(30vw, 440px); --ch: min(66svh, 640px); width: var(--cw); height: var(--ch); opacity: var(--side); z-index: 1; }
-.abre__card--l { transform: translate(calc(-150% - 24px - (1 - var(--side)) * 30vw), -50%); }
-.abre__card--r { transform: translate(calc(50% + 24px + (1 - var(--side)) * 30vw), -50%); }
+.abre__card--c { width: calc(100vw - (100vw - var(--cw)) * var(--s)); height: calc(100svh - (100svh - var(--ch)) * var(--s));
+  transform: translate(-50%, calc(-50% + var(--cy) * var(--s))); z-index: 2; }
+.abre__card--l, .abre__card--r { width: var(--sw); height: var(--sh); opacity: var(--side); z-index: 1; }
+.abre__card--l { transform: translate(calc(-50% - var(--cw) / 2 - var(--g) - var(--sw) / 2 - (1 - var(--side)) * 30vw), calc(-50% + var(--sy))); }
+.abre__card--r { transform: translate(calc(-50% + var(--cw) / 2 + var(--g) + var(--sw) / 2 + (1 - var(--side)) * 30vw), calc(-50% + var(--sy))); }
 .abre__label { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 6px; padding: 24px; opacity: var(--lab); transform: translateY(calc((1 - var(--lab)) * 16px)); }
 .abre__label b { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; font-size: clamp(28px, 2.6vw, 42px); line-height: 1; }
 .abre__label span { font-size: var(--fs-s); line-height: 1.4; opacity: .82; }
-/* film burn: clarão laranja e roxo no momento em que a tela se divide */
-.abre__burn { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: var(--fl); filter: blur(14px) saturate(1.2);
-  background:
-    linear-gradient(90deg, transparent calc(var(--p) * 90% - 30%), #ff5a1f calc(var(--p) * 90% - 14%), #ffe2c2 calc(var(--p) * 90% - 6%), #ffb070 calc(var(--p) * 90%), transparent calc(var(--p) * 90% + 18%)),
-    linear-gradient(270deg, transparent calc(var(--p) * 70% - 24%), #7d2bff calc(var(--p) * 70% - 10%), #e9c6ff calc(var(--p) * 70% - 4%), transparent calc(var(--p) * 70% + 14%));
-}
-.abre__burn::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,240,220,.0) 0 18px, rgba(255,240,220,.18) 19px, rgba(255,240,220,0) 22px 61px); mix-blend-mode: screen; }
+/* film burn de verdade (película queimando, quadro a quadro pela rolagem): os furos brancos viram transparência e revelam os três cards */
+.abre__burn { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; opacity: var(--fl); }
 .abre__title { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; opacity: var(--t); transform: scale(calc(1 - (1 - var(--t)) * .08)); pointer-events: none;
   background: radial-gradient(60% 50% at 50% 50%, rgba(0,0,0,.45), transparent 75%); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -355,11 +351,24 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 .abre__after { position: absolute; left: 0; right: 0; bottom: 5svh; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 24px; opacity: var(--lab); pointer-events: none; }
 .abre__pin.is-open .abre__after, .abre__pin.is-open .abre__card { pointer-events: auto; }
 .abre__card { pointer-events: none; }
-.abre__hint { position: absolute; left: 50%; bottom: 6svh; z-index: 4; transform: translateX(-50%); margin: 0; font-size: var(--fs-s); opacity: calc(1 - var(--p) * 6); }
+/* "role para abrir": respira parado, vira contador de película enquanto abre, some quando os cards abrem e volta se a pessoa parar no meio */
+.abre__hint { position: absolute; left: 50%; bottom: 6svh; z-index: 4; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; width: 160px; margin: 0; font-size: var(--fs-s); pointer-events: none; opacity: calc(1 - var(--lab) * 4); transition: opacity .4s; }
+.abre__hint span { transition: opacity .5s, transform .5s; animation: hintb 2.4s ease-in-out infinite; }
+.abre__hint i { position: relative; display: block; width: 100%; height: 1px; background: var(--film-faint); overflow: hidden; }
+.abre__hint i b { position: absolute; inset: 0; background: var(--film); transform-origin: 0 50%; transform: scaleX(var(--hp, 0)); }
+.abre__hint em { font-style: normal; font-variant-numeric: tabular-nums; font-size: 11px; letter-spacing: .08em; opacity: .6; }
+.abre__pin.is-moving .abre__hint span { opacity: 0; transform: translateY(6px); }
+@keyframes hintb { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: .55; transform: translateY(4px); } }
+.bar__nav, .burger, .bar__tools { display: none !important; }
+.projector__strip, .projector__leak { display: none; }
+.projector__bg { object-fit: cover; opacity: .55; }
 @media (max-width: 760px) {
-  .abre__card--c, .abre__card--l, .abre__card--r { --cw: 30vw; --ch: 50svh; }
-  .abre__card--l { transform: translate(calc(-150% - 6px - (1 - var(--side)) * 40vw), -50%); }
-  .abre__card--r { transform: translate(calc(50% + 6px + (1 - var(--side)) * 40vw), -50%); }
+  /* no celular: o central em cima e os dois laterais lado a lado embaixo */
+  .abre__pin { --u: min(1vw, calc((100svh - 290px) / 146)); --cw: calc(var(--u) * 56); --ch: calc(var(--cw) / .7); --g: 12px;
+    --sw: calc((var(--u) * 92 - var(--g)) / 2); --sh: calc(var(--sw) / .7);
+    --cy: calc(-12svh - (var(--g) + var(--sh)) / 2); --sy: calc(-12svh + (var(--ch) + var(--g)) / 2); }
+  .abre__card--l { transform: translate(calc(-50% - var(--g) / 2 - var(--sw) / 2 - (1 - var(--side)) * 60vw), calc(-50% + var(--sy))); }
+  .abre__card--r { transform: translate(calc(-50% + var(--g) / 2 + var(--sw) / 2 + (1 - var(--side)) * 60vw), calc(-50% + var(--sy))); }
   .abre__label { padding: 10px; } .abre__label b { font-size: 17px; } .abre__label span { display: none; }
   .abre__tag { letter-spacing: .2em; font-size: 11px; }
   .abre__after { flex-direction: column; align-items: flex-start; }
@@ -386,7 +395,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
 </style>
 </head>
 <body>
-<div class="projector" data-projector data-assets="/tretapostwebsite/assets/" data-track="audio/trilha.mp3?v=fadel-1" aria-hidden="true"></div>
+<div class="projector" data-projector data-bg="bg50d" data-assets="/tretapostwebsite/assets/" data-track="audio/trilha.mp3?v=fadel-1" aria-hidden="true"></div>
 
 <header class="bar">
   <a class="bar__mark" href="#topo" aria-label="TretaPost, voltar ao topo">TretaPost</a>
@@ -409,7 +418,7 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
   <section class="abre" id="abre" aria-labelledby="abre-t">
     <div class="abre__pin">
       <div class="abre__stage">
-        <a class="abre__card abre__card--l" href="#sound" style="--img:url('/tretapostwebsite/assets/abertura/sound.jpg');--pos:62% center">
+        <a class="abre__card abre__card--l" href="#sound" style="--img:url('/tretapostwebsite/assets/abertura/sound.jpg');--pos:54% center">
           <span class="abre__img" aria-hidden="true"></span>
           <span class="abre__label"><b>Sound</b><span>Produção de áudio, sound design, mix e finalização.</span></span>
         </a>
@@ -422,13 +431,13 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
           <span class="abre__label"><b>Pipeline</b><span>Color management, mídia, workflow, automação e IA.</span></span>
         </a>
       </div>
-      <div class="abre__burn" aria-hidden="true"></div>
+      <canvas class="abre__burn" aria-hidden="true"></canvas>
       <h1 class="sr-only" id="abre-t">TretaPost, Post production Management</h1>
       <div class="abre__after wrap">
         <p class="t-h3">Deixa a treta da pós com a gente.</p>
         <a class="btn btn--solid" href="#contato"><span class="btn__frame" aria-hidden="true"><i></i></span>Mandar um briefing</a>
       </div>
-      <p class="abre__hint dim" aria-hidden="true">Role para abrir</p>
+      <div class="abre__hint dim" aria-hidden="true"><span>Role para abrir</span><i><b></b></i><em>00</em></div>
     </div>
   </section>
 
@@ -736,15 +745,42 @@ body.on-ink .bar { color: #000; } body.on-ink .bar__mark { color: #000; text-sha
     const p = reduce ? 1 : clamp(-r.top / (sec.offsetHeight - innerHeight));
     const st = pin.style;
     st.setProperty('--p', p.toFixed(4));
-    st.setProperty('--t', (1 - seg(p, .08, .32)).toFixed(4));
-    st.setProperty('--s', seg(p, .14, .58).toFixed(4));
-    st.setProperty('--side', seg(p, .42, .74).toFixed(4));
-    st.setProperty('--lab', seg(p, .66, .86).toFixed(4));
-    const f = clamp(1 - Math.abs(p - .44) / .2);
-    st.setProperty('--fl', (f * .9).toFixed(4));
-    pin.classList.toggle('is-open', p > .8);
+    st.setProperty('--s', seg(p, .08, .40).toFixed(4));
+    st.setProperty('--side', seg(p, .42, .46).toFixed(4));
+    st.setProperty('--lab', seg(p, .78, .9).toFixed(4));
+    // película entra em .40–.44, queima até .76 e o que sobra some até .80
+    const fl = reduce ? 0 : Math.min(clamp((p - .40) / .04), 1 - clamp((p - .74) / .06));
+    st.setProperty('--fl', fl.toFixed(4));
+    drawBurn(clamp((p - .42) / .34));
+    pin.classList.toggle('is-open', p > .85);
+    const hp = clamp(p / .85);
+    st.setProperty('--hp', hp.toFixed(4));
+    hintN.textContent = String(Math.round(hp * 24)).padStart(2, '0');
   }
-  addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+  const hintN = pin.querySelector('.abre__hint em');
+  // ---------- film burn: 49 quadros com transparência, carregados depois da página ----------
+  const cv = pin.querySelector('.abre__burn'), cx = cv.getContext('2d');
+  const N = 49, frames = []; let lastI = -1;
+  function sizeBurn() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(pin.clientWidth * r); cv.height = Math.round(pin.clientHeight * r); lastI = -1; }
+  function drawBurn(q) {
+    if (reduce || !frames.length) return;
+    const i = Math.round(8 + q * (N - 9));   // pula o começo parado da película
+    const im = frames[i]; if (i === lastI || !im || !im.complete || !im.naturalWidth) return;
+    lastI = i;
+    const W = cv.width, H = cv.height, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    cx.clearRect(0, 0, W, H); cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  if (!reduce) addEventListener('load', () => {
+    for (let n = 0; n < N; n++) { const im = new Image(); im.decoding = 'async'; im.src = `/tretapostwebsite/assets/burn/b${String(n).padStart(2, '0')}.webp`; im.onload = () => { lastI = -1; frame(); }; frames.push(im); }
+  });
+  sizeBurn(); addEventListener('resize', sizeBurn);
+  let idle = 0;
+  addEventListener('scroll', () => {
+    requestAnimationFrame(frame);
+    // durante a rolagem o texto sai e fica só o contador; parado no meio por 2,5 s, o texto volta
+    pin.classList.add('is-moving'); clearTimeout(idle);
+    idle = setTimeout(() => pin.classList.remove('is-moving'), 2500);
+  }, { passive: true });
   addEventListener('resize', frame); frame();
 })();
 </script>
