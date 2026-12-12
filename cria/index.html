@@ -192,10 +192,10 @@ h2{font-size:22px;font-weight:500}
     <div class="wrap">
       <header>
         <div class="top">
-          <div class="addr"><span class="js-sub">marina.criaaa.com</span><span class="pill ok">● No ar</span></div>
+          <div class="addr"><span class="js-sub">lia.criaaa.com</span><span class="pill ok">● No ar</span></div>
           <a href="#" class="btn" data-soon>Ver meu site <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M152 40h64v64"/><line x1="216" y1="40" x2="120" y2="136"/><path d="M184 152v56a8 8 0 01-8 8H48a8 8 0 01-8-8V80a8 8 0 018-8h56"/></svg></a>
         </div>
-        <h1 style="margin-top:20px">Oi, <span class="js-nome">Marina</span>.<br>Seu site está <mark class="js-headline">quase pronto.</mark></h1>
+        <h1 style="margin-top:20px">Oi, <span class="js-nome">Lia</span>.<br>Seu site está <mark class="js-headline">quase pronto.</mark></h1>
         <p class="lead js-lead">faltam 2 passos pra ele ficar do jeito que você quer.</p>
       </header>
 
@@ -255,7 +255,7 @@ h2{font-size:22px;font-weight:500}
   <main>
     <div class="w">
       <div class="hd">
-        <div><h2 class="js-nome">Marina</h2><div class="cap" style="margin-top:4px">último acesso: ontem</div></div>
+        <div><h2 class="js-nome">Lia</h2><div class="cap" style="margin-top:4px">último acesso: ontem</div></div>
         <div style="display:flex;gap:12px"><span class="tag" style="color:#00E87A;border-color:#00E87A">● ONLINE</span><span class="tag">VER SITE →</span></div>
       </div>
       <div class="g">
@@ -282,9 +282,9 @@ h2{font-size:22px;font-weight:500}
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var raw = (q.get('nome') || 'Marina').trim().slice(0, 30);
+  var raw = (q.get('nome') || 'Lia').trim().slice(0, 30);
   var nome = raw.charAt(0).toUpperCase() + raw.slice(1);
-  var sub = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '') || 'marina';
+  var sub = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '') || 'lia';
   document.querySelectorAll('.js-nome').forEach(function(el){ el.textContent = nome; });
   document.querySelectorAll('.js-sub').forEach(function(el){ el.textContent = sub + '.criaaa.com'; });
 
