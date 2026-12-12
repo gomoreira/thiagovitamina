@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<title>CRIAAA · protótipo do painel novo</title>
+<meta name="description" content="Protótipo visual do painel novo do CRIAAA, para dar uma olhada e comparar com o atual.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CRIAAA · protótipo do painel novo">
+<meta property="og:description" content="Dá uma olhada no painel novo do CRIAAA e me conta o que achou.">
+<meta property="og:image" content="https://thiagovitamina.com/og/criaaa.jpg">
+<meta property="og:url" content="https://thiagovitamina.com/cria">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --cream:#FAF7F2; --side:#F2EEE6; --paper:#FFFFFF; --ink:#141414; --ink-2:#3D3A35; --mute:#5E5A53;
+  --line:rgba(20,20,20,.08); --blue:#0057FF; --blue-text:#0047D1; --mark:#CFE0FF;
+  --ok-bg:#D9F5E6; --ok:#0B6B3A; --warn-bg:#FFE9A8; --warn:#5C4300; --neu-bg:#EFEBE4;
+  --coral-bg:#FFDCCF; --coral:#8A2A0B; --sky-bg:#DCE7FF; --sky:#0036A3;
+  --shadow:0 1px 2px rgba(20,20,20,.05),0 10px 30px rgba(20,20,20,.04);
+  --sans:"Figtree","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+a{color:inherit}
+button{font:inherit}
+svg{flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* faixa do protótipo */
+.proto{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(16px,env(safe-area-inset-left));background:#141414;color:#FAF7F2;font-size:14px}
+.proto p{flex:1 1 240px;line-height:1.4}
+.proto b{font-weight:600}
+.seg{display:inline-flex;background:rgba(250,247,242,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#FAF7F2;font-weight:600;font-size:14px;min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FAF7F2;color:#141414}
+.proto a.zap{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+
+/* layout V2 */
+.app{display:flex;min-height:calc(100vh - 56px)}
+.side{width:264px;flex-shrink:0;background:var(--side);padding:28px 18px;display:flex;flex-direction:column;gap:24px}
+.brand{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.16em;padding:0 10px}
+.nav{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;text-decoration:none;color:var(--ink-2);white-space:nowrap}
+.nav a:hover{background:#fff}
+.nav a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,20,20,.06)}
+.side .out{margin-top:auto;min-height:44px;display:flex;align-items:center;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:500}
+main{flex:1;min-width:0;padding:40px 48px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.addr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:15px;font-weight:500;color:var(--ink-2);word-break:break-all}
+.pill{font-family:var(--sans);font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)} .warn{background:var(--warn-bg);color:var(--warn)} .neu{background:var(--neu-bg);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#333}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:#0047D1}
+.btn.lg{min-height:48px;padding:0 22px;font-size:16px}
+h1{font-size:48px;font-weight:400;line-height:1.12;letter-spacing:-.02em}
+mark{background:var(--mark);color:inherit;padding:0 .12em;border-radius:6px}
+.lead{font-size:18px;line-height:1.5;color:var(--mute);margin-top:16px}
+h2{font-size:22px;font-weight:500}
+.card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow)}
+.steps{padding:8px 24px 10px}
+.steps-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.bar{width:160px;height:8px;border-radius:999px;background:var(--neu-bg);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--blue);transition:width .4s}
+.step{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.step .dot{width:32px;height:32px;border-radius:999px;border:2px dashed rgba(20,20,20,.3);display:flex;align-items:center;justify-content:center;color:#fff}
+.step.done .dot{background:var(--ok);border:0}
+.step .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.step .t{font-size:16px;font-weight:600}
+.step.done .t{color:var(--mute);text-decoration:line-through}
+.step .d{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{padding:22px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ico{width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tile .k{font-size:14px;font-weight:600;color:var(--mute)}
+.tile .v{font-size:22px;font-weight:500}
+.plan{padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.plan .info{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.plan .bar{width:100%;height:10px}
+.plan .bar i{background:#E0A800}
+.plan .n{font-family:var(--mono);font-weight:600}
+.link{font-size:15px;font-weight:600;color:var(--blue-text);text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* V1 (atual) */
+.v1{background:#0A0A0A;color:#F7F6F2;font-family:var(--mono);font-weight:300;min-height:calc(100vh - 56px);display:flex}
+.v1 aside{width:240px;flex-shrink:0;background:#141414;border-right:.5px solid rgba(247,246,242,.08);display:flex;flex-direction:column}
+.v1 .lg{padding:24px 24px 16px;border-bottom:.5px solid rgba(247,246,242,.08);font-size:13px;color:#666}
+.v1 nav{flex:1;padding:16px 0;display:flex;flex-direction:column;font-size:13px;color:rgba(247,246,242,.5)}
+.v1 nav span{padding:10px 24px;white-space:nowrap}
+.v1 nav .on{color:#F7F6F2;background:rgba(247,246,242,.06)}
+.v1 nav hr{border:0;height:1px;background:rgba(247,246,242,.08);margin:4px 16px}
+.v1 .foot{border-top:.5px solid rgba(247,246,242,.08);padding:16px 24px;display:flex;flex-direction:column;gap:12px;font-size:12px;color:rgba(247,246,242,.25)}
+.v1 main{padding:48px 32px}
+.v1 .w{max-width:900px;margin:0 auto}
+.v1 .hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.v1 .hd h2{font-size:18px;font-weight:300}
+.v1 .cap{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,246,242,.4)}
+.v1 .tag{font-size:12px;letter-spacing:.1em;padding:3px 9px;border:.5px solid rgba(247,246,242,.4);color:rgba(247,246,242,.4)}
+.v1 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5px;background:rgba(247,246,242,.12)}
+.v1 .c{background:#0A0A0A;padding:22px}
+.v1 .c .val{font-size:16px;margin-top:4px}
+.v1 .c .st{font-size:12px;margin-top:8px;color:rgba(247,246,242,.4)}
+.v1 .c .st.g1{color:#00E87A}
+.v1 .pl{padding:22px;border-top:.5px solid rgba(247,246,242,.12)}
+.v1 .qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5px;background:rgba(247,246,242,.12);margin-top:.5px}
+.v1 .qa span{background:#0A0A0A;padding:14px;text-align:center;font-size:12px;letter-spacing:.18em;color:rgba(247,246,242,.4)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#141414;color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;font-weight:500;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .app,.v1{flex-direction:column}
+  .side{width:auto;padding:16px;gap:12px}
+  .side .out{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  main{padding:28px 18px 56px}
+  h1{font-size:36px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v1 aside{width:auto}
+  .v1 nav{flex-direction:row;overflow-x:auto;padding:8px 0}
+  .v1 nav hr{display:none}
+  .v1 .foot{display:none}
+  .v1 main{padding:28px 16px}
+  .v1 .g,.v1 .qa{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:540px){
+  .grid{gap:10px}
+  .tile{padding:16px;gap:10px}
+  .tile .row{flex-direction:column;align-items:flex-start}
+  .tile .v{font-size:18px}
+  .step{flex-wrap:wrap}
+  .step .txt{flex:1 1 calc(100% - 46px)}
+  .step .btn{margin-left:46px}
+  .bar{width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="proto" role="region" aria-label="Sobre este protótipo">
+  <p><b>Protótipo do painel novo do CRIAAA.</b> É só visual: nada aqui salva. Compara com o atual e me conta o que achou.</p>
+  <div class="seg" role="group" aria-label="Escolher versão">
+    <button type="button" data-v="nova" aria-pressed="true">Nova</button>
+    <button type="button" data-v="atual" aria-pressed="false">Atual</button>
+  </div>
+  <a class="zap" id="zap" href="https://wa.me/5511956299380" target="_blank" rel="noopener">Contar o que achei</a>
+</div>
+
+<!-- VERSÃO NOVA -->
+<div class="app" id="v-nova">
+  <aside class="side">
+    <span class="brand">CRIAAA</span>
+    <nav class="nav" aria-label="Painel">
+      <a href="#" aria-current="page"><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 216V112l88-72 88 72v104H152v-64h-48v64z"/></svg>Início</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="32" y="48" width="192" height="160" rx="12"/><polyline points="32,176 96,112 144,160 176,128 224,176"/></svg>Galeria da home</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="48" y="32" width="160" height="192" rx="12"/><line x1="88" y1="96" x2="168" y2="96"/><line x1="88" y1="136" x2="168" y2="136"/></svg>About</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="88" y1="64" x2="216" y2="64"/><line x1="88" y1="128" x2="216" y2="128"/><line x1="88" y1="192" x2="216" y2="192"/><circle cx="48" cy="64" r="8"/><circle cx="48" cy="128" r="8"/><circle cx="48" cy="192" r="8"/></svg>Menu</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 104h48v112H32z"/><path d="M80 104l40-72a24 24 0 0124 24v40h64a16 16 0 0116 18l-12 88a16 16 0 01-16 14H80"/></svg>Aprovação</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 32c-56 24-104 72-128 120l32 32c48-24 96-72 120-128z"/><path d="M88 152c-32 0-48 24-48 48 0 8-8 16-16 16 16 16 64 16 80-16"/></svg>Aparência</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="40" y1="216" x2="216" y2="216"/><rect x="56" y="128" width="32" height="88"/><rect x="112" y="80" width="32" height="136"/><rect x="168" y="40" width="32" height="176"/></svg>Estatísticas</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="36"/><path d="M128 24v28M128 204v28M24 128h28M204 128h28M54 54l20 20M182 182l20 20M54 202l20-20M182 74l20-20"/></svg>Configurações</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="56" width="208" height="144" rx="12"/><line x1="24" y1="96" x2="232" y2="96"/></svg>Planos</a>
+      <a href="#" data-soon><svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="96" r="44"/><path d="M40 216c12-40 48-64 88-64s76 24 88 64"/></svg>Perfil</a>
+    </nav>
+    <a href="#" class="out" data-soon>Sair</a>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header>
+        <div class="top">
+          <div class="addr"><span class="js-sub">marina.criaaa.com</span><span class="pill ok">● No ar</span></div>
+          <a href="#" class="btn" data-soon>Ver meu site <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M152 40h64v64"/><line x1="216" y1="40" x2="120" y2="136"/><path d="M184 152v56a8 8 0 01-8 8H48a8 8 0 01-8-8V80a8 8 0 018-8h56"/></svg></a>
+        </div>
+        <h1 style="margin-top:20px">Oi, <span class="js-nome">Marina</span>.<br>Seu site está <mark class="js-headline">quase pronto.</mark></h1>
+        <p class="lead js-lead">faltam 2 passos pra ele ficar do jeito que você quer.</p>
+      </header>
+
+      <section class="card steps" aria-labelledby="h-steps">
+        <div class="steps-head">
+          <h2 id="h-steps">Próximos passos</h2>
+          <div class="prog"><span class="js-count">2 de 4</span><span class="bar" aria-hidden="true"><i class="js-bar" style="width:50%"></i></span></div>
+        </div>
+        <div class="step done"><span class="dot"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="56,132 104,180 200,84"/></svg></span><div class="txt"><span class="t">Subir as primeiras obras na home</span><span class="d">8 obras publicadas</span></div></div>
+        <div class="step done"><span class="dot"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="56,132 104,180 200,84"/></svg></span><div class="txt"><span class="t">Escrever o About</span><span class="d">preenchido e no ar</span></div></div>
+        <div class="step"><span class="dot"></span><div class="txt"><span class="t">Escolher o visual do site</span><span class="d">fonte, cor e posição do menu</span></div><button type="button" class="btn dark js-do">Escolher visual</button></div>
+        <div class="step"><span class="dot"></span><div class="txt"><span class="t">Completar título e descrição pro Google</span><span class="d">assim seu site aparece certinho nas buscas</span></div><button type="button" class="btn dark js-do">Completar</button></div>
+      </section>
+
+      <section aria-labelledby="h-site" style="display:flex;flex-direction:column;gap:16px">
+        <h2 id="h-site">Seu site</h2>
+        <div class="grid">
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--sky-bg);color:var(--sky)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="32" y="48" width="192" height="160" rx="12"/><polyline points="32,176 96,112 144,160 176,128 224,176"/></svg></span><span class="pill ok">Publicada</span></div><div><div class="k">Galeria da home</div><div class="v">8 obras</div></div></a>
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--ok-bg);color:var(--ok)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="48" y="32" width="160" height="192" rx="12"/><line x1="88" y1="96" x2="168" y2="96"/><line x1="88" y1="136" x2="168" y2="136"/></svg></span><span class="pill ok">Publicado</span></div><div><div class="k">About</div><div class="v">Preenchido</div></div></a>
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--coral-bg);color:var(--coral)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="88" y1="64" x2="216" y2="64"/><line x1="88" y1="128" x2="216" y2="128"/><line x1="88" y1="192" x2="216" y2="192"/><circle cx="48" cy="64" r="8"/><circle cx="48" cy="128" r="8"/><circle cx="48" cy="192" r="8"/></svg></span><span class="pill neu">1 rascunho</span></div><div><div class="k">Seções</div><div class="v">2 no ar</div></div></a>
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--warn-bg);color:var(--warn)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M216 32c-56 24-104 72-128 120l32 32c48-24 96-72 120-128z"/><path d="M88 152c-32 0-48 24-48 48 0 8-8 16-16 16 16 16 64 16 80-16"/></svg></span><span class="pill warn js-ap">Personalizar</span></div><div><div class="k">Aparência</div><div class="v js-apv">Visual padrão</div></div></a>
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--neu-bg);color:var(--ink-2)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="128" cy="128" r="36"/><path d="M128 24v28M128 204v28M24 128h28M204 128h28M54 54l20 20M182 182l20 20M54 202l20-20M182 74l20-20"/></svg></span><span class="pill warn js-cf">Falta pouco</span></div><div><div class="k">Configurações</div><div class="v js-cfv">SEO incompleto</div></div></a>
+          <a href="#" class="card tile" data-soon><div class="row"><span class="ico" style="background:var(--sky-bg);color:var(--sky)"><svg width="22" height="22" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 104h48v112H32z"/><path d="M80 104l40-72a24 24 0 0124 24v40h64a16 16 0 0116 18l-12 88a16 16 0 01-16 14H80"/></svg></span><span class="pill ok">Em dia</span></div><div><div class="k">Aprovação</div><div class="v">Nenhuma página</div></div></a>
+        </div>
+      </section>
+
+      <section class="card plan" aria-label="Seu plano">
+        <div class="info">
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;font-weight:600">Plano Free</span><span class="pill neu">atual</span></div>
+          <span class="bar" aria-hidden="true"><i style="width:80%"></i></span>
+          <span style="font-size:15px;color:var(--ink-2)"><b class="n">8 de 10</b> imagens usadas. Faltam 2 pro limite do Free.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <a href="#" class="btn blue lg" data-soon>Conhecer o Pro</a>
+          <a href="#" class="link" data-soon>Ver planos</a>
+        </div>
+      </section>
+
+      <section class="acts" aria-label="Ações rápidas">
+        <a href="#" class="btn dark lg" data-soon><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" aria-hidden="true"><line x1="128" y1="48" x2="128" y2="208"/><line x1="48" y1="128" x2="208" y2="128"/></svg>Adicionar obra</a>
+        <a href="#" class="btn lg" data-soon><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" aria-hidden="true"><line x1="128" y1="48" x2="128" y2="208"/><line x1="48" y1="128" x2="208" y2="128"/></svg>Criar seção</a>
+        <a href="#" class="btn lg" data-soon>Convidar alguém</a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- VERSÃO ATUAL -->
+<div class="v1" id="v-atual" hidden>
+  <aside>
+    <div class="lg">CRIAAA</div>
+    <nav aria-label="Painel atual">
+      <span class="on">Home</span><span>About</span><hr><span>Menu</span><hr><span>Aprovação ›</span><hr><span>Aparência</span><span>Estatísticas</span><hr><span>Configurações</span><span>Planos</span><span>Perfil</span><hr><span>Tutorial</span>
+    </nav>
+    <div class="foot"><span>○ Ver guia de início</span><span>Sair</span></div>
+  </aside>
+  <main>
+    <div class="w">
+      <div class="hd">
+        <div><h2 class="js-nome">Marina</h2><div class="cap" style="margin-top:4px">último acesso: ontem</div></div>
+        <div style="display:flex;gap:12px"><span class="tag" style="color:#00E87A;border-color:#00E87A">● ONLINE</span><span class="tag">VER SITE →</span></div>
+      </div>
+      <div class="g">
+        <div class="c"><div class="cap">HOME</div><div class="val">8 obras</div><div class="st g1">● Publicado</div></div>
+        <div class="c"><div class="cap">ABOUT</div><div class="val">Preenchido</div><div class="st g1">● Publicado</div></div>
+        <div class="c"><div class="cap">SEÇÕES</div><div class="val">2 ativas</div><div class="st">● 1 rascunho</div></div>
+        <div class="c"><div class="cap">APARÊNCIA</div><div class="val">Padrão</div><div class="st">● Padrão</div></div>
+        <div class="c"><div class="cap">CONFIGURAÇÕES</div><div class="val">Incompleto</div><div class="st">● Incompleto</div></div>
+        <div class="c"><div class="cap">APROVAÇÃO</div><div class="val">Nenhuma página</div><div class="st g1">● Em dia</div></div>
+      </div>
+      <div class="pl">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:12px"><span style="font-size:12px;letter-spacing:.18em">PLANO FREE <span class="tag" style="margin-left:8px;letter-spacing:0">ATUAL</span></span><span style="font-size:12px;letter-spacing:.1em;color:#0057FF;border:.5px solid #0057FF;padding:8px 16px">FAZER UPGRADE</span></div>
+        <div style="font-size:12px;color:rgba(247,246,242,.4);margin-bottom:8px">8 de 10 imagens usadas · 3 galerias</div>
+        <div style="height:3px;background:rgba(247,246,242,.12);margin-bottom:4px"><div style="width:80%;height:3px;background:#F0E614"></div></div>
+        <div style="font-size:12px;color:#F0E614">80% do limite atingido</div>
+      </div>
+      <div class="qa"><span>+ ADICIONAR OBRA</span><span>+ CRIAR SEÇÃO</span><span>CONVIDAR ALGUÉM</span></div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var raw = (q.get('nome') || 'Marina').trim().slice(0, 30);
+  var nome = raw.charAt(0).toUpperCase() + raw.slice(1);
+  var sub = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '') || 'marina';
+  document.querySelectorAll('.js-nome').forEach(function(el){ el.textContent = nome; });
+  document.querySelectorAll('.js-sub').forEach(function(el){ el.textContent = sub + '.criaaa.com'; });
+
+  var zap = document.getElementById('zap');
+  function setZap(v){
+    zap.href = 'https://wa.me/5511956299380?text=' + encodeURIComponent('Oi Thiago! Vi o protótipo do CRIAAA (versão ' + v + '). O que achei: ');
+  }
+  setZap('nova');
+
+  var nova = document.getElementById('v-nova'), atual = document.getElementById('v-atual');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.dataset.v;
+      document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      nova.hidden = v !== 'nova'; atual.hidden = v !== 'atual';
+      document.querySelector('meta[name=theme-color]').content = v === 'nova' ? '#FAF7F2' : '#0A0A0A';
+      setZap(v);
+      window.scrollTo(0, 0);
+    });
+  });
+
+  var toast = document.getElementById('toast'), tt;
+  function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 2200); }
+  document.querySelectorAll('[data-soon]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); say('No protótipo essa tela ainda não abre.'); });
+  });
+
+  var done = 2;
+  document.querySelectorAll('.js-do').forEach(function(b, i){
+    b.addEventListener('click', function(){
+      var step = b.closest('.step');
+      step.classList.add('done');
+      step.querySelector('.dot').innerHTML = '<svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="56,132 104,180 200,84"/></svg>';
+      b.remove(); done++;
+      document.querySelector('.js-count').textContent = done + ' de 4';
+      document.querySelector('.js-bar').style.width = (done / 4 * 100) + '%';
+      if (i === 0) { var p = document.querySelector('.js-ap'); p.textContent = 'Personalizada'; p.className = 'pill ok js-ap'; document.querySelector('.js-apv').textContent = 'Do seu jeito'; }
+      if (i === 1) { var c = document.querySelector('.js-cf'); c.textContent = 'Completo'; c.className = 'pill ok js-cf'; document.querySelector('.js-cfv').textContent = 'SEO pronto'; }
+      if (done === 4) {
+        document.querySelector('.js-headline').textContent = 'prontinho.';
+        document.querySelector('.js-lead').textContent = 'tudo certo. agora é só mostrar pro mundo.';
+        say('Site pronto!');
+      } else {
+        document.querySelector('.js-lead').textContent = 'falta 1 passo pra ele ficar do jeito que você quer.';
+        say('Passo concluído.');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

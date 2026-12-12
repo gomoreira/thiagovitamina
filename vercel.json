@@ -57,6 +57,24 @@
       ]
     },
     {
+      "source": "/cria",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/cria/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/caiorosa/(img|fonts|audio|og)/(.*)",
       "headers": [
         {
