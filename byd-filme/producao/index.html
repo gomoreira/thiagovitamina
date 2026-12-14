@@ -171,6 +171,25 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 .anim-txt p:last-child { font-size:var(--fs-l); color:rgba(255,255,255,.8); margin-top:14px; max-width:44ch; line-height:1.5; }
 .anim video { width:100%; aspect-ratio:9/16; background:#000; display:block; }
 @media (max-width:860px) { .anim { grid-template-columns:1fr; } .anim video { max-width:360px; } }
+.vers { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:clamp(40px, 5vw, 72px); background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.18); }
+.vers button { display:block; text-align:left; font:inherit; color:rgba(255,255,255,.62); background:var(--night); border:0; padding:clamp(16px, 1.8vw, 28px); cursor:pointer; }
+.vers button:hover { color:var(--white); }
+.vers button:focus-visible { outline:2px solid #9FCBEE; outline-offset:-2px; }
+.vers button[aria-selected="true"] { background:#1d2226; color:var(--white); box-shadow:inset 0 2px 0 #9FCBEE; }
+.vers span { display:block; }
+.vers .vn { font-size:var(--fs-xl); font-weight:300; line-height:1.1; }
+.vers .vd { font-size:var(--fs-s); margin-top:6px; }
+.vers .vt { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-top:14px; }
+.vers .vt.now { color:#9FCBEE; }
+.vhead { display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(20px, 3vw, 56px); margin-top:clamp(32px, 4vw, 56px); }
+.vhead p:last-child { font-size:var(--fs-l); line-height:1.45; margin-top:10px; color:rgba(255,255,255,.85); }
+.vhead .wait p:last-child { color:#9FCBEE; }
+.vhead b { font-weight:600; }
+.gone { margin-top:clamp(24px, 3vw, 40px); padding:14px 18px; border:1px dashed rgba(255,255,255,.35); color:rgba(255,255,255,.8); font-size:var(--fs-s); }
+.gone button { font:inherit; color:#9FCBEE; background:none; border:0; border-bottom:1px solid currentColor; padding:0; margin-left:8px; cursor:pointer; }
+.fr { position:relative; }
+.mk { position:absolute; top:10px; left:10px; z-index:1; background:var(--night); pointer-events:none; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:2px 8px; border:1px solid #9FCBEE; color:#9FCBEE; }
+@media (max-width:860px) { .vers, .vhead { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -182,7 +201,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
   <div class="wrap">
     <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
     <h1 class="h1">Diário de<br><em>produção.</em></h1>
-    <div class="meta"><span>Atualizado em 10.12</span><span>Etapa 2 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
+    <div class="meta"><span>Atualizado em 14.12</span><span>Etapa 2 de 5</span><span>Vertical 9:16</span><span>Entrega 18.12</span></div>
   </div>
 </header>
 
@@ -193,18 +212,17 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     <div class="grid">
       <div class="cell now r">
         <p class="label">Agora</p>
-        <p>Frames aprovados, com os dois ajustes pedidos hoje: abertura com outras pessoas reclamando do preço e a frase final nova.</p>
+        <p>A fotografia final do filme: os mesmos planos e a mesma história, refotografados com luz, lente e foco de cinema. É a versão 3 dos frames.</p>
       </div>
       <div class="cell r">
         <p class="label">Precisamos de vocês</p>
         <ol>
-          <li>Validar a abertura nova (01a e 01b)</li>
-          <li>Dar o ok no cronograma</li>
+          <li>Aprovar a versão 3 dos frames e o animatic novo</li>
         </ol>
       </div>
       <div class="cell r">
         <p class="label">Em seguida</p>
-        <p>Amanhã, 11.12, os planos começam a ganhar movimento.</p>
+        <p>Com o ok de vocês, os planos ganham movimento.</p>
       </div>
     </div>
   </div>
@@ -213,77 +231,103 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
 <section class="frames" id="frames">
   <div class="wrap">
     <div class="split r">
-      <p class="label"><b>01</b> &nbsp;Frames · para aprovar hoje</p>
+      <p class="label"><b>01</b> &nbsp;Frames · versão 3 para aprovar</p>
       <div>
         <h2 class="h2">O filme, <em>plano a plano.</em></h2>
-        <p class="lead" style="margin-top:24px">Cada imagem é um plano do filme, na ordem e já na vertical. A partir de amanhã, elas ganham movimento.</p>
+        <p class="lead" style="margin-top:24px">Cada imagem é um plano do filme, na ordem e já na vertical. Cada apresentação que fazemos a vocês vira uma versão. A mais nova é a que vale; as anteriores ficam aqui para consulta.</p>
       </div>
     </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 1</span>“No Brasil, os preços dos combustíveis sobem mês após mês, e todo mundo sente o peso no bolso.”</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p01.webp?v=4" aria-label="Ampliar o frame 01a"><img src="/byd-filme/producao/img/frames/p01.webp?v=4" alt="Frame 01a: motoristas olhando o preço no letreiro" loading="lazy" width="540" height="960"></button><figcaption><b>01a</b>O preço que todo mundo paga<span class="nt">Ajuste de hoje: outras pessoas reagindo ao preço. O letreiro com os valores entra na finalização.</span></figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p01b.webp" aria-label="Ampliar o frame 01b"><img src="/byd-filme/producao/img/frames/p01b.webp" alt="Frame 01b: mulher abastecendo, preocupada com o valor" loading="lazy" width="540" height="960"></button><figcaption><b>01b</b>Ela, na bomba<span class="nt">Ajuste de hoje: outra motorista sentindo o preço. O valor no visor entra na finalização.</span></figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p02.webp" aria-label="Ampliar o frame 02"><img src="/byd-filme/producao/img/frames/p02.webp" alt="Frame 02: A fila no posto" loading="lazy" width="540" height="960"></button><figcaption><b>02</b>A fila no posto</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03.webp" aria-label="Ampliar o frame 03a"><img src="/byd-filme/producao/img/frames/p03.webp" alt="Frame 03a: O casal preso na fila" loading="lazy" width="540" height="960"></button><figcaption><b>03a</b>O casal preso na fila</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03b.webp?v=2" aria-label="Ampliar o frame 03b"><img src="/byd-filme/producao/img/frames/p03b.webp?v=2" alt="Frame 03b: Ele, cansado, olha para ela" loading="lazy" width="540" height="960"></button><figcaption><b>03b</b>Ele, cansado, olha para ela</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03c.webp?v=2" aria-label="Ampliar o frame 03c"><img src="/byd-filme/producao/img/frames/p03c.webp?v=2" alt="Frame 03c: Ela vira o rosto para ele" loading="lazy" width="540" height="960"></button><figcaption><b>03c</b>Ela vira o rosto para ele</figcaption></figure>
-      </div>
+    <div class="vers" role="tablist" aria-label="Versões apresentadas">
+      <button type="button" role="tab" aria-selected="true" aria-controls="v3" data-v="v3"><span class="vn">Versão 3</span><span class="vd">14.12 · fotografia final</span><span class="vt now">Atual · é esta que vale</span></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="v2" data-v="v2"><span class="vn">Versão 2</span><span class="vd">10.12, tarde · abertura e frase novas</span><span class="vt">Substituída</span></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="v1" data-v="v1"><span class="vn">Versão 1</span><span class="vd">10.12, manhã · primeiros frames</span><span class="vt">Substituída</span></button>
     </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 2</span>“Até que uma solução aparece: painéis solares da BYD.”</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04.webp" aria-label="Ampliar o frame 04a"><img src="/byd-filme/producao/img/frames/p04.webp" alt="Frame 04a: O tanque na reserva" loading="lazy" width="540" height="960"></button><figcaption><b>04a</b>O tanque na reserva</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04b.webp" aria-label="Ampliar o frame 04b"><img src="/byd-filme/producao/img/frames/p04b.webp" alt="Frame 04b: O ponteiro no fim" loading="lazy" width="540" height="960"></button><figcaption><b>04b</b>O ponteiro no fim</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p05.webp" aria-label="Ampliar o frame 05"><img src="/byd-filme/producao/img/frames/p05.webp" alt="Frame 05: Ele olha em volta" loading="lazy" width="540" height="960"></button><figcaption><b>05</b>Ele olha em volta</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p06.webp" aria-label="Ampliar o frame 06"><img src="/byd-filme/producao/img/frames/p06.webp" alt="Frame 06: O outdoor da BYD" loading="lazy" width="540" height="960"></button><figcaption><b>06</b>O outdoor da BYD<span class="nt">A arte do outdoor entra na finalização.</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 3</span>“Placas solares em casa.”</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p07.webp" aria-label="Ampliar o frame 07"><img src="/byd-filme/producao/img/frames/p07.webp" alt="Frame 07: A instalação" loading="lazy" width="540" height="960"></button><figcaption><b>07</b>A instalação<span class="nt">O Seal já está na garagem: a família leva o carro junto com as placas.</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 4</span>“Carregador na garagem. Carga no dia a dia.”</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p08.webp" aria-label="Ampliar o frame 08"><img src="/byd-filme/producao/img/frames/p08.webp" alt="Frame 08: A chegada em casa" loading="lazy" width="540" height="960"></button><figcaption><b>08</b>A chegada em casa</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p09.webp" aria-label="Ampliar o frame 09"><img src="/byd-filme/producao/img/frames/p09.webp" alt="Frame 09: O plug" loading="lazy" width="540" height="960"></button><figcaption><b>09</b>O plug</figcaption></figure>
-      </div>
-    </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 5</span>“Com BYD, a sua casa abastece o seu carro. E você economiza todo dia.”</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p10.webp?v=2" aria-label="Ampliar o frame 10"><img src="/byd-filme/producao/img/frames/p10.webp?v=2" alt="Frame 10: A casa carregando o carro" loading="lazy" width="540" height="960"></button><figcaption><b>10</b>A casa carregando o carro<span class="nt">O fluxo de energia (placas, inversor, bateria e carro) entra na finalização.</span></figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p11.webp" aria-label="Ampliar o frame 11"><img src="/byd-filme/producao/img/frames/p11.webp" alt="Frame 11: A família na sala" loading="lazy" width="540" height="960"></button><figcaption><b>11</b>A família na sala<span class="nt">O carro carregando aparece no plano 10, então a sala fica sem o carro.</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="blk r">
-      <p class="blk-h"><span>Bloco 6</span>Final</p>
-      <div class="fr-grid">
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/frames/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
-        <figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/frames/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
-      </div>
-    </div>
-    <div class="anim r">
-      <div class="anim-txt">
-        <p class="label">Animatic · ritmo e voz</p>
-        <h3>Os mesmos frames, no tempo do filme.</h3>
-        <p>Para sentir o ritmo dos 30 segundos com a locução. A voz é a que vai no filme, já com a frase nova e a abertura ajustada. A trilha e a mixagem ainda são provisórias, e o movimento entra a partir de amanhã.</p>
-      </div>
-      <video src="/byd-filme/producao/v/animatic.mp4?v=2" poster="/byd-filme/producao/img/frames/p10.webp?v=2" controls playsinline preload="metadata"></video>
-    </div>
-    <div class="after r">
-      <div>
-        <p class="label">Ainda vem na finalização</p>
-        <p>Letreiro de preço, arte do outdoor, fluxo de energia, logo BYD na tela final e a cor final do filme.</p>
-      </div>
-      <div>
-        <p class="label">Como responder</p>
-        <p>No grupo, com <b>“aprovado”</b> ou com o número do frame e o ajuste. Por exemplo: <b>“05: …”</b>. Esta é a 2ª e última rodada de frames.</p>
-      </div>
-    </div>
+    <div class="vp" id="v3" role="tabpanel"><div class="vhead"><div><p class="label">O que mudou</p><p>Todos os planos foram refotografados. A história, o elenco, a casa e o Seal são os mesmos, agora com luz, lente e foco de cinema. O 03a saiu do corte e o final ganhou um plano mais fechado do Seal, o 12b.</p></div><div><p class="label">Por quê</p><p>Decisão nossa, para o filme ficar à altura dos comerciais da BYD. A história e a ordem que vocês aprovaram continuam as mesmas.</p></div><div class="st wait"><p class="label">Status</p><p><b>Aguardando a aprovação de vocês.</b></p></div></div><div class="blk"><p class="blk-h"><span>Bloco 1</span>“No Brasil, os preços dos combustíveis sobem mês após mês, e todo mundo sente o peso no bolso.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p01.webp" aria-label="Ampliar o frame 01a"><img src="/byd-filme/producao/img/v3/p01.webp" alt="Frame 01a: O preço que todo mundo paga" loading="lazy" width="540" height="960"></button><figcaption><b>01a</b>O preço que todo mundo paga<span class="nt">O letreiro com os valores entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p01b.webp" aria-label="Ampliar o frame 01b"><img src="/byd-filme/producao/img/v3/p01b.webp" alt="Frame 01b: Ela, na bomba" loading="lazy" width="540" height="960"></button><figcaption><b>01b</b>Ela, na bomba<span class="nt">O valor no visor entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p02.webp" aria-label="Ampliar o frame 02"><img src="/byd-filme/producao/img/v3/p02.webp" alt="Frame 02: A fila no posto" loading="lazy" width="540" height="960"></button><figcaption><b>02</b>A fila no posto</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p03b.webp" aria-label="Ampliar o frame 03b"><img src="/byd-filme/producao/img/v3/p03b.webp" alt="Frame 03b: Ele, preso na fila" loading="lazy" width="540" height="960"></button><figcaption><b>03b</b>Ele, preso na fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p03c.webp" aria-label="Ampliar o frame 03c"><img src="/byd-filme/producao/img/v3/p03c.webp" alt="Frame 03c: Ela, ao lado dele" loading="lazy" width="540" height="960"></button><figcaption><b>03c</b>Ela, ao lado dele</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 2</span>“Até que uma solução aparece: painéis solares da BYD.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p04.webp" aria-label="Ampliar o frame 04a"><img src="/byd-filme/producao/img/v3/p04.webp" alt="Frame 04a: Ele, ao volante" loading="lazy" width="540" height="960"></button><figcaption><b>04a</b>Ele, ao volante</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p04b.webp" aria-label="Ampliar o frame 04b"><img src="/byd-filme/producao/img/v3/p04b.webp" alt="Frame 04b: O ponteiro no fim" loading="lazy" width="540" height="960"></button><figcaption><b>04b</b>O ponteiro no fim</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p05.webp" aria-label="Ampliar o frame 05"><img src="/byd-filme/producao/img/v3/p05.webp" alt="Frame 05: Ele olha em volta" loading="lazy" width="540" height="960"></button><figcaption><b>05</b>Ele olha em volta</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p06.webp" aria-label="Ampliar o frame 06"><img src="/byd-filme/producao/img/v3/p06.webp" alt="Frame 06: O outdoor da BYD" loading="lazy" width="540" height="960"></button><figcaption><b>06</b>O outdoor da BYD<span class="nt">A arte do outdoor entra na finalização.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 3</span>“Placas solares em casa.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p07.webp" aria-label="Ampliar o frame 07"><img src="/byd-filme/producao/img/v3/p07.webp" alt="Frame 07: A instalação" loading="lazy" width="540" height="960"></button><figcaption><b>07</b>A instalação<span class="nt">O Seal já está na garagem: a família leva o carro junto com as placas.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 4</span>“Carregador na garagem. Carga no dia a dia.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p08.webp" aria-label="Ampliar o frame 08"><img src="/byd-filme/producao/img/v3/p08.webp" alt="Frame 08: A recarga em casa" loading="lazy" width="540" height="960"></button><figcaption><b>08</b>A recarga em casa</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p09.webp" aria-label="Ampliar o frame 09"><img src="/byd-filme/producao/img/v3/p09.webp" alt="Frame 09: O plug" loading="lazy" width="540" height="960"></button><figcaption><b>09</b>O plug</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 5</span>“Com BYD, a sua casa abastece o seu carro. E você economiza todo dia.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p10.webp" aria-label="Ampliar o frame 10"><img src="/byd-filme/producao/img/v3/p10.webp" alt="Frame 10: A casa carregando o carro" loading="lazy" width="540" height="960"></button><figcaption><b>10</b>A casa carregando o carro<span class="nt">O fluxo de energia (placas, inversor, bateria e carro) entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p11.webp" aria-label="Ampliar o frame 11"><img src="/byd-filme/producao/img/v3/p11.webp" alt="Frame 11: A família na sala" loading="lazy" width="540" height="960"></button><figcaption><b>11</b>A família na sala</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 6</span>Final</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/v3/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p12b.webp" aria-label="Ampliar o frame 12b"><img src="/byd-filme/producao/img/v3/p12b.webp" alt="Frame 12b: O Seal, mais de perto" loading="lazy" width="540" height="960"></button><figcaption><span class="mk">Novo</span><b>12b</b>O Seal, mais de perto<span class="nt">Plano novo: a mesma passagem, com a câmera mais fechada no carro.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v3/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/v3/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
+</div></div><div class="anim"><div class="anim-txt"><p class="label">Animatic · ritmo e voz</p><h3>Os frames novos, no tempo do filme.</h3><p>Para sentir o ritmo dos 30 segundos com a fotografia nova e a locução que vocês já ouviram. A trilha e a mixagem ainda são provisórias.</p></div><video src="/byd-filme/producao/v/animatic-v3.mp4" poster="/byd-filme/producao/img/v3/p10.webp" controls playsinline preload="metadata"></video></div><div class="after"><div><p class="label">Ainda vem na finalização</p><p>Letreiro de preço, arte do outdoor, fluxo de energia, logo BYD na tela final e a cor final do filme.</p></div><div><p class="label">Como responder</p><p>No grupo, com <b>“aprovado”</b> ou com o número do frame e o ajuste. Por exemplo: <b>“05: …”</b>.</p></div></div></div>
+    <div class="vp" id="v2" role="tabpanel" hidden><p class="gone">Versão substituída, guardada para consulta. <button type="button" data-go="v3">Ver a versão atual</button></p><div class="vhead"><div><p class="label">O que mudou</p><p>A abertura passou a mostrar outras pessoas sentindo o preço: o 01a mudou e o 01b é novo. Na locução, a frase final foi trocada.</p></div><div><p class="label">Por quê</p><p>Pedido de vocês em 10.12: mostrar mais gente reclamando do preço e não comparar com quem tem carro a combustão.</p></div><div class="st "><p class="label">Status</p><p>Substituída pela versão 3.</p></div></div><div class="blk"><p class="blk-h"><span>Bloco 1</span>“No Brasil, os preços dos combustíveis sobem mês após mês, e todo mundo sente o peso no bolso.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p01.webp" aria-label="Ampliar o frame 01a"><img src="/byd-filme/producao/img/frames/p01.webp" alt="Frame 01a: O preço que todo mundo paga" loading="lazy" width="540" height="960"></button><figcaption><span class="mk">Alterado</span><b>01a</b>O preço que todo mundo paga<span class="nt">Outras pessoas reagindo ao preço. O letreiro com os valores entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p01b.webp" aria-label="Ampliar o frame 01b"><img src="/byd-filme/producao/img/frames/p01b.webp" alt="Frame 01b: Ela, na bomba" loading="lazy" width="540" height="960"></button><figcaption><span class="mk">Novo</span><b>01b</b>Ela, na bomba<span class="nt">Outra motorista sentindo o preço. O valor no visor entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p02.webp" aria-label="Ampliar o frame 02"><img src="/byd-filme/producao/img/frames/p02.webp" alt="Frame 02: A fila no posto" loading="lazy" width="540" height="960"></button><figcaption><b>02</b>A fila no posto</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03.webp" aria-label="Ampliar o frame 03a"><img src="/byd-filme/producao/img/frames/p03.webp" alt="Frame 03a: O casal preso na fila" loading="lazy" width="540" height="960"></button><figcaption><b>03a</b>O casal preso na fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03b.webp" aria-label="Ampliar o frame 03b"><img src="/byd-filme/producao/img/frames/p03b.webp" alt="Frame 03b: Ele, cansado, olha para ela" loading="lazy" width="540" height="960"></button><figcaption><b>03b</b>Ele, cansado, olha para ela</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p03c.webp" aria-label="Ampliar o frame 03c"><img src="/byd-filme/producao/img/frames/p03c.webp" alt="Frame 03c: Ela vira o rosto para ele" loading="lazy" width="540" height="960"></button><figcaption><b>03c</b>Ela vira o rosto para ele</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 2</span>“Até que uma solução aparece: painéis solares da BYD.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04.webp" aria-label="Ampliar o frame 04a"><img src="/byd-filme/producao/img/frames/p04.webp" alt="Frame 04a: O tanque na reserva" loading="lazy" width="540" height="960"></button><figcaption><b>04a</b>O tanque na reserva</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p04b.webp" aria-label="Ampliar o frame 04b"><img src="/byd-filme/producao/img/frames/p04b.webp" alt="Frame 04b: O ponteiro no fim" loading="lazy" width="540" height="960"></button><figcaption><b>04b</b>O ponteiro no fim</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p05.webp" aria-label="Ampliar o frame 05"><img src="/byd-filme/producao/img/frames/p05.webp" alt="Frame 05: Ele olha em volta" loading="lazy" width="540" height="960"></button><figcaption><b>05</b>Ele olha em volta</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p06.webp" aria-label="Ampliar o frame 06"><img src="/byd-filme/producao/img/frames/p06.webp" alt="Frame 06: O outdoor da BYD" loading="lazy" width="540" height="960"></button><figcaption><b>06</b>O outdoor da BYD<span class="nt">A arte do outdoor entra na finalização.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 3</span>“Placas solares em casa.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p07.webp" aria-label="Ampliar o frame 07"><img src="/byd-filme/producao/img/frames/p07.webp" alt="Frame 07: A instalação" loading="lazy" width="540" height="960"></button><figcaption><b>07</b>A instalação<span class="nt">O Seal já está na garagem: a família leva o carro junto com as placas.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 4</span>“Carregador na garagem. Carga no dia a dia.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p08.webp" aria-label="Ampliar o frame 08"><img src="/byd-filme/producao/img/frames/p08.webp" alt="Frame 08: A chegada em casa" loading="lazy" width="540" height="960"></button><figcaption><b>08</b>A chegada em casa</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p09.webp" aria-label="Ampliar o frame 09"><img src="/byd-filme/producao/img/frames/p09.webp" alt="Frame 09: O plug" loading="lazy" width="540" height="960"></button><figcaption><b>09</b>O plug</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 5</span>“Com BYD, a sua casa abastece o seu carro. E você economiza todo dia.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p10.webp" aria-label="Ampliar o frame 10"><img src="/byd-filme/producao/img/frames/p10.webp" alt="Frame 10: A casa carregando o carro" loading="lazy" width="540" height="960"></button><figcaption><b>10</b>A casa carregando o carro<span class="nt">O fluxo de energia (placas, inversor, bateria e carro) entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p11.webp" aria-label="Ampliar o frame 11"><img src="/byd-filme/producao/img/frames/p11.webp" alt="Frame 11: A família na sala" loading="lazy" width="540" height="960"></button><figcaption><b>11</b>A família na sala<span class="nt">O carro carregando aparece no plano 10, então a sala fica sem o carro.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 6</span>Final</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/frames/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/frames/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/frames/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
+</div></div><div class="anim"><div class="anim-txt"><p class="label">Animatic · ritmo e voz</p><h3>A versão 2, no tempo do filme.</h3><p>Com a abertura nova e a frase final nova na locução.</p></div><video src="/byd-filme/producao/v/animatic.mp4?v=2" poster="/byd-filme/producao/img/frames/p10.webp?v=2" controls playsinline preload="none"></video></div></div>
+    <div class="vp" id="v1" role="tabpanel" hidden><p class="gone">Versão substituída, guardada para consulta. <button type="button" data-go="v3">Ver a versão atual</button></p><div class="vhead"><div><p class="label">O que mudou</p><p>Primeira apresentação: os 16 frames do filme e o animatic com a locução.</p></div><div><p class="label">Por quê</p><p>Retorno de vocês em 10.12: frames aprovados, com dois pedidos, que viraram a versão 2.</p></div><div class="st "><p class="label">Status</p><p>Substituída pela versão 2.</p></div></div><div class="blk"><p class="blk-h"><span>Bloco 1</span>“No Brasil, os preços dos combustíveis sobem mês após mês, e todo mundo sente o peso no bolso.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p01.webp" aria-label="Ampliar o frame 01"><img src="/byd-filme/producao/img/v1/p01.webp" alt="Frame 01: O letreiro de preço" loading="lazy" width="540" height="960"></button><figcaption><b>01</b>O letreiro de preço<span class="nt">O letreiro com os valores entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p02.webp" aria-label="Ampliar o frame 02"><img src="/byd-filme/producao/img/v1/p02.webp" alt="Frame 02: A fila no posto" loading="lazy" width="540" height="960"></button><figcaption><b>02</b>A fila no posto</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p03.webp" aria-label="Ampliar o frame 03a"><img src="/byd-filme/producao/img/v1/p03.webp" alt="Frame 03a: O casal preso na fila" loading="lazy" width="540" height="960"></button><figcaption><b>03a</b>O casal preso na fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p03b.webp" aria-label="Ampliar o frame 03b"><img src="/byd-filme/producao/img/v1/p03b.webp" alt="Frame 03b: Ele, cansado, olha para ela" loading="lazy" width="540" height="960"></button><figcaption><b>03b</b>Ele, cansado, olha para ela</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p03c.webp" aria-label="Ampliar o frame 03c"><img src="/byd-filme/producao/img/v1/p03c.webp" alt="Frame 03c: Ela vira o rosto para ele" loading="lazy" width="540" height="960"></button><figcaption><b>03c</b>Ela vira o rosto para ele</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 2</span>“Até que uma solução aparece: painéis solares da BYD.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p04.webp" aria-label="Ampliar o frame 04a"><img src="/byd-filme/producao/img/v1/p04.webp" alt="Frame 04a: O tanque na reserva" loading="lazy" width="540" height="960"></button><figcaption><b>04a</b>O tanque na reserva</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p04b.webp" aria-label="Ampliar o frame 04b"><img src="/byd-filme/producao/img/v1/p04b.webp" alt="Frame 04b: O ponteiro no fim" loading="lazy" width="540" height="960"></button><figcaption><b>04b</b>O ponteiro no fim</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p05.webp" aria-label="Ampliar o frame 05"><img src="/byd-filme/producao/img/v1/p05.webp" alt="Frame 05: Ele olha em volta" loading="lazy" width="540" height="960"></button><figcaption><b>05</b>Ele olha em volta</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p06.webp" aria-label="Ampliar o frame 06"><img src="/byd-filme/producao/img/v1/p06.webp" alt="Frame 06: O outdoor da BYD" loading="lazy" width="540" height="960"></button><figcaption><b>06</b>O outdoor da BYD<span class="nt">A arte do outdoor entra na finalização.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 3</span>“Placas solares em casa.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p07.webp" aria-label="Ampliar o frame 07"><img src="/byd-filme/producao/img/v1/p07.webp" alt="Frame 07: A instalação" loading="lazy" width="540" height="960"></button><figcaption><b>07</b>A instalação<span class="nt">O Seal já está na garagem: a família leva o carro junto com as placas.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 4</span>“Carregador na garagem. Carga no dia a dia.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p08.webp" aria-label="Ampliar o frame 08"><img src="/byd-filme/producao/img/v1/p08.webp" alt="Frame 08: A chegada em casa" loading="lazy" width="540" height="960"></button><figcaption><b>08</b>A chegada em casa</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p09.webp" aria-label="Ampliar o frame 09"><img src="/byd-filme/producao/img/v1/p09.webp" alt="Frame 09: O plug" loading="lazy" width="540" height="960"></button><figcaption><b>09</b>O plug</figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 5</span>“Enquanto eles pagam caro no combustível, o dono de BYD economiza.”</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p10.webp" aria-label="Ampliar o frame 10"><img src="/byd-filme/producao/img/v1/p10.webp" alt="Frame 10: A casa carregando o carro" loading="lazy" width="540" height="960"></button><figcaption><b>10</b>A casa carregando o carro<span class="nt">O fluxo de energia (placas, inversor, bateria e carro) entra na finalização.</span></figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p11.webp" aria-label="Ampliar o frame 11"><img src="/byd-filme/producao/img/v1/p11.webp" alt="Frame 11: A família na sala" loading="lazy" width="540" height="960"></button><figcaption><b>11</b>A família na sala<span class="nt">O carro carregando aparece no plano 10, então a sala fica sem o carro.</span></figcaption></figure>
+</div></div>
+<div class="blk"><p class="blk-h"><span>Bloco 6</span>Final</p><div class="fr-grid">
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p12.webp" aria-label="Ampliar o frame 12"><img src="/byd-filme/producao/img/v1/p12.webp" alt="Frame 12: O Seal passa livre pela fila" loading="lazy" width="540" height="960"></button><figcaption><b>12</b>O Seal passa livre pela fila</figcaption></figure>
+<figure class="fr"><button type="button" data-full="/byd-filme/producao/img/v1/p13.webp" aria-label="Ampliar o frame 13"><img src="/byd-filme/producao/img/v1/p13.webp" alt="Frame 13: Assinatura" loading="lazy" width="540" height="960"></button><figcaption><b>13</b>Assinatura<span class="nt">O logo BYD entra na finalização.</span></figcaption></figure>
+</div></div><div class="anim"><div class="anim-txt"><p class="label">Animatic · ritmo e voz</p><h3>A versão 1, no tempo do filme.</h3><p>Ainda com a frase final antiga na locução.</p></div><video src="/byd-filme/producao/v/animatic-v1.mp4" poster="/byd-filme/producao/img/v1/p10.webp" controls playsinline preload="none"></video></div></div>
   </div>
 </section>
 
@@ -297,9 +341,9 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
     </div>
     <ol class="steps">
       <li class="done r"><p class="n">01</p><h3>Look e elenco</h3><p>Rostos, casa e luz definidos.</p><span class="tag">Aprovado · 08.12</span></li>
-      <li class="on r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">Aprovação hoje · 10.12</span></li>
-      <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">11 e 14.12</span></li>
-      <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">15 a 17.12</span></li>
+      <li class="on r"><p class="n">02</p><h3>Frames</h3><p>Cada plano aprovado como imagem.</p><span class="tag">Versão 3 para aprovar · 14.12</span></li>
+      <li class="r"><p class="n">03</p><h3>Movimento</h3><p>Os planos ganham vida.</p><span class="tag">15 e 16.12</span></li>
+      <li class="r"><p class="n">04</p><h3>Som e acabamento</h3><p>Locução, trilha, marca e cor.</p><span class="tag">16 a 18.12</span></li>
       <li class="r"><p class="n">05</p><h3>Entrega</h3><p>Filme final na vertical.</p><span class="tag">18.12</span></li>
     </ol>
     <p class="steps-note r">Duas rodadas de ajuste por etapa.</p>
@@ -312,7 +356,7 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <p class="label"><b>03</b> &nbsp;Cronograma</p>
       <div>
         <h2 class="h2">Do elenco à entrega, <em>dia a dia.</em></h2>
-        <p class="lead" style="margin-top:24px">Três momentos pedem a aprovação de vocês. Para manter o dia 18, cada resposta precisa chegar no mesmo dia.</p>
+        <p class="lead" style="margin-top:24px">A entrega continua no dia 18. Faltam dois momentos de aprovação: os frames da versão 3, hoje, e o corte, no dia 17. Para manter a data, cada resposta precisa chegar no mesmo dia.</p>
       </div>
     </div>
     <table class="sched r">
@@ -320,13 +364,13 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
       <tbody>
         <tr><td>ter 08.12</td><td>Família A escolhida. Ajustes de casa e filho, 2ª rodada do elenco</td><td><b>Casa e filho ✓</b></td></tr>
         <tr><td>qua 09.12</td><td>Todos os frames, 1ª rodada</td><td></td></tr>
-        <tr class="today"><td>qui 10.12</td><td>Ajustes dos frames, 2ª rodada</td><td><b>Frames</b></td></tr>
-        <tr><td>sex 11.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
-        <tr><td>seg 14.12</td><td>Movimento, 2ª rodada</td><td></td></tr>
-        <tr><td>ter 15.12</td><td>Montagem, locução e trilha</td><td></td></tr>
-        <tr><td>qua 16.12</td><td>Letreiros, outdoor, fluxo de energia e logo. 1º corte</td><td><b>Corte</b></td></tr>
-        <tr><td>qui 17.12</td><td>Ajustes finais e finalização em 4k</td><td></td></tr>
-        <tr class="last"><td>sex 18.12</td><td>Entrega do filme</td><td></td></tr>
+        <tr><td>qui 10.12</td><td>Frames apresentados (versões 1 e 2), com os ajustes pedidos</td><td><b>Frames ✓</b></td></tr>
+        <tr><td>sex 11.12</td><td>Fotografia final de todos os planos</td><td></td></tr>
+        <tr class="today"><td>seg 14.12</td><td>Versão 3 dos frames, com a fotografia final, e animatic novo</td><td><b>Frames, versão 3</b></td></tr>
+        <tr><td>ter 15.12</td><td>Movimento, 1ª rodada</td><td></td></tr>
+        <tr><td>qua 16.12</td><td>Movimento, 2ª rodada. Locução e trilha</td><td></td></tr>
+        <tr><td>qui 17.12</td><td>Montagem, letreiros, outdoor, fluxo de energia e logo. 1º corte</td><td><b>Corte</b></td></tr>
+        <tr class="last"><td>sex 18.12</td><td>Ajustes finais, finalização em 4k e entrega do filme</td><td></td></tr>
       </tbody>
     </table>
   </div>
@@ -412,6 +456,12 @@ footer a { text-decoration:none; border-bottom:1px solid var(--line); }
   document.querySelectorAll('.fr button').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.hidden=false;}));
   lb.addEventListener('click',()=>{lb.hidden=true;im.src='';});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
+})();
+(() => {
+  const tabs=[...document.querySelectorAll('.vers button')];
+  const show=v=>{tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));document.querySelectorAll('.vp').forEach(p=>{p.hidden=p.id!==v;if(p.hidden)p.querySelectorAll('video').forEach(x=>x.pause());});};
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.v)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);document.querySelector('.vers').scrollIntoView({block:'start'});}));
 })();
 </script>
 </body>
