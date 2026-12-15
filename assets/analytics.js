@@ -121,7 +121,8 @@ try {
   }, true);
 
   // Cookie note: the site's ink drop asks once, after the visitor has scrolled past the hero.
-  if (consent || isOwner) return;
+  // Pages that fill the screen (the /wrapped stories) skip the note: it would cover the content.
+  if (consent || isOwner || window.TV_NO_NOTE) return;
   var note = document.createElement('div');
   note.className = 'cnote';
   note.setAttribute('role', 'region');
