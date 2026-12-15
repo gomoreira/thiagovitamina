@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiago Vitamina · 2026</title>
+<meta name="description" content="Minha retrospectiva de 2026, em 20 cards animados e com som.">
+<meta name="theme-color" content="#0B0A0D">
+<link rel="canonical" href="https://thiagovitamina.com/wrapped">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thiagovitamina.com/wrapped">
+<meta property="og:title" content="Thiago Vitamina · 2026">
+<meta property="og:description" content="Minha retrospectiva de 2026, em 20 cards animados e com som.">
+<meta property="og:image" content="https://thiagovitamina.com/og/wrapped.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026. em branco sobre fundo escuro, ao lado de três cards da retrospectiva.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/wrapped/v/poster.jpg" as="image">
+<style>
+@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display-latin-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:"Funnel Sans";src:url(/assets/fonts/funnel-sans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(/assets/fonts/funnel-sans-latin-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{
+  --night:#0B0A0D;--on-dark:#F2EFEA;--mute-dark:#A39DAA;--link-dark:#C9A6F2;--plum:#551A8B;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bar:56px;--foot:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--on-dark)}
+body{font-family:"Funnel Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+::selection{background:rgba(201,166,242,.38)}
+:focus-visible{outline:2px solid var(--link-dark);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.app{height:100dvh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.col{width:min(100%, calc((100dvh - var(--bar) - var(--foot) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 9 / 16));display:flex;flex-direction:column}
+@media (min-width:821px){.col{width:min(100% - 80px, calc((100dvh - var(--bar) - var(--foot) - 48px) * 9 / 16))}}
+
+/* Top: progress and title */
+.top{height:var(--bar);display:flex;flex-direction:column;justify-content:center;gap:var(--s2);padding:0 var(--s3)}
+@media (min-width:821px){.top{padding:0}}
+.bars{display:flex;gap:var(--s1);height:3px}
+.bars span{flex:1;background:rgba(242,239,234,.24);overflow:hidden}
+.bars i{display:block;height:100%;width:0;background:var(--link-dark)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:14px}
+.home{white-space:nowrap;color:var(--on-dark);text-decoration:none;font-family:"Funnel Display",sans-serif;font-weight:600;letter-spacing:-.01em}
+.row .ctl{display:flex;gap:var(--s3);align-items:center}
+.count{color:var(--mute-dark);font-variant-numeric:tabular-nums}
+.tbtn{white-space:nowrap;min-height:24px;min-width:24px;color:var(--on-dark);text-decoration:underline;text-decoration-color:rgba(242,239,234,.4);text-underline-offset:3px}
+@media (hover:hover){.tbtn:hover{text-decoration-color:var(--on-dark)}}
+
+/* Stage */
+.stage:focus{outline:none}
+.stage{position:relative;width:100%;aspect-ratio:9/16;background:var(--night);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s var(--ease)}
+.stage video.on{opacity:1}
+.zone{position:absolute;top:0;bottom:0;z-index:2}
+.zone.prev{left:0;width:33%}.zone.next{right:0;width:67%}
+.paused-tag{position:absolute;left:50%;top:var(--s3);transform:translateX(-50%);z-index:3;font-size:14px;padding:var(--s1) var(--s3);
+  background:rgba(11,10,13,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.08);display:none}
+.is-paused .paused-tag{display:block}
+
+/* Overlays: start and end */
+.over{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s4);padding:var(--s5) var(--s4);
+  background:linear-gradient(to top, rgba(11,10,13,.96) 0, rgba(11,10,13,.88) 45%, rgba(11,10,13,.35) 100%)}
+.over[hidden]{display:none}
+.start{background-image:linear-gradient(to top, rgba(11,10,13,.97) 0, rgba(11,10,13,.9) 50%, rgba(11,10,13,.4) 100%),url(/wrapped/v/poster.jpg);background-size:cover;background-position:center}
+.over h1,.over h2{margin:0;font-family:"Funnel Display",sans-serif;font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+@media (min-width:821px){.over h1,.over h2{font-size:44px}}
+.over p{margin:0;color:var(--mute-dark);font-size:16px;text-wrap:pretty;max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s4);background:var(--link-dark);color:var(--night);font-weight:600;
+  transition:background-color .25s var(--ease)}
+@media (hover:hover){.btn:hover{background:var(--on-dark)}}
+.btn:active{background:var(--on-dark)}
+.open{color:var(--link-dark);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center;gap:6px}
+.arw{width:.75em;height:.75em;flex:none}
+
+/* Bottom */
+.foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s3);font-size:14px}
+@media (min-width:821px){.foot{padding:0}}
+.skip{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s3);border:1.5px solid var(--link-dark);color:var(--on-dark)}
+@media (hover:hover){.skip:hover{background:rgba(201,166,242,.16)}}
+.skip:active{background:rgba(201,166,242,.16)}
+.skip[disabled]{visibility:hidden}
+.hint{color:var(--mute-dark)}
+@media (max-width:420px){.hint{display:none}}
+@media (max-width:380px){.count{display:none}.row .ctl{gap:12px}}
+
+@media (prefers-reduced-motion:reduce){.stage video,.btn{transition:none}}
+</style>
+<script>window.TV_NO_NOTE = true;</script>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <div class="col">
+    <div class="top">
+      <div class="bars" aria-hidden="true" id="bars"></div>
+      <div class="row">
+        <a class="home" href="/">Thiago Vitamina · 2026</a>
+        <div class="ctl">
+          <span class="count" id="count" aria-hidden="true">01 / 20</span>
+          <button class="tbtn" id="pause" type="button" hidden>Pausar</button>
+          <button class="tbtn" id="mute" type="button" aria-pressed="false" hidden>Sem som</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" tabindex="-1" role="region" aria-roledescription="stories" aria-label="Retrospectiva 2026">
+      <video id="va" playsinline preload="auto" aria-hidden="true"></video>
+      <video id="vb" playsinline preload="auto" aria-hidden="true"></video>
+      <button class="zone prev" id="zprev" type="button" tabindex="-1" aria-label="Card anterior"></button>
+      <button class="zone next" id="znext" type="button" tabindex="-1" aria-label="Próximo card"></button>
+      <div class="paused-tag" aria-hidden="true">Pausado</div>
+      <p class="sr" id="live" aria-live="polite"></p>
+
+      <div class="over start" id="start">
+        <h1>Minha retrospectiva de 2026.</h1>
+        <p>20 cards, com trilha. Toque na direita pra avançar, na esquerda pra voltar, e segure pra pausar.</p>
+        <div class="acts">
+          <button class="btn" id="go" type="button">Assistir com som</button>
+          <button class="tbtn" id="gomute" type="button">Assistir sem som</button>
+        </div>
+      </div>
+
+      <div class="over" id="end" hidden>
+        <h2>Esse foi meu 2026.</h2>
+        <p>O resto do trabalho, com os cases completos, está no site.</p>
+        <div class="acts">
+          <a class="btn" id="site" href="/?ref=wrapped">Ver o portfólio</a>
+          <button class="tbtn" id="again" type="button">Ver de novo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button class="skip" id="skip" type="button" disabled>Pular pro final</button>
+      <span class="hint" id="hint">Setas do teclado navegam · espaço pausa</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CARDS = [
+    [8.981, '2026. Da estratégia ao último frame.'],
+    [8.170, '41 trabalhos entregues. Foi um ano cheio.'],
+    [6.122, 'Copa 2026: 104 jogos com um trabalho meu no ar, o V.A.R. do Mercado Livre na CazéTV.'],
+    [8.170, 'Momento do ano: 21 milhões de pessoas vendo um trabalho meu ao vivo.'],
+    [6.122, 'Meu gênero do ano: 68% audiovisual, 17% web design, 7% design de produto, 7% palestras e outros.'],
+    [8.170, 'Top 5 marcas: Itaú, L’Oréal, Ambev, Mercado Livre e SoundCloud.'],
+    [8.170, 'O line-up de 2026: 30 marcas.'],
+    [6.122, 'Quem mais me chamou: 18 trabalhos com a Maverick.'],
+    [6.122, 'O job mais inusitado: uma camisinha gigante. 8 filmes, 8 capitais, para a Prudence.'],
+    [6.122, 'Ofícios no repeat: pós, direção e design.'],
+    [6.122, 'Antes e depois, do bruto ao que foi pro ar, em dois trabalhos para a L’Oréal.'],
+    [6.122, 'Faixa autoral: Quem fechou a Bauhaus?, um site sobre o fim da escola mais famosa do design.'],
+    [6.122, 'Lado B: produto e sites.'],
+    [6.122, 'Minha persona: Vitaminado. Uma dose diária de design, filme e código.'],
+    [4.096, 'Mas o ano ainda não acabou.'],
+    [6.122, 'Próxima faixa: Giro, meu filme autoral, em produção.'],
+    [6.122, 'A turma do Giro virou estatueta, pronta pra imprimir.'],
+    [6.122, 'E se o Giro virar jogo?'],
+    [6.117, '2026 em um frame: o resumo do ano.'],
+    [6.117, 'Tudo o que eu fiz em 2026 está em thiagovitamina.com.']
+  ];
+  var N = CARDS.length;
+  var $ = function (id) { return document.getElementById(id); };
+  var vids = [$('va'), $('vb')], active = 0;
+  var bars = $('bars'), fills = [];
+  var stage = $('stage'), live = $('live');
+  var idx = 0, muted = false, paused = false, started = false, finished = false, seen = {};
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var src = function (i) { return '/wrapped/v/' + pad(i + 1) + '.mp4'; };
+  var track = function (name, props) { try { window.posthog && posthog.capture(name, props || {}); } catch (e) {} };
+
+  for (var k = 0; k < N; k++) { var s = document.createElement('span'), f = document.createElement('i'); s.appendChild(f); bars.appendChild(s); fills.push(f); }
+
+  function load(el, i) { if (el.dataset.i === String(i)) return; el.dataset.i = i; el.src = src(i); el.load(); }
+  load(vids[0], 0); load(vids[1], 1);
+
+  function paint() {
+    for (var j = 0; j < N; j++) fills[j].style.width = j < idx ? '100%' : (j > idx ? '0' : fills[j].style.width);
+    $('count').textContent = pad(idx + 1) + ' / ' + N;
+    $('skip').disabled = !started || idx === N - 1;
+  }
+
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i >= N) return finish();
+    idx = i;
+    var el = vids[active];
+    if (el.dataset.i !== String(i)) {
+      var other = vids[1 - active];
+      if (other.dataset.i === String(i)) { active = 1 - active; el = other; }
+      else load(el, i);
+    }
+    vids.forEach(function (v, n) { if (n !== active) { v.pause(); v.classList.remove('on'); } });
+    el.muted = muted;
+    try { el.currentTime = 0; } catch (e) {}
+    el.classList.add('on');
+    fills[i].style.width = '0';
+    paint();
+    live.textContent = 'Card ' + (i + 1) + ' de ' + N + ': ' + CARDS[i][1];
+    if (!paused) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    if (!seen[i]) { seen[i] = 1; track('wrapped_card', { card: i + 1 }); }
+    if (i + 1 < N) load(vids[1 - active], i + 1);
+  }
+
+  function cur() { return vids[active]; }
+  function next() { if (finished) return; show(idx + 1); }
+  function prev() { if (finished) { $('end').hidden = true; finished = false; } show(Math.max(0, cur().currentTime > 1.5 ? idx : idx - 1)); }
+
+  function setPaused(p) {
+    paused = p; stage.classList.toggle('is-paused', p);
+    $('pause').textContent = p ? 'Continuar' : 'Pausar';
+    if (p) cur().pause(); else if (started && !finished) cur().play().catch(function () {});
+  }
+  function setMuted(m) {
+    muted = m; vids.forEach(function (v) { v.muted = m; });
+    $('mute').textContent = m ? 'Com som' : 'Sem som';
+    $('mute').setAttribute('aria-pressed', m ? 'true' : 'false');
+  }
+
+  function finish() {
+    finished = true; idx = N - 1; fills.forEach(function (f) { f.style.width = '100%'; });
+    cur().pause(); $('end').hidden = false; $('skip').disabled = true;
+    $('site').focus({ preventScroll: true });
+    track('wrapped_complete', {});
+  }
+
+  function begin(withSound) {
+    started = true; setMuted(!withSound);
+    // Unlock both players inside the tap, so iOS keeps the sound on every next card.
+    vids.forEach(function (v) { v.muted = muted; var p = v.play(); if (p && p.then) p.then(function () { if (v !== cur()) v.pause(); }).catch(function () {}); });
+    $('start').hidden = true; $('pause').hidden = false; $('mute').hidden = false;
+    track('wrapped_start', { sound: !!withSound });
+    show(0); stage.focus({ preventScroll: true });
+  }
+
+  vids.forEach(function (v) {
+    v.addEventListener('ended', function () { if (v === cur() && started) next(); });
+  });
+
+  (function tick() {
+    var v = cur();
+    if (started && !finished && v.duration) fills[idx].style.width = Math.min(100, v.currentTime / v.duration * 100) + '%';
+    requestAnimationFrame(tick);
+  })();
+
+  // Tap left goes back, tap right goes forward, hold pauses.
+  var downAt = 0, holdT = null, held = false;
+  function down() { if (!started || finished) return; downAt = Date.now(); held = false; holdT = setTimeout(function () { held = true; setPaused(true); }, 250); }
+  function up(dir) { if (!started || finished) return; clearTimeout(holdT); if (held) { setPaused(false); return; } if (paused) setPaused(false); dir < 0 ? prev() : next(); }
+  [['zprev', -1], ['znext', 1]].forEach(function (z) {
+    var el = $(z[0]);
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', function () { up(z[1]); });
+    el.addEventListener('pointercancel', function () { clearTimeout(holdT); if (held) setPaused(false); });
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+
+  $('go').addEventListener('click', function () { begin(true); });
+  $('gomute').addEventListener('click', function () { begin(false); });
+  $('pause').addEventListener('click', function () { setPaused(!paused); });
+  $('mute').addEventListener('click', function () { setMuted(!muted); });
+  $('skip').addEventListener('click', function () { track('wrapped_skip', { from: idx + 1 }); if (paused) setPaused(false); show(N - 1); });
+  $('again').addEventListener('click', function () { $('end').hidden = true; finished = false; seen = {}; fills.forEach(function (f) { f.style.width = '0'; }); track('wrapped_replay', {}); show(0); });
+  $('site').addEventListener('click', function () { track('wrapped_site_click', {}); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!started || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if ((e.key === ' ' || e.key === 'k') && !finished && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') { e.preventDefault(); setPaused(!paused); }
+    else if (e.key === 'm') setMuted(!muted);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && started && !paused && !finished) setPaused(true); });
+
+  // With reduced motion nothing starts by itself: the start screen already waits for a tap.
+  if (reduce) document.documentElement.classList.add('rm');
+  paint();
+})();
+</script>
+</body>
+</html>
