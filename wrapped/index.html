@@ -18,137 +18,128 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wrapped/v/poster.jpg" as="image">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
-@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display-latin-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:"Funnel Sans";src:url(/assets/fonts/funnel-sans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
-@font-face{font-family:"Funnel Sans";src:url(/assets/fonts/funnel-sans-latin-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-:root{
-  --night:#0B0A0D;--on-dark:#F2EFEA;--mute-dark:#A39DAA;--link-dark:#C9A6F2;--plum:#551A8B;
-  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --bar:56px;--foot:64px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--night);color:var(--on-dark)}
-body{font-family:"Funnel Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* /wrapped: stories player. Everything comes from site.css tokens; classes are prefixed wr- so nothing clashes with the home. */
+:root{--wr-bar:var(--sp-6);--wr-foot:var(--sp-6)}
+html,body{height:100%;background:var(--night);color:var(--on-dark);color-scheme:dark}
+body{overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 ::selection{background:rgba(201,166,242,.38)}
-:focus-visible{outline:2px solid var(--link-dark);outline-offset:3px}
+:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--link-dark);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wr button:not(.btn-ink){background:none;border:0;padding:0;color:inherit;cursor:pointer}
 
-.app{height:100dvh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
-.col{width:min(100%, calc((100dvh - var(--bar) - var(--foot) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 9 / 16));display:flex;flex-direction:column}
-@media (min-width:821px){.col{width:min(100% - 80px, calc((100dvh - var(--bar) - var(--foot) - 48px) * 9 / 16))}}
+.wr{height:100vh;height:100dvh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wr-col{width:min(100%, calc((100vh - var(--wr-bar) - var(--wr-foot)) * 9 / 16));width:min(100%, calc((100dvh - var(--wr-bar) - var(--wr-foot) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 9 / 16));display:flex;flex-direction:column}
+@media (min-width:821px){.wr-col{width:min(100% - 2 * var(--sp-5), calc((100dvh - var(--wr-bar) - var(--wr-foot) - 2 * var(--sp-4)) * 9 / 16))}}
 
-/* Top: progress and title */
-.top{height:var(--bar);display:flex;flex-direction:column;justify-content:center;gap:var(--s2);padding:0 var(--s3)}
-@media (min-width:821px){.top{padding:0}}
-.bars{display:flex;gap:var(--s1);height:3px}
-.bars span{flex:1;background:rgba(242,239,234,.24);overflow:hidden}
-.bars i{display:block;height:100%;width:0;background:var(--link-dark)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:14px}
-.home{white-space:nowrap;color:var(--on-dark);text-decoration:none;font-family:"Funnel Display",sans-serif;font-weight:600;letter-spacing:-.01em}
-.row .ctl{display:flex;gap:var(--s3);align-items:center}
-.count{color:var(--mute-dark);font-variant-numeric:tabular-nums}
-.tbtn{white-space:nowrap;min-height:24px;min-width:24px;color:var(--on-dark);text-decoration:underline;text-decoration-color:rgba(242,239,234,.4);text-underline-offset:3px}
-@media (hover:hover){.tbtn:hover{text-decoration-color:var(--on-dark)}}
+/* Top: progress and controls */
+.wr-top{height:var(--wr-bar);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-2);padding:0 var(--gut) 0 var(--gutR)}
+@media (min-width:821px){.wr-top{padding:0}}
+.wr-bars{display:flex;gap:var(--sp-1);height:2px}
+.wr-bars span{flex:1;background:var(--rule-dark);overflow:hidden}
+.wr-bars i{display:block;height:100%;width:0;background:var(--link-dark)}
+.wr-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:var(--t-sm)}
+.wr-home,.wr-home:visited{white-space:nowrap;color:var(--on-dark);text-decoration:none;font-family:var(--display);font-weight:600;font-size:var(--t-base);letter-spacing:-.01em}
+.wr-ctl{display:flex;gap:var(--sp-3);align-items:center}
+.wr-count{color:var(--mute-dark);font-variant-numeric:tabular-nums}
+/* Player controls are navigation, not links: on-dark, no underline. */
+.wr .wr-nav{white-space:nowrap;min-height:44px;color:var(--on-dark);font-size:var(--t-sm)}
+@media (hover:hover){.wr .wr-nav:hover{color:var(--link-dark)}}
+.wr .wr-nav:active{color:var(--link-dark)}
 
 /* Stage */
-.stage:focus{outline:none}
-.stage{position:relative;width:100%;aspect-ratio:9/16;background:var(--night);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s var(--ease)}
-.stage video.on{opacity:1}
-.zone{position:absolute;top:0;bottom:0;z-index:2}
-.zone.prev{left:0;width:33%}.zone.next{right:0;width:67%}
-.paused-tag{position:absolute;left:50%;top:var(--s3);transform:translateX(-50%);z-index:3;font-size:14px;padding:var(--s1) var(--s3);
+.wr-stage{position:relative;width:100%;aspect-ratio:9/16;background:var(--night);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@supports not (aspect-ratio:9/16){.wr-stage{height:0;padding-top:177.78%}}
+.wr-stage:focus{outline:none}
+.wr-stage video{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s cubic-bezier(.2,.8,.2,1)}
+.wr-stage video.on{opacity:1}
+.wr .wr-zone{position:absolute;top:0;bottom:0;z-index:2;-webkit-tap-highlight-color:transparent}
+.wr-zone.prev{left:0;width:33%}.wr-zone.next{right:0;width:67%}
+/* Floats over the video, so it is glass, like the header over the dark bands. */
+.wr-paused{position:absolute;left:50%;top:var(--sp-3);transform:translateX(-50%);z-index:3;font-size:var(--t-sm);padding:var(--sp-1) var(--sp-3);
   background:rgba(11,10,13,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.08);display:none}
-.is-paused .paused-tag{display:block}
+.is-paused .wr-paused{display:block}
 
 /* Overlays: start and end */
-.over{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s4);padding:var(--s5) var(--s4);
+.wr-over{position:absolute;inset:0;top:0;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--sp-4);padding:var(--sp-5) var(--sp-4);
   background:linear-gradient(to top, rgba(11,10,13,.96) 0, rgba(11,10,13,.88) 45%, rgba(11,10,13,.35) 100%)}
-.over[hidden]{display:none}
-.start{background-image:linear-gradient(to top, rgba(11,10,13,.97) 0, rgba(11,10,13,.9) 50%, rgba(11,10,13,.4) 100%),url(/wrapped/v/poster.jpg);background-size:cover;background-position:center}
-.over h1,.over h2{margin:0;font-family:"Funnel Display",sans-serif;font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
-@media (min-width:821px){.over h1,.over h2{font-size:44px}}
-.over p{margin:0;color:var(--mute-dark);font-size:16px;text-wrap:pretty;max-width:36ch}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s4);background:var(--link-dark);color:var(--night);font-weight:600;
-  transition:background-color .25s var(--ease)}
-@media (hover:hover){.btn:hover{background:var(--on-dark)}}
-.btn:active{background:var(--on-dark)}
-.open{color:var(--link-dark);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center;gap:6px}
-.arw{width:.75em;height:.75em;flex:none}
+.wr-start{background-image:linear-gradient(to top, rgba(11,10,13,.98) 0, rgba(11,10,13,.96) 55%, rgba(11,10,13,.45) 100%),url(/wrapped/v/poster.jpg);background-size:cover;background-position:center}
+.wr-over h1,.wr-over h2{font-family:var(--display);font-weight:600;font-size:var(--t-xl);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.wr-over p{color:var(--mute-dark);font-size:var(--t-base);text-wrap:pretty;max-width:36ch}
+.wr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-4)}
+/* The ink button on dark: lilac outline, lilac ink, night text once inked (the cookie note's dark recipe). */
+.wr .btn-ink,.wr .btn-ink:visited{border-color:var(--link-dark);color:var(--link-dark);font-size:var(--t-base);min-height:44px;cursor:pointer}
+.wr .btn-ink::before{background:var(--link-dark)}
+@media (hover:hover){.wr .btn-ink:hover,.wr .btn-ink:hover:visited{color:var(--night)}}
+.wr .btn-ink:focus-visible{color:var(--night)}
+@media (hover:none){.wr .btn-ink,.wr .btn-ink:visited{background:none;color:var(--link-dark)}.wr .btn-ink:active,.wr .btn-ink:active:visited{color:var(--night)}}
+/* Secondary actions are text links: lilac and underlined on dark. */
+.wr .open,.wr .open:visited{color:var(--link-dark);min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.wr button.open{font-family:var(--text);font-size:var(--t-base);color:var(--link-dark)}
 
 /* Bottom */
-.foot{height:var(--foot);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s3);font-size:14px}
-@media (min-width:821px){.foot{padding:0}}
-.skip{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s3);border:1.5px solid var(--link-dark);color:var(--on-dark)}
-@media (hover:hover){.skip:hover{background:rgba(201,166,242,.16)}}
-.skip:active{background:rgba(201,166,242,.16)}
-.skip[disabled]{visibility:hidden}
-.hint{color:var(--mute-dark)}
-@media (max-width:420px){.hint{display:none}}
-@media (max-width:380px){.count{display:none}.row .ctl{gap:12px}}
-
-@media (prefers-reduced-motion:reduce){.stage video,.btn{transition:none}}
+.wr-foot{height:var(--wr-foot);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:0 var(--gut) 0 var(--gutR);font-size:var(--t-sm)}
+@media (min-width:821px){.wr-foot{padding:0}}
+.wr .wr-skip[disabled]{visibility:hidden}
+.wr-hint{color:var(--mute-dark)}
+@media (max-width:420px){.wr-hint{display:none}}
+@media (max-width:380px){.wr-count,.wr-yr{display:none}}
+@media (prefers-reduced-motion:reduce){.wr-stage video,.wr .btn-ink::before{transition:none!important}}
 </style>
 <script>window.TV_NO_NOTE = true;</script>
 <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
-<div class="app">
-  <div class="col">
-    <div class="top">
-      <div class="bars" aria-hidden="true" id="bars"></div>
-      <div class="row">
-        <a class="home" href="/">Thiago Vitamina · 2026</a>
-        <div class="ctl">
-          <span class="count" id="count" aria-hidden="true">01 / 20</span>
-          <button class="tbtn" id="pause" type="button" hidden>Pausar</button>
-          <button class="tbtn" id="mute" type="button" aria-pressed="false" hidden>Sem som</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink-edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
+<main class="wr">
+  <div class="wr-col">
+    <div class="wr-top">
+      <div class="wr-bars" aria-hidden="true" id="bars"></div>
+      <div class="wr-row">
+        <a class="wr-home" href="/">Thiago Vitamina<span class="wr-yr"> · 2026</span></a>
+        <div class="wr-ctl">
+          <span class="wr-count" id="count" aria-hidden="true">01 / 20</span>
+          <button class="wr-nav" id="pause" type="button" hidden>Pausar</button>
+          <button class="wr-nav" id="mute" type="button" aria-pressed="false" hidden>Sem som</button>
         </div>
       </div>
     </div>
 
-    <div class="stage" id="stage" tabindex="-1" role="region" aria-roledescription="stories" aria-label="Retrospectiva 2026">
-      <video id="va" playsinline preload="auto" aria-hidden="true"></video>
-      <video id="vb" playsinline preload="auto" aria-hidden="true"></video>
-      <button class="zone prev" id="zprev" type="button" tabindex="-1" aria-label="Card anterior"></button>
-      <button class="zone next" id="znext" type="button" tabindex="-1" aria-label="Próximo card"></button>
-      <div class="paused-tag" aria-hidden="true">Pausado</div>
+    <div class="wr-stage" id="stage" tabindex="-1" role="region" aria-roledescription="stories" aria-label="Retrospectiva 2026">
+      <video id="va" playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
+      <video id="vb" playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
+      <button class="wr-zone prev" id="zprev" type="button" tabindex="-1" aria-label="Card anterior"></button>
+      <button class="wr-zone next" id="znext" type="button" tabindex="-1" aria-label="Próximo card"></button>
+      <div class="wr-paused" aria-hidden="true">Pausado</div>
       <p class="sr" id="live" aria-live="polite"></p>
 
-      <div class="over start" id="start">
+      <div class="wr-over wr-start" id="start">
         <h1>Minha retrospectiva de 2026.</h1>
         <p>20 cards, com trilha. Toque na direita pra avançar, na esquerda pra voltar, e segure pra pausar.</p>
-        <div class="acts">
-          <button class="btn" id="go" type="button">Assistir com som</button>
-          <button class="tbtn" id="gomute" type="button">Assistir sem som</button>
+        <div class="wr-acts">
+          <button class="btn-ink" id="go" type="button"><span>Assistir com som</span></button>
+          <button class="open" id="gomute" type="button">Assistir sem som</button>
         </div>
       </div>
 
-      <div class="over" id="end" hidden>
+      <div class="wr-over" id="end" hidden>
         <h2>Esse foi meu 2026.</h2>
         <p>O resto do trabalho, com os cases completos, está no site.</p>
-        <div class="acts">
-          <a class="btn" id="site" href="/?ref=wrapped">Ver o portfólio</a>
-          <button class="tbtn" id="again" type="button">Ver de novo</button>
+        <div class="wr-acts">
+          <a class="btn-ink" id="site" href="/?ref=wrapped"><span>Ver o portfólio</span><span class="arw" aria-hidden="true"></span></a>
+          <button class="open" id="again" type="button">Ver de novo</button>
         </div>
       </div>
     </div>
 
-    <div class="foot">
-      <button class="skip" id="skip" type="button" disabled>Pular pro final</button>
-      <span class="hint" id="hint">Setas do teclado navegam · espaço pausa</span>
+    <div class="wr-foot">
+      <button class="open wr-skip" id="skip" type="button" disabled>Pular pro final</button>
+      <span class="wr-hint" id="hint">Setas do teclado navegam, espaço pausa</span>
     </div>
   </div>
-</div>
+</main>
 
 <script>
 (function () {
@@ -180,6 +171,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   var bars = $('bars'), fills = [];
   var stage = $('stage'), live = $('live');
   var idx = 0, muted = false, paused = false, started = false, finished = false, seen = {};
+  var kb = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0 || e.key === ' ' || e.key === 'Enter') kb = true; }, true);
+  document.addEventListener('pointerdown', function () { kb = false; }, true);
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var src = function (i) { return '/wrapped/v/' + pad(i + 1) + '.mp4'; };
@@ -236,7 +230,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   function finish() {
     finished = true; idx = N - 1; fills.forEach(function (f) { f.style.width = '100%'; });
     cur().pause(); $('end').hidden = false; $('skip').disabled = true;
-    $('site').focus({ preventScroll: true });
+    if (kb) $('site').focus({ preventScroll: true });
     track('wrapped_complete', {});
   }
 
@@ -269,6 +263,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     el.addEventListener('pointerup', function () { up(z[1]); });
     el.addEventListener('pointercancel', function () { clearTimeout(holdT); if (held) setPaused(false); });
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+
+  // Ink enters where the cursor or finger arrives, like Read the case.
+  [].forEach.call(document.querySelectorAll('.wr .btn-ink'), function (b) {
+    var set = function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); b.style.setProperty('--k', Math.ceil(Math.hypot(r.width, r.height) / 6) + 1); };
+    b.addEventListener('pointerenter', set); b.addEventListener('pointerdown', set);
   });
 
   $('go').addEventListener('click', function () { begin(true); });
