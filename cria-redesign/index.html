@@ -88,6 +88,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .palavra .letra{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center bottom}
 .palavra .letra:hover{transform:translateY(-3%) rotate(-1.5deg)}
 .pe{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end;max-width:1680px;width:100%;margin:0 auto}
+.selo-ia{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--papel);border:1px solid var(--borda);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}.selo-ia:hover{background:#F2EEE6}.selo-ia b{background:var(--grafite);color:#fff;border-radius:999px;padding:4px 10px;font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .pe h1{font-size:clamp(36px,4.4vw,64px);line-height:1}
 .pe .lead{margin-top:16px;font-size:19px}
 .claim{width:100%;max-width:480px;display:grid;gap:12px;justify-self:end}
@@ -125,6 +126,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 
   <div class="pe">
     <div>
+      <a class="selo-ia" href="#ia" data-i="hero.ia"><b>Em breve</b>IA na criação do seu portfólio →</a>
       <h1 data-i="hero.h">Seu trabalho<br><em>no seu endereço.</em></h1>
       <p class="lead" data-i="hero.sub">Um site de portfólio do seu jeito, com galerias, séries e domínio próprio. Sem código e sem complicação.</p>
     </div>
@@ -286,7 +288,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .t-ok{background:#D9F5E6;color:#0B6B3A}.t-in{background:#DCE7FF;color:#0036A3}.t-er{background:#FFDCCF;color:#8A2A0B}.t-ne{background:#EFEBE4;color:#3D3A35}
 .flut{position:absolute;inset:0;z-index:1}
 .fc{position:absolute;width:190px;aspect-ratio:1/1.05;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(20,20,20,.14);text-align:left}
-.fc .tp{display:flex;justify-content:space-between;align-items:center}.fc .tp svg{width:18px;height:20px}.fc .tp i{font-size:22px}
+.fc .tp{display:flex;justify-content:flex-end;align-items:center}.fc .tp svg{width:18px;height:20px}.fc .tp i{font-size:22px}
 .fc b{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1}.fc span{font-size:13px;opacity:.8}
 .fc.am{background:var(--amarelo)}.fc.gr{background:var(--grafite);color:var(--papel)}.fc.gr .tp svg{color:var(--amarelo)}.fc.pa{background:var(--papel)}.fc.br{background:#fff;border:1px solid var(--borda)}
 .f1{left:0;top:6%;transform:rotate(-7deg)}.f2{left:1.5%;bottom:4%;transform:rotate(5deg)}.f3{right:0;top:4%;transform:rotate(6deg)}.f4{right:1%;bottom:2%;transform:rotate(-5deg)}
@@ -295,7 +297,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 </style>
 <section class="painel-s" aria-labelledby="h-painel">
   <div class="wrap">
-    <div class="col rv"><svg class="a" aria-hidden="true"><use href="#simbolo"/></svg><h2 id="h-painel" data-i="painel.h">Você sobe as obras.<br><em>Eu cuido do resto.</em></h2><p class="lead" data-i="painel.sub">Endereço, hospedagem, celular e Google ficam comigo. No painel, eu te mostro o que está no ar, o que é rascunho e qual é o próximo passo.</p></div>
+    <div class="col rv"><h2 id="h-painel" data-i="painel.h">Você sobe as obras.<br><em>Eu cuido do resto.</em></h2><p class="lead" data-i="painel.sub">Endereço, hospedagem, celular e Google ficam comigo. No painel, eu te mostro o que está no ar, o que é rascunho e qual é o próximo passo.</p></div>
     <div class="palco rv">
       <div class="tela" id="tela" role="img" data-al="painel.alt" aria-label="O painel do CRIAAA">
         <div class="dash" id="dash" aria-hidden="true">
@@ -314,15 +316,65 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
   </div>
 </section>
 
+
+<style>
+.ia-s{background:var(--grafite);color:var(--papel)}
+.ia-s h2 em{color:var(--amarelo)}.ia-s .lead{color:rgba(250,247,242,.8)}.ia-s .rotulo{color:var(--amarelo)}
+.ia{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1.2fr);gap:24px;align-items:center;max-width:1100px;margin:64px auto 0}
+.ia .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ia .fotos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ia .fotos img:first-child{grid-column:span 2;aspect-ratio:16/10}
+.ia .seta-ia{display:grid;place-items:center;gap:8px;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:rgba(250,247,242,.6);text-align:center}
+.ia .seta-ia i{font-size:30px;color:var(--amarelo)}
+.doc{background:var(--papel);color:var(--grafite);border-radius:22px;padding:28px 30px;display:grid;gap:16px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.doc .cab-d{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px/1 var(--mono);color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.doc .cab-d span:last-child{display:inline-flex;align-items:center;gap:6px;color:var(--grafite)}
+.doc .cab-d i{font-size:16px}
+.doc h3{font-size:26px;font-weight:800;letter-spacing:-.025em}
+.doc .bl{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--borda)}
+.doc .bl b{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
+.doc .bl p{font-size:16px;color:var(--texto-2);line-height:1.5}
+.doc .linha{height:10px;border-radius:6px;background:linear-gradient(90deg,#EAE5DC 0%,#F6F2EB 50%,#EAE5DC 100%);background-size:200% 100%;animation:brilho 1.8s linear infinite}
+.doc .linha.c{width:62%}
+@keyframes brilho{to{background-position:-200% 0}}
+.parado .doc .linha{animation-play-state:paused}
+.doc .acoes{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.doc .acoes span{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid var(--grafite)}
+.doc .acoes span:first-child{background:var(--grafite);color:#fff}
+.ia-lista{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:48px;font-size:15px;color:rgba(250,247,242,.85)}
+.ia-lista span{display:inline-flex;align-items:center;gap:8px}.ia-lista i{color:var(--amarelo);font-size:20px}
+.ia-s .btn{margin-top:8px}
+@media(max-width:899px){.ia{grid-template-columns:minmax(0,1fr)}.ia .seta-ia{grid-auto-flow:column}.ia .seta-ia i{transform:rotate(90deg)}}
+</style>
+<section class="s ia-s" id="ia" aria-labelledby="h-ia">
+  <div class="wrap">
+    <div class="col rv"><p class="rotulo" data-i="ia.rot">Em breve · IA na criação</p><h2 id="h-ia" data-i="ia.h">Você sobe as imagens.<br><em>A IA escreve o case.</em></h2><p class="lead" data-i="ia.sub">Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.</p></div>
+    <div class="ia rv" aria-hidden="true">
+      <div class="fotos" id="ia-fotos"></div>
+      <div class="seta-ia"><i class="ph ph-arrow-right"></i><span data-i="ia.seta">IA</span></div>
+      <div class="doc">
+        <div class="cab-d"><span data-i="ia.doc">Estudo de caso · rascunho</span><span><i class="ph ph-sparkle"></i><span data-i="ia.gerado">Gerado com IA</span></span></div>
+        <h3 data-i="ia.tit">Ateliê de pintura, em retrato</h3>
+        <div class="bl"><b data-i="ia.b1">Contexto</b><p data-i="ia.p1">Uma série feita dentro do ateliê, acompanhando o processo de quem pinta do primeiro traço ao quadro pronto.</p></div>
+        <div class="bl"><b data-i="ia.b2">Processo</b><div class="linha"></div><div class="linha c"></div></div>
+        <div class="bl"><b data-i="ia.b3">Resultado</b><div class="linha"></div><div class="linha c"></div></div>
+        <div class="acoes"><span data-i="ia.a1">Revisar</span><span data-i="ia.a2">Reescrever</span></div>
+      </div>
+    </div>
+    <div class="ia-lista" id="ia-lista"></div>
+    <div class="col" style="margin-top:40px"><a class="btn ama" href="https://criaaa.com/criar-conta" data-i="ia.cta">Criar conta e testar primeiro</a></div>
+  </div>
+</section>
+
 <style>
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);max-width:1312px;margin:64px auto 0;text-align:left}
 .passos article{display:grid;gap:12px;align-content:start}
-.passos .ilu{aspect-ratio:1/1;margin-bottom:8px}
+.passos .ilu{aspect-ratio:16/10;margin-bottom:8px;background:#F1EFEA}
 .passos small{font:500 14px/1 var(--mono);color:var(--suave)}
 .passos p{color:var(--texto-2)}
 @media(max-width:899px){.passos{grid-template-columns:minmax(0,1fr);gap:40px}.passos .ilu{aspect-ratio:4/3}}
 </style>
-<section class="s" id="como" style="padding-top:0" aria-labelledby="h-como">
+<section class="s" id="como" aria-labelledby="h-como">
   <div class="wrap">
     <div class="col rv"><p class="rotulo" data-i="como.rot">Como funciona</p><h2 id="h-como" data-i="como.h">Do zero ao ar<br><em>em três passos.</em></h2></div>
     <div class="passos rv" id="passos"></div>
@@ -337,7 +389,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .convite ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:c}
 .convite li{counter-increment:c;display:flex;gap:16px;padding:14px 0;border-top:1.5px solid var(--grafite);font-size:17px}
 .convite li::before{content:counter(c,decimal-leading-zero);font:500 14px/1.7 var(--mono)}
-.convite .ilu{border-radius:0;min-height:420px;background:#F6D3C7}
+.convite .ilu{border-radius:0;min-height:420px;background:#F1EFEA}
 @media(max-width:899px){.convite{grid-template-columns:minmax(0,1fr)}.convite .ilu{min-height:300px;order:-1}}
 </style>
 <section class="s" style="padding-top:0" aria-labelledby="h-conv">
@@ -377,7 +429,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 <style>
 .faq-s{background:var(--papel)}
 .faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;max-width:1100px;margin:0 auto;align-items:start}
-.faq-g .ilu{aspect-ratio:1/1}
+.faq-g .ilu{aspect-ratio:16/10}
 .faq details{border-bottom:1px solid var(--borda-forte)}
 .faq summary{list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:600;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}.faq summary i{font-size:22px;flex:none;transition:transform .2s}.faq details[open] summary i{transform:rotate(45deg)}
@@ -403,7 +455,6 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 </style>
 <section class="s fim" id="fim" aria-labelledby="h-fim">
   <div class="wrap col">
-    <svg class="a" aria-hidden="true"><use href="#simbolo"/></svg>
     <h2 id="h-fim" data-i="fim.h">Você já cria.<br><em>Agora apareça.</em></h2>
     <p class="lead" data-i="fim.sub">Seu trabalho merece um endereço.</p>
     <form class="claim" action="https://criaaa.com/criar-conta" method="get">
@@ -437,7 +488,7 @@ footer .cred{flex-basis:100%;font-size:12px;opacity:.7;padding-top:14px;border-t
   </div>
 </footer>
 <form class="barra-fixa" id="barra" action="https://criaaa.com/criar-conta" method="get" aria-label="Criar conta">
-  <span class="tg"><svg aria-hidden="true"><use href="#simbolo"/></svg><span data-i="bar.tag">feito para quem cria.</span></span>
+  <span class="tg"><span data-i="bar.tag">feito para quem cria.</span></span>
   <label class="sr" for="email3" data-i="form.label">Seu e-mail</label>
   <input id="email3" name="email" type="email" autocomplete="email" data-ph="form.ph" placeholder="seu@email.com" tabindex="-1">
   <button class="btn pri" type="submit" data-i="form.cta2" tabindex="-1">Criar conta</button>
@@ -464,12 +515,12 @@ const ART=[
  MS('3-7ceecf01-9dfc-4b06-b8a0-71486a389007'),
  '/cria-redesign/img/vitamina-2.jpg',
  MJ('v82/illustration_Nature_--sref_491565450410_6083444921_8177112200_255fd682-87df-4608-9bd5-032c8ff24591_0')];
-const ILU={
- p1:MJ('v82/illustration_--sref_491565450410_6083444921_8177112200_733766_cacf24bc-6dee-4af5-9158-3d1e75c23b2b_1'),
- p2:MJ('v82/illustration_everyday_life_scenes_--sref_491565450410_6083444_b4c053a2-c975-4859-a66e-c9f48295e349_3'),
- p3:MJ('v82-preview/idea_--ar_9151_--sref_3016930748_--profile_s8c6hi2_--hd_--pre_7c6b7d5a-15af-401f-9196-6409cd2bc649_3'),
- conv:MJ('v82/illustration_vintage_retro_--sref_491565450410_6083444921_817_e205e92b-e4ca-4491-b468-191fc7cab979_3'),
- faq:MJ('v82/illustration_everyday_life_scenes_--sref_491565450410_6083444_b4c053a2-c975-4859-a66e-c9f48295e349_0')};
+const ILU={ /* direção: folk de lápis, mesma referência de estilo em todas */
+ p1:MJ('v82-preview/character_with_a_laptop_--ar_9151_--sref_3016930748_--profile_7203b309-4f1d-4fed-b4ca-acb13cd0b5af_0'),
+ p2:MJ('v82-preview/character_with_laptop_--ar_9151_--sref_3016930748_--profile_s_a21d9848-6d36-4c49-ab84-5bfe3612f7cf_2'),
+ p3:MJ('v82-preview/idea_--ar_9151_--sref_3016930748_--profile_s8c6hi2_--hd_--pre_7c6b7d5a-15af-401f-9196-6409cd2bc649_1'),
+ conv:MJ('v82-preview/startup_--ar_9151_--sref_3016930748_--profile_s8c6hi2_--hd_--_252bfaf6-dd30-4926-a810-6337be3567c3_2'),
+ faq:MJ('v82-preview/character_reading_book_--ar_9151_--sref_3016930748_--profile_d284e41c-f836-400b-97ce-e724414bbd29_2')};
 
 const T={
 pt:{
@@ -488,6 +539,8 @@ pt:{
 'demo.menu':'<span>Obras</span><span>Séries</span><span>Sobre</span>',
 'painel.h':'Você sobe as obras.<br><em>Eu cuido do resto.</em>','painel.sub':'Endereço, hospedagem, celular e Google ficam comigo. No painel, eu te mostro o que está no ar, o que é rascunho e qual é o próximo passo.','painel.ex':'Conta de exemplo.','painel.alt':'O painel do CRIAAA: menu lateral, saudação dizendo que o site está quase pronto, próximos passos e cards de cada parte do site',
 'd.noar':'● No ar','d.oi':'Oi, Ana.<br>Seu site está quase pronto.','d.prox':'Próximos passos','d.de':'2 de 4','d.site':'Seu site',
+'hero.ia':'<b>Em breve</b>IA na criação do seu portfólio →','ia.rot':'Em breve · IA na criação','ia.h':'Você sobe as imagens.<br><em>A IA escreve o case.</em>','ia.sub':'Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.','ia.seta':'IA','ia.doc':'Estudo de caso · rascunho','ia.gerado':'Gerado com IA','ia.tit':'Ateliê de pintura, em retrato','ia.b1':'Contexto','ia.p1':'Uma série feita dentro do ateliê, acompanhando o processo de quem pinta do primeiro traço ao quadro pronto.','ia.b2':'Processo','ia.b3':'Resultado','ia.a1':'Revisar','ia.a2':'Reescrever','ia.cta':'Criar conta e testar primeiro',
+iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Você edita tudo antes de publicar'],['user','O texto continua sendo seu']],
 'como.rot':'Como funciona','como.h':'Do zero ao ar<br><em>em três passos.</em>',
 'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas entrarem, você ganha um mês extra no seu plano.',
 'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.',
@@ -515,6 +568,7 @@ faq:[['O CRIAAA já está aberto?','Já. É só criar sua conta, escolher o ende
 ['Posso usar meu próprio domínio?','Sim, no Pro. Você aponta o domínio pelo painel e eu cuido do resto: certificado de segurança, propagação e tudo mais.'],
 ['Pra quem é o CRIAAA?','Pra quem cria: ilustração, design, direção de arte, fotografia, artes visuais, vídeo, arquitetura, moda. Se você tem obra pra mostrar, é pra você.'],
 ['Preciso saber programar?','Não. É tudo arrastar e soltar. Você sobe as imagens, organiza do seu jeito, escolhe o layout e publica.'],
+['Vai ter IA no CRIAAA?','Vai. O primeiro passo é a IA montar um rascunho do estudo de caso a partir das imagens de um projeto. Você revisa e decide o que publica.'],
 ['Posso cancelar quando quiser?','Sim, sem fidelidade. Você cancela pelo painel, e o plano segue ativo até o fim do período pago.']]
 },
 en:{
@@ -533,6 +587,8 @@ en:{
 'demo.menu':'<span>Works</span><span>Series</span><span>About</span>',
 'painel.h':'You upload the work.<br><em>I handle the rest.</em>','painel.sub':'Address, hosting, mobile and Google are on me. In the panel, I show you what is live, what is a draft and what comes next.','painel.ex':'Sample account.','painel.alt':'The CRIAAA panel: side menu, a greeting saying the site is almost ready, next steps and a card for each part of the site',
 'd.noar':'● Live','d.oi':'Hi, Ana.<br>Your site is almost ready.','d.prox':'Next steps','d.de':'2 of 4','d.site':'Your site',
+'hero.ia':'<b>Soon</b>AI to help build your portfolio →','ia.rot':'Soon · AI in the making','ia.h':'You upload the images.<br><em>AI writes the case.</em>','ia.sub':'Pick the images from a project and AI drafts the case study: context, process and result. You review it, make it yours and publish.','ia.seta':'AI','ia.doc':'Case study · draft','ia.gerado':'Made with AI','ia.tit':'A painting studio, in portraits','ia.b1':'Context','ia.p1':'A series shot inside the studio, following the painter from the first stroke to the finished canvas.','ia.b2':'Process','ia.b3':'Result','ia.a1':'Review','ia.a2':'Rewrite','ia.cta':'Create an account and try it first',
+iaLista:[['images','Starts from the images you already uploaded'],['pencil-simple','You edit everything before publishing'],['user','The words are still yours']],
 'como.rot':'How it works','como.h':'From zero to live<br><em>in three steps.</em>',
 'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they join, you get an extra month on your plan.',
 'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'During early access, every plan comes with 3 free months and everything unlocked, except custom domain.',
@@ -560,6 +616,7 @@ faq:[['Is CRIAAA open yet?','Yes. Create your account, pick your site address an
 ['Can I use my own domain?','Yes, on Pro. Point your domain from the panel and I handle the rest: security certificate, propagation and everything else.'],
 ['Who is CRIAAA for?','For people who create: illustration, design, art direction, photography, visual arts, video, architecture, fashion. If you have work to show, it is for you.'],
 ['Do I need to code?','No. It is all drag and drop. Upload images, organize them your way, pick a layout and publish.'],
+['Will CRIAAA have AI?','Yes. First up, AI drafts a case study from the images of a project. You review it and decide what gets published.'],
 ['Can I cancel anytime?','Yes, no lock-in. Cancel from the panel and your plan stays active until the end of the paid period.']]
 }};
 
@@ -600,6 +657,7 @@ document.addEventListener('visibilitychange',play);
 
 /* ---------- demo ---------- */
 const obrasDemo=[ART[1],ART[0],ART[5],ART[2],ART[3],ART[9],ART[6],ART[11]];
+$('#ia-fotos').innerHTML=[MS('2-7a0765c9-3ec1-447d-8425-22a95b984344'),MS('7-57cb7a4c-c2f3-4f9b-bdb4-f9e1362ab46b'),MS('9-f7bd554e-4e50-4f64-b4f5-5dabacc7e094')].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
 $('#d-obras').innerHTML=obrasDemo.map(u=>`<div><img src="${u}" alt="" loading="lazy"></div>`).join('');
 const limpa=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-/,'');
 const nomeIn=$('#d-nome');
@@ -626,9 +684,10 @@ function render(l){
   $('#d-nav').innerHTML=['house','image','file-text','list','thumbs-up','paint-brush','chart-bar','gear','credit-card','user'].map((i,k)=>`<div class="d-nav${k?'':' on'}"><i class="ph ph-${i}"></i>${t.nav[k]}</div>`).join('');
   $('#d-passos').innerHTML=t.passosD.map(([a,d,b],k)=>`<div class="passo${k<2?' f':''}"><span class="chk${k<2?'':' n'}">${k<2?'<i class="ph ph-check"></i>':''}</span><div><b>${a}</b><small>${d}</small></div>${b?`<span class="pbtn">${b}</span>`:''}</div>`).join('');
   $('#d-tiles').innerHTML=[['image','in','ok'],['file-text','ok','ok'],['list','er','ne']].map(([i,c,p],k)=>`<div class="dcard d-tile"><div class="t"><span class="circ t-${c}"><i class="ph ph-${i}"></i></span><span class="pl t-${p}">${t.tiles[k][0]}</span></div><div><small>${t.tiles[k][1]}</small><strong>${t.tiles[k][2]}</strong></div></div>`).join('');
-  $('#flut').innerHTML=[['am f1','images'],['br f2','list-checks'],['gr f3','globe-simple'],['pa f4','thumbs-up']].map(([c,i],k)=>`<div class="fc ${c}"><div class="tp"><svg><use href="#simbolo"/></svg><i class="ph ph-${i}"></i></div><div><b>${t.flut[k][0]}</b><span>${t.flut[k][1]}</span></div></div>`).join('');
+  $('#flut').innerHTML=[['am f1','images'],['br f2','list-checks'],['gr f3','globe-simple'],['pa f4','thumbs-up']].map(([c,i],k)=>`<div class="fc ${c}"><div class="tp"><i class="ph ph-${i}"></i></div><div><b>${t.flut[k][0]}</b><span>${t.flut[k][1]}</span></div></div>`).join('');
   $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<article><div class="ilu">${ilu(ILU['p'+(k+1)],t['prov.tag'])}</div><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></article>`).join('');
   $('#ilu-conv').innerHTML=ilu(ILU.conv,t['prov.tag']);$('#ilu-faq').innerHTML=ilu(ILU.faq,t['prov.tag']);
+  $('#ia-lista').innerHTML=t.iaLista.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
   $('#conv-l').innerHTML=t.conv.map(x=>`<li>${x}</li>`).join('');
   $('#planos-l').innerHTML=t.planos.map(([tag,n,p,per,it,c,h],k)=>`<article class="plano${k==1?' pro':k==2?' ex':''}" aria-label="${n}"><span class="pl tag ${['tag-fr','tag-pro','tag-ex'][k]}">${tag}</span><h3>${n}</h3><div class="preco">${p}</div><p class="per">${per}</p><a class="btn ${k==1?'pri':'out'}" href="${h}">${c}</a><ul>${it.map(i=>`<li><i class="ph ph-check" aria-hidden="true"></i>${i}</li>`).join('')}</ul></article>`).join('');
   $('#garantias').innerHTML=t.garantias.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
