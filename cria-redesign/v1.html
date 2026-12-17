@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>CRIAAA · Redesign da landing</title>
+<meta name="description" content="Proposta da nova landing do CRIAAA: portfólio com endereço próprio para quem cria.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CRIAAA · Você já cria. Agora apareça.">
+<meta property="og:description" content="Proposta da nova landing do CRIAAA.">
+<meta property="og:image" content="https://thiagovitamina.com/cria-redesign/img/mostrase-1.jpg">
+<meta property="og:url" content="https://thiagovitamina.com/cria-redesign">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+/* Marca V3.3 (logo peso 700) + DS v4 + grid. Inspiração tric.bot: branco, coluna central, sem marca-texto. */
+:root{color-scheme:light;
+--amarelo:#FFC926;--grafite:#141414;--papel:#FAF7F2;--madeira:#E9C39B;--borracha:#F4A9B8;--branco:#FFF;--azul:#0057FF;
+--texto-2:#3D3A35;--suave:#5E5A53;--eco:#8F8A81;--borda:#E8E4DC;--borda-forte:#D3CEC4;--ok-t:#0B6B3A;
+--sombra:0 2px 6px rgba(20,20,20,.05),0 30px 70px rgba(20,20,20,.12);
+--ui:'Figtree','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+--grid-margem:64px;--grid-gutter:24px;--grid-secao:144px}
+@media(max-width:1023px){:root{--grid-margem:32px;--grid-gutter:20px;--grid-secao:112px}}
+@media(max-width:599px){:root{--grid-margem:20px;--grid-gutter:16px;--grid-secao:88px}}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--branco);color:var(--grafite);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.wrap{max-width:calc(1312px + 2*var(--grid-margem));margin:0 auto;padding:0 var(--grid-margem)}
+.col{max-width:760px;margin:0 auto;text-align:center;display:grid;justify-items:center;gap:28px}
+section.s{padding:var(--grid-secao) 0}
+h1,h2{font-weight:800;margin:0;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(44px,6.2vw,84px);line-height:1}
+h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04}
+/* segunda linha dos títulos: mesmo peso, tom de eco. Sem marca-texto. */
+h1 em,h2 em{font-style:normal;color:var(--eco)}
+h3{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:560px}
+.rotulo{font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.a{display:block;width:52px;height:58px;color:var(--grafite)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 30px;border-radius:999px;font:600 17px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s}
+.btn.pri{background:var(--grafite);color:#fff}.btn.pri:hover{background:#000}
+.btn.ama{background:var(--amarelo);color:var(--grafite)}.btn.ama:hover{background:#FFD24D}
+.btn.out{background:none;border:1.5px solid var(--grafite);color:var(--grafite)}.btn.out:hover{background:var(--papel)}
+.btn:active{transform:scale(.98)}
+.pl{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Logo CRIAAA, peso 700 (Figma · Marca · pesos · 47:799) -->
+<symbol id="simbolo" viewBox="606.73 0 239.09 264.8"><path fill="currentColor" fill-rule="evenodd" d="M726.315 0C784.539 76.5367 826.163 166.385 845.822 264.181V264.801H758.412V219.811C758.412 202.063 744.024 187.675 726.276 187.675C708.528 187.675 694.14 202.063 694.14 219.811V264.801H606.73V264.175C626.39 166.381 668.013 76.5349 726.235 0H726.315ZM726.276 113.119C714.917 113.119 705.709 122.327 705.709 133.686C705.709 145.045 714.917 154.253 726.276 154.253C737.635 154.253 746.843 145.045 746.843 133.686C746.843 122.327 737.635 113.119 726.276 113.119Z"/></symbol>
+<symbol id="marca" viewBox="0 0 1360 265"><g fill="currentColor">
+<path d="M192.817 100.264H128.544C108.666 100.264 92.5519 116.379 92.5519 136.257C92.5519 156.135 108.666 172.249 128.544 172.249H192.817V264.801H128.544C57.5513 264.801 0 207.25 0 136.257C0 65.2637 57.5513 7.7124 128.544 7.7124H192.817V100.264Z"/>
+<path fill-rule="evenodd" d="M359.924 7.7124C405.36 7.7124 442.193 44.5452 442.193 89.9808C442.193 117.632 428.55 142.095 407.63 157.011L470.472 264.801H369.95L315.993 172.249H313.648V264.801H226.238V7.7124H359.924ZM359.924 64.5293C345.868 64.5293 334.473 75.9242 334.473 89.9808C334.473 104.037 345.868 115.432 359.924 115.432C373.981 115.432 385.376 104.037 385.376 89.9808C385.376 75.9242 373.981 64.5293 359.924 64.5293Z"/>
+<path d="M493.61 7.7124H581.021V264.801H493.61V7.7124Z"/>
+<use href="#simbolo" x="606.73" width="239.09" height="264.8"/><use href="#simbolo" x="863.82" width="239.09" height="264.8"/><use href="#simbolo" x="1120.91" width="239.09" height="264.8"/>
+</g></symbol>
+</defs></svg>
+
+<style>
+header{position:relative;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.logo{display:block;width:118px;height:23px;color:var(--grafite)}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lang{display:flex;border:1px solid var(--borda-forte);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:500 12px/1 var(--mono);padding:8px 10px;border-radius:999px;cursor:pointer;color:var(--suave)}
+.lang button[aria-pressed=true]{background:var(--grafite);color:#fff}
+.entrar{border:1.5px solid var(--grafite);border-radius:999px;padding:9px 18px!important}
+@media(max-width:899px){.so-desk{display:none}header nav{gap:14px}}
+</style>
+<header>
+  <div class="wrap">
+    <a href="#topo" aria-label="CRIAAA, início"><svg class="logo" aria-hidden="true"><use href="#marca"/></svg></a>
+    <nav aria-label="Principal">
+      <a class="so-desk" href="#como" data-i="nav.como">Como funciona</a>
+      <a class="so-desk" href="#layouts" data-i="nav.layouts">Layouts</a>
+      <a class="so-desk" href="#planos" data-i="nav.planos">Planos</a>
+      <a class="so-desk" href="#perguntas" data-i="nav.faq">Perguntas</a>
+      <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="entrar" href="https://criaaa.com/entrar" data-i="nav.entrar">Entrar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<style>
+.hero{padding:64px 0 72px}.hero .col{max-width:1000px}
+.claim{width:100%;max-width:460px;display:grid;gap:12px;margin-top:4px}
+.campo{display:flex;align-items:center;gap:8px;height:60px;padding:0 6px 0 24px;border:1.5px solid var(--grafite);border-radius:999px;background:#fff}
+.campo input{flex:1;font:500 17px/1 var(--ui);border:0;background:none;outline:0;color:var(--grafite);padding:0}
+.campo input::placeholder{color:var(--suave)}
+.campo:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,87,255,.15)}
+.campo .btn{height:46px;padding:0 20px;font-size:15px}
+.nota{font-size:14px;color:var(--suave)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:479px){.campo{flex-direction:column;height:auto;border:0;padding:0;gap:10px;background:none}.campo input{flex:none;width:100%;height:56px;border:1.5px solid var(--grafite);border-radius:999px;padding:0 22px;background:#fff}.campo .btn{width:100%;height:54px}}
+</style>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap col">
+    <svg class="a" aria-hidden="true"><use href="#simbolo"/></svg>
+    <h1 id="h-hero" data-i="hero.h">Seu trabalho<br><em>no seu endereço.</em></h1>
+    <p class="lead" data-i="hero.sub">Seu site, sem enrolação, sem código, com o seu endereço. Galerias, séries e domínio próprio.</p>
+    <form class="claim" action="https://criaaa.com/criar-conta" method="get">
+      <label class="sr" for="email1" data-i="form.label">Seu e-mail</label>
+      <div class="campo"><input id="email1" name="email" type="email" autocomplete="email" data-ph="form.ph" placeholder="seu@email.com"><button class="btn pri" type="submit" data-i="form.cta">Criar conta</button></div>
+      <p class="nota" data-i="form.nota">Grátis pra começar. Sem cartão de crédito.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.ticker{border-block:1px solid var(--borda);overflow:hidden;padding:18px 0;margin-bottom:72px}
+.ticker .trilho{display:flex;width:max-content;animation:rola 60s linear infinite}
+.ticker:hover .trilho{animation-play-state:paused}
+.ticker span{font:500 14px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--texto-2);padding:0 22px;display:flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 1.5px var(--grafite)}
+@keyframes rola{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-label="Para quem cria"><div class="trilho" id="ticker"></div></div>
+
+<style>
+.filme{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:1200/616;background:#1a1917;max-width:1100px;margin:0 auto}
+.filme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:troca 9s infinite}.filme img+img{animation-delay:-4.5s}
+@keyframes troca{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+.selo{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px 8px 8px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(20,20,20,.2);white-space:nowrap}
+.selo b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--amarelo);font:500 14px/1 var(--mono)}
+@media(max-width:599px){.filme{border-radius:18px;aspect-ratio:4/5}.selo{bottom:16px;font-size:13px}}
+</style>
+<section aria-label="Case: mostra.se">
+  <div class="wrap">
+    <div class="filme rv">
+      <img src="img/mostrase-1.jpg" width="1200" height="616" alt="Página inicial do mostra.se, portfólio de fotografia feito no CRIAAA, com a foto de um ateliê">
+      <img src="img/mostrase-2.jpg" width="1200" height="616" alt="Galeria Retratos do mostra.se, com dois retratos lado a lado" loading="lazy">
+      <a class="selo" href="https://mostra.se" target="_blank" rel="noopener"><b>↗</b><span data-i="case.selo">mostra.se · fotografia, feito no CRIAAA</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.provoca ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(19px,2vw,24px);font-weight:500;color:var(--eco)}
+.provoca li s{text-decoration-thickness:2px;text-decoration-color:var(--borda-forte)}
+</style>
+<section class="s provoca" aria-labelledby="h-prov">
+  <div class="wrap col rv">
+    <ul id="prov-l"></ul>
+    <h2 id="h-prov" data-i="prov.h">Seu portfólio. Sua identidade.<br><em>Seu endereço.</em></h2>
+    <p class="lead" data-i="prov.body">Aqui você controla como o mundo vê o seu trabalho. Não um algoritmo, não um template, não um feed compartilhado.</p>
+  </div>
+</section>
+
+<style>
+.painel-s{padding:0 0 var(--grid-secao)}
+.palco{position:relative;max-width:1240px;margin:56px auto 0;display:grid;place-items:center;padding:40px 0}
+.tela{position:relative;width:min(820px,100%);aspect-ratio:1180/860;background:#F2EEE6;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--borda);z-index:2}
+.dash{position:absolute;left:0;top:0;width:1180px;height:860px;transform-origin:0 0;display:flex;font-size:15px;color:#141414;text-align:left}
+.d-side{width:264px;flex:none;padding:28px 18px;display:grid;align-content:start;gap:4px}
+.d-side svg{width:96px;height:19px;margin:0 0 24px 10px}
+.d-nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;color:#3D3A35;font-weight:500}.d-nav i{font-size:20px}.d-nav.on{background:#fff;color:#141414;box-shadow:0 1px 2px rgba(20,20,20,.06)}
+.d-main{flex:1;background:#FAF7F2;padding:40px 48px;display:grid;align-content:start;gap:28px}
+.d-top{display:flex;align-items:center;gap:10px;font:500 15px/1 var(--mono)}
+.d-oi{font-size:44px;line-height:1.2;letter-spacing:-.02em}
+.dcard{background:#fff;border-radius:24px;border:1px solid var(--borda);box-shadow:0 1px 2px rgba(20,20,20,.05),0 10px 30px rgba(20,20,20,.04)}
+.d-passos{padding:8px 24px}.cab{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--borda)}
+.barra{width:150px;height:8px;border-radius:9px;background:#EFEBE4;overflow:hidden}.barra b{display:block;height:100%;width:var(--p);background:var(--azul);border-radius:9px}
+.passo{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--borda)}.passo:last-child{border:0}
+.chk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ok-t);color:#fff;font-size:16px}.chk.n{background:none;border:1.5px dashed var(--borda-forte)}
+.passo div{flex:1}.passo b{display:block;font-weight:600}.passo.f b{text-decoration:line-through;color:var(--texto-2)}.passo small{font-size:14px;color:var(--suave)}
+.pbtn{background:#141414;color:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600}
+.d-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.d-tile{padding:22px;display:grid;gap:18px}
+.d-tile .t{display:flex;justify-content:space-between}.circ{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:22px}
+.d-tile small{display:block;font-size:14px;color:var(--suave)}.d-tile strong{display:block;font-size:22px;font-weight:500}
+.t-ok{background:#D9F5E6;color:#0B6B3A}.t-in{background:#DCE7FF;color:#0036A3}.t-er{background:#FFDCCF;color:#8A2A0B}.t-ne{background:#EFEBE4;color:#3D3A35}
+.flut{position:absolute;inset:0;z-index:1}
+.fc{position:absolute;width:190px;aspect-ratio:1/1.05;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(20,20,20,.14);text-align:left}
+.fc .tp{display:flex;justify-content:space-between;align-items:center}.fc .tp svg{width:18px;height:20px}.fc .tp i{font-size:22px}
+.fc b{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1}.fc span{font-size:13px;opacity:.8}
+.fc.am{background:var(--amarelo)}.fc.gr{background:var(--grafite);color:var(--papel)}.fc.gr .tp svg{color:var(--amarelo)}.fc.pa{background:var(--papel)}.fc.br{background:#fff;border:1px solid var(--borda)}
+.f1{left:0;top:6%;transform:rotate(-7deg)}.f2{left:1.5%;bottom:4%;transform:rotate(5deg)}.f3{right:0;top:4%;transform:rotate(6deg)}.f4{right:1%;bottom:2%;transform:rotate(-5deg)}
+@media(max-width:1180px){.f2,.f4{display:none}.f1{left:-2%}.f3{right:-2%}}
+@media(max-width:899px){.flut{position:static;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 4px 8px;margin-top:8px;width:100%}.fc{position:static;flex:none;width:156px;transform:none!important;scroll-snap-align:start;display:flex!important;box-shadow:0 8px 20px rgba(20,20,20,.1)}.fc b{font-size:28px}.palco{display:block;padding:0}}
+</style>
+<section class="painel-s" aria-labelledby="h-painel">
+  <div class="wrap">
+    <div class="col rv"><h2 id="h-painel" data-i="painel.h">Você sobe as obras.<br><em>O resto é com a gente.</em></h2><p class="lead" data-i="painel.sub">Endereço, hospedagem, celular e Google ficam por nossa conta. O painel mostra o que está no ar, o que é rascunho e o próximo passo.</p></div>
+    <div class="palco rv">
+      <div class="tela" id="tela" role="img" data-al="painel.alt" aria-label="O painel do CRIAAA: menu lateral, saudação dizendo que o site está quase pronto, próximos passos e cards de cada parte do site">
+        <div class="dash" id="dash" aria-hidden="true">
+          <div class="d-side"><svg><use href="#marca"/></svg><div id="d-nav" style="display:grid;gap:4px"></div></div>
+          <div class="d-main">
+            <div class="d-top">ana.criaaa.com <span class="pl t-ok" style="font-family:var(--ui)" data-i="d.noar">● No ar</span></div>
+            <div class="d-oi" data-i="d.oi">Oi, Ana.<br>Seu site está quase pronto.</div>
+            <div class="dcard d-passos"><div class="cab"><b style="flex:1;font-weight:600;font-size:18px" data-i="d.prox">Próximos passos</b><span style="font-size:14px;color:var(--suave)" data-i="d.de">2 de 4</span><span class="barra" style="--p:50%"><b></b></span></div><div id="d-passos"></div></div>
+            <div><b style="display:block;font-size:20px;font-weight:500;margin-bottom:14px" data-i="d.site">Seu site</b><div class="d-tiles" id="d-tiles"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="flut" aria-hidden="true" id="flut"></div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--suave);margin-top:20px" data-i="painel.ex">Conta de exemplo.</p>
+  </div>
+</section>
+
+<style>
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1100px;margin:64px auto 0;text-align:left}
+.passos div{border-top:1.5px solid var(--grafite);padding-top:20px;display:grid;gap:10px;align-content:start}
+.passos small{font:500 14px/1 var(--mono);color:var(--suave)}
+.passos p{color:var(--texto-2)}
+@media(max-width:899px){.passos{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="s" id="como" style="padding-top:0" aria-labelledby="h-como">
+  <div class="wrap">
+    <div class="col rv"><p class="rotulo" data-i="como.rot">Como funciona</p><h2 id="h-como" data-i="como.h">Do zero ao ar<br><em>em três passos.</em></h2></div>
+    <div class="passos rv" id="passos"></div>
+  </div>
+</section>
+
+<style>
+.lays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gutter);max-width:1100px;margin:64px auto 0;text-align:left}
+.lay{display:grid;gap:14px;align-content:start}
+.lay .th{position:relative;aspect-ratio:4/3;border-radius:18px;background:var(--papel);border:1px solid var(--borda);overflow:hidden;display:grid;place-items:center;transition:transform .25s}
+.lay:hover .th{transform:translateY(-4px)}
+.lay .th svg{width:78%;height:auto}
+.lay .th .pl{position:absolute;top:10px;right:10px;background:#fff;border:1px solid var(--borda);color:var(--texto-2)}
+.lay.breve .th{background:#fff}.lay.breve .th svg{opacity:.45}
+.lay b{display:block;font-size:18px;font-weight:600}.lay p{font-size:15px;color:var(--suave);line-height:1.5}
+@media(max-width:899px){.lays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" id="layouts" style="padding-top:0" aria-labelledby="h-lay">
+  <div class="wrap">
+    <div class="col rv"><p class="rotulo" data-i="lay.rot">Layouts</p><h2 id="h-lay" data-i="lay.h">Escolha como<br><em>suas obras aparecem.</em></h2><p class="lead" data-i="lay.sub">Cada galeria pode ter o seu layout. Troca quando quiser, sem perder nada.</p></div>
+    <div class="lays rv" id="lays"></div>
+  </div>
+</section>
+
+<style>
+.convite{background:var(--amarelo);border-radius:32px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;max-width:1100px;margin:0 auto;position:relative;overflow:hidden}
+.convite h2 em{color:var(--grafite);opacity:.55}
+.convite .lead{color:var(--grafite);margin-top:20px}
+.convite ol{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:c}
+.convite li{counter-increment:c;display:flex;gap:16px;padding:16px 0;border-top:1.5px solid var(--grafite);font-size:17px}
+.convite li::before{content:counter(c,decimal-leading-zero);font:500 14px/1.7 var(--mono)}
+.convite .marca-d{position:absolute;right:-40px;bottom:-60px;width:260px;height:290px;color:var(--grafite);opacity:.07}
+@media(max-width:899px){.convite{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s" style="padding-top:0" aria-labelledby="h-conv">
+  <div class="wrap">
+    <div class="convite rv">
+      <svg class="marca-d" aria-hidden="true"><use href="#simbolo"/></svg>
+      <div><p class="rotulo" style="color:var(--grafite)" data-i="conv.rot">Convites</p><h2 id="h-conv" style="margin-top:16px" data-i="conv.h">Chame cinco.<br><em>Ganhe um mês.</em></h2><p class="lead" data-i="conv.body">Indique cinco pessoas que criam. Quando elas entrarem, você ganha um mês extra no seu plano.</p></div>
+      <ol id="conv-l"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);max-width:1100px;margin:64px auto 0;align-items:start}
+.plano{border:1px solid var(--borda);border-radius:24px;padding:32px;display:grid;gap:18px;text-align:left;background:#fff}
+.plano.pro{border:1.5px solid var(--grafite);box-shadow:var(--sombra)}
+.plano.ex{background:var(--grafite);color:var(--papel);border-color:var(--grafite)}.plano.ex .per,.plano.ex li{color:rgba(250,247,242,.8)}.plano.ex li i{color:var(--amarelo)}.plano.ex ul{border-color:rgba(250,247,242,.18)}
+.plano .tag{justify-self:start}.tag-pro{background:var(--amarelo);color:var(--grafite)}.tag-fr{background:var(--papel);color:var(--texto-2)}.tag-ex{background:rgba(250,247,242,.12);color:var(--papel)}
+.preco{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1}.plano.ex .preco{font-size:32px}
+.per{font-size:15px;color:var(--suave);margin-top:-6px}
+.plano ul{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid var(--borda);display:grid;gap:10px;font-size:16px;color:var(--texto-2)}
+.plano li{display:flex;gap:10px}.plano li i{color:var(--ok-t);margin-top:4px}
+.plano .btn{height:50px;font-size:16px}
+.plano.ex .btn.out{border-color:var(--papel);color:var(--papel)}.plano.ex .btn.out:hover{background:rgba(250,247,242,.08)}
+.aviso{max-width:640px;margin:0 auto;text-align:center;font-size:16px;color:var(--texto-2)}
+@media(max-width:899px){.planos{grid-template-columns:minmax(0,1fr)}.plano.pro{order:-1}}
+</style>
+<section class="s" id="planos" style="padding-top:0" aria-labelledby="h-planos">
+  <div class="wrap">
+    <div class="col rv"><p class="rotulo" data-i="pl.rot">Planos</p><h2 id="h-planos" data-i="pl.h">Comece grátis.<br><em>Cresça quando quiser.</em></h2><p class="aviso" data-i="pl.aviso">No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.</p></div>
+    <div class="planos rv" id="planos-l"></div>
+  </div>
+</section>
+
+<style>
+.faq-s{background:var(--papel)}
+.faq{max-width:760px;margin:56px auto 0}
+.faq details{border-bottom:1px solid var(--borda-forte)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-size:19px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}.faq summary i{font-size:22px;flex:none;transition:transform .2s}.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--texto-2)}
+</style>
+<section class="s faq-s" id="perguntas" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="col"><h2 id="h-faq" data-i="faq.h">Perguntas</h2></div>
+    <div class="faq" id="faq"></div>
+    <p style="text-align:center;margin-top:40px;color:var(--texto-2)" data-i="faq.mail">Outra dúvida? Escreve pra <a href="mailto:oi@criaaa.com">oi@criaaa.com</a>.</p>
+  </div>
+</section>
+
+<style>
+.fim{background:var(--grafite);color:var(--papel)}
+.fim .a{color:var(--amarelo);width:64px;height:71px}.fim h2 em{color:var(--amarelo)}.fim .lead{color:rgba(250,247,242,.8)}
+.fim .campo{background:none;border-color:var(--papel)}.fim .campo input{color:var(--papel)}.fim .campo input::placeholder{color:rgba(250,247,242,.6)}
+.fim .nota{color:rgba(250,247,242,.7)}.fim :focus-visible{outline-color:var(--amarelo)}
+@media(max-width:479px){.fim .campo input{background:none;border-color:var(--papel)}}
+</style>
+<section class="s fim" id="fim" aria-labelledby="h-fim">
+  <div class="wrap col">
+    <svg class="a" aria-hidden="true"><use href="#simbolo"/></svg>
+    <h2 id="h-fim" data-i="fim.h">Você já cria.<br><em>Agora apareça.</em></h2>
+    <p class="lead" data-i="fim.sub">Seu trabalho merece destaque.</p>
+    <form class="claim" action="https://criaaa.com/criar-conta" method="get">
+      <label class="sr" for="email2" data-i="form.label">Seu e-mail</label>
+      <div class="campo"><input id="email2" name="email" type="email" autocomplete="email" data-ph="form.ph" placeholder="seu@email.com"><button class="btn ama" type="submit" data-i="form.cta">Criar conta</button></div>
+      <p class="nota" data-i="form.nota">Grátis pra começar. Sem cartão de crédito.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:#0E0E0E;color:rgba(250,247,242,.75);font-size:14px;padding-bottom:88px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:36px;flex-wrap:wrap}
+footer .logo{color:var(--amarelo)}footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
+footer :focus-visible{outline-color:var(--amarelo)}
+/* barra fixa, como a BottomBar atual */
+.barra-fixa{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 14px 40px rgba(20,20,20,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1);width:min(620px,calc(100% - 24px))}
+.barra-fixa.on{transform:translate(-50%,0)}
+.barra-fixa .tg{font-size:14px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}.barra-fixa .tg svg{width:14px;height:16px}
+.barra-fixa input{flex:1;border:0;outline:0;font:500 15px var(--ui);background:var(--papel);border-radius:999px;height:44px;padding:0 16px}
+.barra-fixa .btn{height:44px;padding:0 18px;font-size:14px}
+@media(max-width:599px){.barra-fixa .tg{display:none}.barra-fixa{padding-left:6px}}
+</style>
+<footer>
+  <div class="wrap">
+    <svg class="logo" role="img" aria-label="CRIAAA"><use href="#marca"/></svg>
+    <nav aria-label="Rodapé"><a href="https://criaaa.com/sobre" data-i="ft.sobre">Sobre</a><a href="#planos" data-i="nav.planos">Planos</a><a href="https://criaaa.com/termos" data-i="ft.termos">Termos</a><a href="https://criaaa.com/privacidade" data-i="ft.priv">Privacidade</a><a href="https://criaaa.com/contato" data-i="ft.contato">Contato</a><a href="https://instagram.com/quemcriaaa">Instagram</a></nav>
+    <span data-i="ft.feito">Feito em São Paulo, por quem cria.</span>
+  </div>
+</footer>
+<form class="barra-fixa" id="barra" action="https://criaaa.com/criar-conta" method="get" aria-label="Criar conta">
+  <span class="tg"><svg aria-hidden="true"><use href="#simbolo"/></svg><span data-i="bar.tag">feito para quem cria.</span></span>
+  <label class="sr" for="email3" data-i="form.label">Seu e-mail</label>
+  <input id="email3" name="email" type="email" autocomplete="email" data-ph="form.ph" placeholder="seu@email.com" tabindex="-1">
+  <button class="btn pri" type="submit" data-i="form.cta" tabindex="-1">Criar conta</button>
+</form>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+pt:{
+'nav.como':'Como funciona','nav.layouts':'Layouts','nav.planos':'Planos','nav.faq':'Perguntas','nav.entrar':'Entrar',
+'hero.h':'Seu trabalho<br><em>no seu endereço.</em>','hero.sub':'Seu site, sem enrolação, sem código, com o seu endereço. Galerias, séries e domínio próprio.',
+'form.label':'Seu e-mail','form.ph':'seu@email.com','form.cta':'Criar conta','form.nota':'Grátis pra começar. Sem cartão de crédito.',
+'case.selo':'mostra.se · fotografia, feito no CRIAAA',
+'prov.h':'Seu portfólio. Sua identidade.<br><em>Seu endereço.</em>','prov.body':'Aqui você controla como o mundo vê o seu trabalho. Não um algoritmo, não um template, não um feed compartilhado.',
+'painel.h':'Você sobe as obras.<br><em>O resto é com a gente.</em>','painel.sub':'Endereço, hospedagem, celular e Google ficam por nossa conta. O painel mostra o que está no ar, o que é rascunho e o próximo passo.','painel.ex':'Conta de exemplo.','painel.alt':'O painel do CRIAAA: menu lateral, saudação dizendo que o site está quase pronto, próximos passos e cards de cada parte do site',
+'d.noar':'● No ar','d.oi':'Oi, Ana.<br>Seu site está quase pronto.','d.prox':'Próximos passos','d.de':'2 de 4','d.site':'Seu site',
+'como.rot':'Como funciona','como.h':'Do zero ao ar<br><em>em três passos.</em>',
+'lay.rot':'Layouts','lay.h':'Escolha como<br><em>suas obras aparecem.</em>','lay.sub':'Cada galeria pode ter o seu layout. Troca quando quiser, sem perder nada.','lay.breve':'Em breve',
+'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas entrarem, você ganha um mês extra no seu plano.',
+'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.',
+'faq.h':'Perguntas','faq.mail':'Outra dúvida? Escreve pra <a href="mailto:oi@criaaa.com">oi@criaaa.com</a>.',
+'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece destaque.',
+'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
+ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D'],
+prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
+nav:['Início','Galeria da home','About','Menu','Aprovação','Aparência','Estatísticas','Configurações','Planos','Perfil'],
+passosD:[['Subir as primeiras obras na home','8 obras publicadas'],['Escrever o About','preenchido e no ar'],['Escolher o visual do site','fonte, cor e posição do menu','Escolher visual'],['Completar título e descrição pro Google','assim seu site aparece certinho nas buscas','Completar']],
+tiles:[['Publicada','Galeria da home','8 obras'],['Publicado','About','Preenchido'],['1 rascunho','Seções','2 no ar']],
+flut:[['8 obras','na galeria da home'],['2 de 4','passos feitos'],['No ar','ana.com.br'],['Aprovado','pelo cliente, pelo link']],
+passos:[['Crie sua conta.','Escolha seu nome de usuário. Ele vira o seu endereço: voce.criaaa.com. No Pro, dá pra usar um domínio seu.'],['Organize suas obras.','Arraste, ordene e agrupe em séries. Imagens, vídeos e textos no mesmo lugar.'],['Compartilhe com o mundo.','Um link limpo, sem anúncio e sem distração. Só o que você criou.']],
+lays:[['Cascata','Rolagem vertical, uma imagem por vez. Contemplativo.'],['Panorama','Rolagem horizontal, como uma exposição.'],['Dividida','Duas colunas lado a lado, pra contrastar séries.'],['Mosaico','Faixas de alturas variadas, hierarquia dinâmica.'],['Magazine','Colunas editoriais com tamanhos diferentes.'],['Lista','Obras em lista, com título e descrição.'],['Grid livre','Posicione cada obra arrastando. Controle total.'],['Timeline','Obras por data, pra mostrar sua evolução.']],
+conv:['Ao entrar, você recebe um link de convite.','Cada pessoa que cria conta pelo seu link conta como um convite.','Com 5 convites aceitos, você ganha 1 mês grátis.','Quanto mais você indica, mais tempo acumula.'],
+planos:[['Free','Criativo','R$0','para sempre',['5 galerias','10 imagens por galeria','voce.criaaa.com','Os layouts disponíveis'],'Criar conta grátis','https://criaaa.com/criar-conta'],
+['Pro · mais escolhido','Profissional','R$49,90','por mês · cancele quando quiser',['Galerias e imagens ilimitadas','Vídeos ilimitados','Domínio próprio incluso','Aparência personalizada','voce.criaaa.com'],'Criar conta','https://criaaa.com/criar-conta'],
+['Premium','Exclusivo','Sob consulta','montagem + acompanhamento',['Diagnóstico e estratégia visual','Criação completa do portfólio','Aparência exclusiva','Domínio e configuração técnica','Curadoria das obras','30 dias de revisões','Suporte direto'],'Falar com a gente','mailto:oi@criaaa.com']],
+faq:[['O CRIAAA já está aberto?','Já. É só criar sua conta, escolher o endereço do seu site e começar a montar o portfólio. Grátis pra começar.'],
+['O que vem no plano Free?','5 galerias, 10 imagens por galeria, o endereço voce.criaaa.com e os layouts de apresentação. Pra personalizar a aparência ou usar domínio próprio, é o Pro.'],
+['Posso usar meu próprio domínio?','Sim, no Pro. Você aponta o domínio pelo painel e a gente cuida do resto: certificado de segurança, propagação e tudo mais.'],
+['Pra quem é o CRIAAA?','Pra quem cria: ilustração, design, direção de arte, artes visuais, vídeo, arquitetura, moda. Se você tem obra pra mostrar, é pra você.'],
+['Preciso saber programar?','Não. É tudo arrastar e soltar. Você sobe as imagens, organiza do seu jeito, escolhe o layout e publica.'],
+['Posso cancelar quando quiser?','Sim, sem fidelidade. Você cancela pelo painel, e o plano segue ativo até o fim do período pago.']]
+},
+en:{
+'nav.como':'How it works','nav.layouts':'Layouts','nav.planos':'Pricing','nav.faq':'FAQ','nav.entrar':'Log in',
+'hero.h':'Your work<br><em>at your own address.</em>','hero.sub':'Your site, no fuss, no code, at your own address. Galleries, series and your own domain.',
+'form.label':'Your email','form.ph':'you@email.com','form.cta':'Create account','form.nota':'Free to start. No credit card.',
+'case.selo':'mostra.se · photography, made with CRIAAA',
+'prov.h':'Your portfolio. Your identity.<br><em>Your address.</em>','prov.body':'Here you control how the world sees your work. No algorithm, no template, no shared feed.',
+'painel.h':'You upload the work.<br><em>We handle the rest.</em>','painel.sub':'Address, hosting, mobile and Google are on us. The panel shows what is live, what is a draft and what comes next.','painel.ex':'Sample account.','painel.alt':'The CRIAAA panel: side menu, a greeting saying the site is almost ready, next steps and a card for each part of the site',
+'d.noar':'● Live','d.oi':'Hi, Ana.<br>Your site is almost ready.','d.prox':'Next steps','d.de':'2 of 4','d.site':'Your site',
+'como.rot':'How it works','como.h':'From zero to live<br><em>in three steps.</em>',
+'lay.rot':'Layouts','lay.h':'Choose how<br><em>your work shows up.</em>','lay.sub':'Each gallery can have its own layout. Switch anytime without losing anything.','lay.breve':'Soon',
+'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they join, you get an extra month on your plan.',
+'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'During early access, every plan comes with 3 free months and everything unlocked, except custom domain.',
+'faq.h':'FAQ','faq.mail':'Another question? Write to <a href="mailto:oi@criaaa.com">oi@criaaa.com</a>.',
+'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves the spotlight.',
+'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
+ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D'],
+prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],
+nav:['Home','Home gallery','About','Menu','Approval','Appearance','Stats','Settings','Plans','Profile'],
+passosD:[['Upload your first works','8 works published'],['Write your About','filled in and live'],['Choose your site look','font, color and menu position','Choose look'],['Add title and description for Google','so your site shows up right in search','Complete']],
+tiles:[['Published','Home gallery','8 works'],['Published','About','Filled in'],['1 draft','Sections','2 live']],
+flut:[['8 works','in the home gallery'],['2 of 4','steps done'],['Live','ana.com.br'],['Approved','by the client, via link']],
+passos:[['Create your account.','Pick your username. It becomes your address: you.criaaa.com. On Pro, you can use your own domain.'],['Organize your work.','Drag, reorder and group into series. Images, videos and text in one place.'],['Share it with the world.','A clean link, no ads, no distractions. Just what you created.']],
+lays:[['Cascade','Vertical scroll, one image at a time. Contemplative.'],['Panorama','Horizontal scroll, like an exhibition.'],['Split','Two columns side by side, to contrast series.'],['Mosaic','Bands of varying heights, dynamic hierarchy.'],['Magazine','Editorial columns with different sizes.'],['List','Works in a list, with title and description.'],['Free grid','Place each work by dragging. Full control.'],['Timeline','Works by date, to show your evolution.']],
+conv:['Once you join, you get an invite link.','Everyone who signs up through your link counts as an invite.','With 5 accepted invites, you earn 1 free month.','The more you refer, the more time you get.'],
+planos:[['Free','Creative','$0','forever',['5 galleries','10 images per gallery','you.criaaa.com','Available layouts'],'Create free account','https://criaaa.com/criar-conta'],
+['Pro · most popular','Professional','$19.90','per month · cancel anytime',['Unlimited galleries and images','Unlimited videos','Custom domain included','Custom appearance','you.criaaa.com'],'Create account','https://criaaa.com/criar-conta'],
+['Premium','Exclusive','Contact us','setup + ongoing support',['Visual strategy and diagnosis','Full portfolio creation','Exclusive appearance','Domain and technical setup','Curation of your work','30 days of revisions','Direct support'],'Get in touch','mailto:oi@criaaa.com']],
+faq:[['Is CRIAAA open yet?','Yes. Create your account, pick your site address and start building your portfolio. Free to start.'],
+["What's in the Free plan?",'5 galleries, 10 images per gallery, your you.criaaa.com address and the presentation layouts. To customize the look or use your own domain, you need Pro.'],
+['Can I use my own domain?','Yes, on Pro. Point your domain from the panel and we handle the rest: security certificate, propagation and everything else.'],
+['Who is CRIAAA for?','For people who create: illustration, design, art direction, visual arts, video, architecture, fashion. If you have work to show, it is for you.'],
+['Do I need to code?','No. It is all drag and drop. Upload images, organize them your way, pick a layout and publish.'],
+['Can I cancel anytime?','Yes, no lock-in. Cancel from the panel and your plan stays active until the end of the paid period.']]
+}};
+/* miniaturas dos layouts: ilustração, então pode usar madeira e borracha */
+const C=['#E9C39B','#F4A9B8','#FFC926','#141414','#D3CEC4'],R=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${C[c]}"/>`;
+const TH=[
+R(52,8,56,40,0)+R(52,54,56,40,1)+R(52,100,56,20,2),
+R(-10,30,50,60,1)+R(46,30,70,60,0)+R(122,30,50,60,2),
+R(8,10,68,100,0)+R(84,10,68,46,1)+R(84,64,68,46,2),
+R(8,10,90,40,0)+R(104,10,48,40,1)+R(8,56,48,54,2)+R(62,56,90,54,3),
+R(8,10,90,100,1)+R(104,10,48,30,0)+R(104,46,48,30,2)+R(104,82,48,28,4),
+[18,46,74].map((y,i)=>R(8,y,36,22,i)+R(52,y+4,70,6,4,3)+R(52,y+14,48,4,4,2)).join(''),
+R(14,14,50,60,0)+R(76,30,64,40,1)+R(40,80,56,32,2),
+R(8,58,144,2,3,1)+[[14,0],[62,1],[110,2]].map(([x,c],i)=>R(x,i%2?66:14,36,38,c)+`<circle cx="${x+18}" cy="59" r="4" fill="#141414"/>`).join('')];
+let L='pt';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('criaaa-lang')||'pt'}catch(e){}
+if(!T[L])L='pt';
+function render(l){
+  const t=T[l];document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  $$('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.innerHTML=v});
+  $$('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  $$('[data-al]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.al]));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  const tk=t.ticker.map(x=>`<span>${x}</span>`).join('');$('#ticker').innerHTML=tk+tk.replace(/<span>/g,'<span aria-hidden="true">');
+  $('#prov-l').innerHTML=t.prov.map(x=>`<li><s>${x}</s></li>`).join('');
+  $('#d-nav').innerHTML=['house','image','file-text','list','thumbs-up','paint-brush','chart-bar','gear','credit-card','user'].map((i,k)=>`<div class="d-nav${k?'':' on'}"><i class="ph ph-${i}"></i>${t.nav[k]}</div>`).join('');
+  $('#d-passos').innerHTML=t.passosD.map(([a,d,b],k)=>`<div class="passo${k<2?' f':''}"><span class="chk${k<2?'':' n'}">${k<2?'<i class="ph ph-check"></i>':''}</span><div><b>${a}</b><small>${d}</small></div>${b?`<span class="pbtn">${b}</span>`:''}</div>`).join('');
+  $('#d-tiles').innerHTML=[['image','in','ok'],['file-text','ok','ok'],['list','er','ne']].map(([i,c,p],k)=>`<div class="dcard d-tile"><div class="t"><span class="circ t-${c}"><i class="ph ph-${i}"></i></span><span class="pl t-${p}">${t.tiles[k][0]}</span></div><div><small>${t.tiles[k][1]}</small><strong>${t.tiles[k][2]}</strong></div></div>`).join('');
+  $('#flut').innerHTML=[['am f1','images'],['br f2','list-checks'],['gr f3','globe-simple'],['pa f4','thumbs-up']].map(([c,i],k)=>`<div class="fc ${c}"><div class="tp"><svg><use href="#simbolo"/></svg><i class="ph ph-${i}"></i></div><div><b>${t.flut[k][0]}</b><span>${t.flut[k][1]}</span></div></div>`).join('');
+  $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<div><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></div>`).join('');
+  $('#lays').innerHTML=t.lays.map(([n,d],k)=>`<div class="lay${k>3?' breve':''}"><div class="th">${k>3?`<span class="pl">${t['lay.breve']}</span>`:''}<svg viewBox="0 0 160 120" aria-hidden="true">${TH[k]}</svg></div><div><b>${n}</b><p>${d}</p></div></div>`).join('');
+  $('#conv-l').innerHTML=t.conv.map(x=>`<li>${x}</li>`).join('');
+  $('#planos-l').innerHTML=t.planos.map(([tag,n,p,per,it,c,h],k)=>`<article class="plano${k==1?' pro':k==2?' ex':''}" aria-label="${n}"><span class="pl tag ${['tag-fr','tag-pro','tag-ex'][k]}">${tag}</span><h3>${n}</h3><div class="preco">${p}</div><p class="per">${per}</p><a class="btn ${k==1?'pri':'out'}" href="${h}">${c}</a><ul>${it.map(i=>`<li><i class="ph ph-check" aria-hidden="true"></i>${i}</li>`).join('')}</ul></article>`).join('');
+  $('#faq').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}<i class="ph ph-plus" aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+}
+render(L);
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('criaaa-lang',L)}catch(e){}render(L)}));
+/* e-mail vazio vai direto pra criar conta, sem ?email= */
+$$('form[action]').forEach(f=>f.addEventListener('submit',e=>{const i=f.querySelector('input');if(!i.value.trim()){e.preventDefault();location.href=f.action}}));
+const tela=$('#tela'),dash=$('#dash');new ResizeObserver(()=>{dash.style.transform=`scale(${tela.clientWidth/1180})`}).observe(tela);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv').forEach(e=>io.observe(e));
+/* barra fixa: aparece depois do hero e some no fechamento */
+const barra=$('#barra'),vis=new Set();const io2=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));const on=!vis.size;barra.classList.toggle('on',on);barra.querySelectorAll('input,button').forEach(el=>el.tabIndex=on?0:-1)});
+[$('.hero'),$('#fim'),$('footer')].forEach(e=>io2.observe(e));
+}
+</script>
+</body>
+</html>
