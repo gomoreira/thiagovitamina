@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Nova etapa do filme BYD Energia Solar Residencial · Thiago Vitamina">
+<title>BYD Energia Solar · Nova etapa</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="/byd-filme/assets/fonts/source-sans-3.woff2" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:"Source Sans 3"; src:url(/byd-filme/assets/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-style:normal; font-display:swap; }
+:root {
+  --ink:#1E2124; --gray:#696D71; --soft:#9A9EA2; --line:#E3E5E8; --paper:#F5F6F7; --white:#FFFFFF;
+  --blue:#4F9EDD; --night:#111417;
+  --gx:clamp(20px, 5vw, 88px);
+  --fs-s:15px; --fs-m:18px; --fs-l:clamp(19px, 1.5vw, 23px); --fs-xl:clamp(26px, 2.6vw, 40px);
+  --fs-2xl:clamp(34px, 4.6vw, 76px); --fs-3xl:clamp(42px, 6.6vw, 112px);
+  --sec:clamp(80px, 10vw, 168px);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { font-family:"Source Sans 3", system-ui, sans-serif; font-size:var(--fs-m); line-height:1.6; color:var(--ink); background:var(--white); }
+img { display:block; width:100%; height:auto; }
+a { color:inherit; }
+.wrap { padding-inline:var(--gx); max-width:1680px; margin-inline:auto; }
+.label { font-size:var(--fs-s); font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gray); }
+.label b { color:var(--blue); font-weight:600; }
+.h1 { font-size:var(--fs-3xl); font-weight:300; line-height:.98; letter-spacing:-.02em; }
+.h2 { font-size:var(--fs-2xl); font-weight:300; line-height:1.04; letter-spacing:-.015em; text-wrap:balance; }
+.h1 em, .h2 em { font-style:normal; color:var(--blue); }
+.lead { font-size:var(--fs-l); line-height:1.55; color:var(--gray); max-width:46ch; }
+section { padding-block:var(--sec); }
+.split { display:grid; grid-template-columns:35fr 65fr; gap:clamp(24px, 5vw, 96px); align-items:end; }
+@media (max-width:860px) { .split { grid-template-columns:1fr; } }
+
+.bar { position:fixed; inset:0 0 auto; z-index:20; display:flex; justify-content:space-between; padding:18px var(--gx); color:var(--white); mix-blend-mode:difference; pointer-events:none; }
+.bar span { font-size:13px; letter-spacing:.24em; text-transform:uppercase; font-weight:600; }
+
+/* topo */
+.hero { position:relative; min-height:86svh; display:flex; align-items:flex-end; color:var(--white); overflow:hidden; background:var(--night); }
+.hero img { position:absolute; inset:0; height:100%; object-fit:cover; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(17,20,23,.2) 0%, rgba(17,20,23,.15) 35%, rgba(17,20,23,.9) 100%); }
+.hero .wrap { position:relative; z-index:2; width:100%; padding-bottom:clamp(36px, 6vw, 88px); }
+.hero .label { color:rgba(255,255,255,.78); margin-bottom:20px; }
+.hero .h1 em { color:#9FCBEE; }
+.hero .meta { display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:28px; font-size:var(--fs-s); color:rgba(255,255,255,.82); }
+
+/* status */
+.status { padding-block:clamp(40px, 5vw, 72px); background:var(--paper); }
+.status .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+.status .cell { background:var(--white); padding:clamp(22px, 2.4vw, 36px); }
+.status .cell p:last-child { font-size:var(--fs-l); margin-top:10px; line-height:1.4; }
+.status .cell.now { background:var(--night); color:var(--white); }
+.status .cell.now .label { color:#9FCBEE; }
+.status ol { margin-top:10px; padding-left:1.1em; font-size:var(--fs-l); line-height:1.45; }
+@media (max-width:860px) { .status .grid { grid-template-columns:1fr; } }
+
+/* etapas */
+.steps { display:grid; grid-template-columns:repeat(5, 1fr); gap:clamp(14px, 2vw, 28px); margin-top:clamp(36px, 4vw, 64px); }
+.steps li { list-style:none; border-top:2px solid var(--line); padding-top:18px; }
+.steps li.done { border-color:var(--ink); }
+.steps li.on { border-color:var(--blue); }
+.steps li.done .n { color:var(--ink); }
+.done .tag { border-color:var(--ink); color:var(--ink); }
+.steps .n { font-size:var(--fs-xl); font-weight:300; color:var(--soft); }
+.steps li.on .n { color:var(--blue); }
+.steps h3 { font-size:var(--fs-l); font-weight:600; margin-top:6px; }
+.steps p { font-size:var(--fs-s); color:var(--gray); margin-top:4px; }
+.tag { display:inline-block; margin-top:12px; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:4px 10px; border:1px solid var(--line); color:var(--gray); }
+.on .tag { border-color:var(--blue); color:var(--blue); }
+@media (max-width:980px) { .steps { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+
+.steps-note { margin-top:24px; color:var(--gray); font-size:var(--fs-s); }
+
+/* cronograma */
+.sched { width:100%; border-collapse:collapse; margin-top:clamp(36px, 4vw, 64px); border-top:1px solid var(--ink); font-size:var(--fs-l); }
+.sched th { text-align:left; font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gray); padding:16px 16px 16px 0; border-bottom:1px solid var(--line); }
+.sched td { padding:18px 16px 18px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.sched td:first-child { white-space:nowrap; color:var(--gray); width:1%; }
+.sched td:last-child b { color:var(--blue); font-weight:600; }
+.sched tr.today td { background:var(--paper); }
+.sched tr.today td:first-child { color:var(--blue); font-weight:600; padding-left:12px; }
+.sched tr.last td { font-weight:600; }
+@media (max-width:640px) {
+  .sched thead { display:none; }
+  .sched, .sched tbody, .sched tr, .sched td { display:block; width:100%; }
+  .sched tr { padding:14px 0; border-bottom:1px solid var(--line); }
+  .sched td { border:none; padding:2px 0; }
+  .sched td:empty { display:none; }
+  .sched tr.today { background:var(--paper); padding-inline:12px; }
+  .sched tr.today td { background:none; }
+  .sched tr.today td:first-child { padding-left:0; }
+}
+
+/* elenco */
+.cast { background:var(--paper); }
+.families { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 3vw, 56px); margin-top:clamp(40px, 5vw, 72px); }
+.family h3 { font-size:var(--fs-xl); font-weight:300; letter-spacing:-.005em; }
+.family h3 b { font-weight:600; color:var(--blue); margin-right:10px; }
+.family > p { font-size:var(--fs-s); color:var(--gray); margin-top:6px; max-width:48ch; }
+.family .portrait { margin-top:20px; }
+.family .portrait img, .family .sheets img { aspect-ratio:16/9; object-fit:cover; background:var(--line); }
+.family .sheets { display:grid; gap:10px; margin-top:10px; }
+.family figcaption { font-size:13px; color:var(--gray); margin-top:8px; }
+.family figcaption b { color:var(--ink); font-weight:600; letter-spacing:.12em; margin-right:6px; text-transform:uppercase; }
+.pending { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:var(--white); border:1px dashed var(--soft); color:var(--gray); font-size:var(--fs-s); text-align:center; padding:20px; }
+.also { display:grid; grid-template-columns:65fr 35fr; gap:clamp(20px, 3vw, 56px); margin-top:clamp(48px, 6vw, 96px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid var(--line); align-items:start; }
+.also h3 { font-size:var(--fs-l); font-weight:600; }
+.also p { font-size:var(--fs-s); color:var(--gray); margin-top:6px; }
+@media (max-width:860px) { .families, .also { grid-template-columns:1fr; } }
+
+.chosen { display:grid; grid-template-columns:35fr 65fr; gap:clamp(16px, 2vw, 32px); margin-top:clamp(40px, 5vw, 72px); align-items:start; }
+.chosen .tall img { aspect-ratio:9/16; object-fit:cover; background:var(--line); }
+.chosen .sheets { display:grid; gap:12px; }
+.chosen .sheets img { aspect-ratio:16/9; object-fit:cover; background:var(--line); }
+.chosen .sheets .nat img { aspect-ratio:auto; }
+.chosen figcaption { font-size:13px; color:var(--gray); margin-top:8px; }
+.chosen figcaption b { color:var(--ink); font-weight:600; letter-spacing:.12em; margin-right:6px; text-transform:uppercase; }
+@media (max-width:860px) { .chosen { grid-template-columns:1fr; } }
+
+/* locação */
+.place figure { margin-top:clamp(36px, 4vw, 64px); }
+.place figcaption { margin-top:14px; font-size:var(--fs-s); color:var(--gray); max-width:70ch; }
+.place figcaption b { color:var(--ink); font-weight:600; }
+
+/* decidido */
+.spec { margin-top:clamp(36px, 4vw, 64px); border-top:1px solid var(--ink); }
+.spec div { display:grid; grid-template-columns:minmax(140px, 3fr) 7fr 2fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); }
+.spec dt { color:var(--gray); }
+.spec .d { color:var(--soft); font-size:var(--fs-s); text-align:right; align-self:center; }
+.spec .open dd { color:var(--blue); }
+@media (max-width:560px) { .spec div { grid-template-columns:1fr; gap:2px; } .spec .d { text-align:left; } }
+
+footer { padding:28px var(--gx); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:13px; color:var(--soft); }
+footer a { text-decoration:none; border-bottom:1px solid var(--line); }
+
+.r { opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.r.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { .r { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+
+/* frames */
+.frames { background:var(--night); color:var(--white); }
+.frames .label { color:rgba(255,255,255,.7); }
+.frames .label b { color:#9FCBEE; }
+.frames .h2 em { color:#9FCBEE; }
+.frames .lead { color:rgba(255,255,255,.72); }
+.blk { margin-top:clamp(48px, 6vw, 96px); }
+.blk-h { font-size:var(--fs-l); line-height:1.45; max-width:52ch; color:rgba(255,255,255,.9); }
+.blk-h span { display:block; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#9FCBEE; margin-bottom:6px; }
+.fr-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:clamp(10px, 1.4vw, 20px); margin-top:20px; }
+.fr button { display:block; width:100%; border:0; padding:0; background:#1d2226; cursor:zoom-in; }
+.fr img { aspect-ratio:9/16; object-fit:cover; }
+.fr figcaption { margin-top:10px; font-size:var(--fs-s); line-height:1.35; color:rgba(255,255,255,.85); }
+.fr figcaption b { display:block; font-size:var(--fs-xl); font-weight:300; color:var(--white); line-height:1; margin-bottom:6px; }
+.fr .nt { display:block; margin-top:4px; font-size:13px; color:#9FCBEE; }
+.after { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 4vw, 72px); margin-top:clamp(56px, 7vw, 112px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid rgba(255,255,255,.18); }
+.after p:last-child { font-size:var(--fs-l); margin-top:10px; line-height:1.45; color:rgba(255,255,255,.85); }
+.after b { color:var(--white); }
+@media (max-width:980px) { .fr-grid { grid-template-columns:repeat(3, 1fr); } }
+@media (max-width:560px) { .fr-grid { grid-template-columns:repeat(2, 1fr); } .after { grid-template-columns:1fr; } }
+.lb { position:fixed; inset:0; z-index:50; background:rgba(10,12,14,.94); display:flex; align-items:center; justify-content:center; padding:24px; }
+.lb[hidden] { display:none; }
+.lb img { width:auto; max-width:100%; max-height:92svh; }
+.lb button { position:absolute; top:12px; right:16px; background:none; border:0; color:#fff; font-size:40px; line-height:1; cursor:pointer; }
+.anim { display:grid; grid-template-columns:1fr minmax(260px, 360px); gap:clamp(24px, 4vw, 72px); align-items:center; margin-top:clamp(56px, 7vw, 112px); padding-top:clamp(28px, 3vw, 48px); border-top:1px solid rgba(255,255,255,.18); }
+.anim h3 { font-size:var(--fs-xl); font-weight:300; margin-top:10px; line-height:1.15; }
+.anim-txt p:last-child { font-size:var(--fs-l); color:rgba(255,255,255,.8); margin-top:14px; max-width:44ch; line-height:1.5; }
+.anim video { width:100%; aspect-ratio:9/16; background:#000; display:block; }
+@media (max-width:860px) { .anim { grid-template-columns:1fr; } .anim video { max-width:360px; } }
+.vers { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:clamp(40px, 5vw, 72px); background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.18); }
+.vers button { display:block; text-align:left; font:inherit; color:rgba(255,255,255,.62); background:var(--night); border:0; padding:clamp(16px, 1.8vw, 28px); cursor:pointer; }
+.vers button:hover { color:var(--white); }
+.vers button:focus-visible { outline:2px solid #9FCBEE; outline-offset:-2px; }
+.vers button[aria-selected="true"] { background:#1d2226; color:var(--white); box-shadow:inset 0 2px 0 #9FCBEE; }
+.vers span { display:block; }
+.vers .vn { font-size:var(--fs-xl); font-weight:300; line-height:1.1; }
+.vers .vd { font-size:var(--fs-s); margin-top:6px; }
+.vers .vt { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-top:14px; }
+.vers .vt.now { color:#9FCBEE; }
+.vhead { display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(20px, 3vw, 56px); margin-top:clamp(32px, 4vw, 56px); }
+.vhead p:last-child { font-size:var(--fs-l); line-height:1.45; margin-top:10px; color:rgba(255,255,255,.85); }
+.vhead .wait p:last-child { color:#9FCBEE; }
+.vhead b { font-weight:600; }
+.gone { margin-top:clamp(24px, 3vw, 40px); padding:14px 18px; border:1px dashed rgba(255,255,255,.35); color:rgba(255,255,255,.8); font-size:var(--fs-s); }
+.gone button { font:inherit; color:#9FCBEE; background:none; border:0; border-bottom:1px solid currentColor; padding:0; margin-left:8px; cursor:pointer; }
+.fr { position:relative; }
+.mk { position:absolute; top:10px; left:10px; z-index:1; background:var(--night); pointer-events:none; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:2px 8px; border:1px solid #9FCBEE; color:#9FCBEE; }
+@media (max-width:860px) { .vers, .vhead { grid-template-columns:1fr; } }
+
+
+.chg { margin-top:clamp(36px,4vw,64px); border-top:1px solid var(--ink); }
+.chg li { list-style:none; display:grid; grid-template-columns:minmax(90px,1fr) 7fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); line-height:1.45; }
+.chg li b { color:var(--gray); font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:28px; font-size:var(--fs-s); color:rgba(255,255,255,.8); }
+.legend i { display:inline-block; width:10px; height:10px; margin-right:8px; vertical-align:baseline; }
+.mk.keep { border-color:#fff; color:#fff; }
+.mk.adj { border-color:#F0BE28; color:#F0BE28; }
+.mk.new { border-color:#D70C19; color:#fff; background:#D70C19; }
+.mk.out { border-color:rgba(255,255,255,.5); color:rgba(255,255,255,.7); }
+.fr.out img { opacity:.35; filter:grayscale(1); }
+.ph { aspect-ratio:9/16; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; border:1px dashed rgba(255,255,255,.4); color:rgba(255,255,255,.7); font-size:var(--fs-s); background:#171b1f; }
+.pair { display:grid; gap:6px; aspect-ratio:9/16; grid-template-rows:1fr 1fr; background:#171b1f; }
+.pair img { height:100%; aspect-ratio:auto; object-fit:cover; }
+.money { margin-top:clamp(36px,4vw,64px); border-top:1px solid var(--ink); }
+.money div { display:grid; grid-template-columns:7fr 2fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); font-size:var(--fs-l); line-height:1.45; }
+.money dd { text-align:right; white-space:nowrap; }
+.money dt small { display:block; font-size:var(--fs-s); color:var(--gray); margin-top:4px; }
+.money .free dd { color:var(--gray); }
+.money .free dd s { color:var(--soft); margin-right:10px; }
+.money .tot { border-bottom:2px solid var(--ink); font-weight:600; }
+.money .tot dd { color:var(--blue); }
+.note { margin-top:20px; font-size:var(--fs-s); color:var(--gray); max-width:70ch; }
+@media (max-width:560px) { .chg li { grid-template-columns:1fr; gap:2px; } }
+
+</style>
+</head>
+<body>
+
+<div class="bar" aria-hidden="true"><span>BYD Energia Solar</span><span>Nova etapa</span></div>
+
+<header class="hero">
+  <img src="/byd-filme/producao/img/v3/p12b.webp" alt="BYD Seal preto passando pela rua em fim de tarde" fetchpriority="high">
+  <div class="wrap">
+    <p class="label">BYD Energia Solar Residencial · Filme 30s</p>
+    <h1 class="h1">A estrutura<br><em>nova.</em></h1>
+    <div class="meta"><span>17.12</span><span>Pedidos da conversa de 16.12</span><span>Vertical 9:16</span></div>
+  </div>
+</header>
+
+<main>
+
+<section class="status">
+  <div class="wrap">
+    <div class="grid">
+      <div class="cell now r">
+        <p class="label">Agora</p>
+        <p>O filme reorganizado com os pedidos de 16.12, num animatic para aprovar a estrutura antes de produzir.</p>
+      </div>
+      <div class="cell r">
+        <p class="label">Precisamos de vocês</p>
+        <ol>
+          <li>Aprovar a estrutura e o aditivo</li>
+          <li>Mandar a imagem de referência da estrada e da praia</li>
+          <li>Decidir a frase "painéis solares da BYD"</li>
+          <li>Confirmar o logo BYD no final</li>
+        </ol>
+      </div>
+      <div class="cell r">
+        <p class="label">Em seguida</p>
+        <p>Com a aprovação, os frames novos e os ajustes, versão 4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pedidos">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>01</b> &nbsp;O que mudou</p>
+      <div>
+        <h2 class="h2">Os pedidos de <em>16.12.</em></h2>
+        <p class="lead" style="margin-top:24px">O que entendemos da conversa, plano a plano. Se algo não for isso, é só me dizer.</p>
+      </div>
+    </div>
+    <ul class="chg r">
+      <li><b>01a + 02</b>Letreiro com os preços girando, como no vídeo de referência, e a câmera desce num plano só até o posto bem mais aberto, cheio de carros.</li>
+      <li><b>01b</b>Quem abastece é um frentista, com uniforme neutro.</li>
+      <li><b>03b · 03c · 04</b>No posto não são os nossos personagens. Entram três pessoas desconhecidas, irritadas com o preço.</li>
+      <li><b>04b</b>O marcador da reserva continua.</li>
+      <li><b>05 · 06</b>Saem do filme.</li>
+      <li><b>07 · 10</b>A bateria volta a aparecer na casa.</li>
+      <li><b>09b</b>Novo: close da bateria logo depois do plug.</li>
+      <li><b>13 · 14</b>No lugar do final atual, duas cenas dele: estrada e praia, a partir da imagem que vocês vão mandar.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="frames" id="animatic">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>02</b> &nbsp;Animatic</p>
+      <div>
+        <h2 class="h2">O filme novo, <em>no tempo.</em></h2>
+        <p class="lead" style="margin-top:24px">Os planos que continuam já em movimento. Onde o plano é novo, entra uma cartela dizendo o que vai ali. Locução e trilha ainda provisórias.</p>
+      </div>
+    </div>
+    <div class="anim r">
+      <div class="anim-txt">
+        <p class="label">Como ler</p>
+        <h3>Cada plano traz a sua etiqueta no canto.</h3>
+        <div class="legend"><span><i style="background:#fff"></i>Mantém</span><span><i style="background:#F0BE28"></i>Ajuste</span><span><i style="background:#D70C19"></i>Novo ou refeito</span><span><i style="background:#5a5a5a"></i>A definir</span></div>
+      </div>
+      <video src="/byd-filme/nova-etapa/v/animatic-v4.mp4" poster="/byd-filme/producao/img/v3/p11.webp" controls playsinline preload="metadata"></video>
+    </div>
+<div class="blk"><p class="blk-h"><span>Novos e refeitos</span>O que entra para atender aos pedidos de 16.12.</p><div class="fr-grid"><figure class="fr"><span class="mk new">novo</span><div class="pair"><img src="/byd-filme/nova-etapa/img/ref-letreiro.webp" alt="" loading="lazy"><img src="/byd-filme/nova-etapa/img/ref-fila.webp" alt="" loading="lazy"></div><figcaption><b>01a + 02</b>Letreiro e fila<span class="nt">Um plano só: os números giram e a câmera desce até o posto lotado, com várias filas.</span></figcaption></figure><figure class="fr"><span class="mk new">refazer</span><button type="button" data-full="/byd-filme/producao/img/v3/p01b.webp"><img src="/byd-filme/producao/img/v3/p01b.webp" alt="Frentista" loading="lazy"></button><figcaption><b>01b</b>Frentista<span class="nt">Quem abastece é o frentista, de uniforme neutro.</span></figcaption></figure><figure class="fr"><span class="mk new">refazer</span><button type="button" data-full="/byd-filme/producao/img/v3/p03b.webp"><img src="/byd-filme/producao/img/v3/p03b.webp" alt="Motorista na fila" loading="lazy"></button><figcaption><b>03b</b>Motorista na fila<span class="nt">Outro homem, desconhecido, irritado com o preço.</span></figcaption></figure><figure class="fr"><span class="mk new">refazer</span><button type="button" data-full="/byd-filme/producao/img/v3/p03c.webp"><img src="/byd-filme/producao/img/v3/p03c.webp" alt="Mulher no carro" loading="lazy"></button><figcaption><b>03c</b>Mulher no carro<span class="nt">Outra mulher, desconhecida, desolada.</span></figcaption></figure><figure class="fr"><span class="mk new">refazer</span><button type="button" data-full="/byd-filme/producao/img/v3/p04.webp"><img src="/byd-filme/producao/img/v3/p04.webp" alt="Terceira pessoa" loading="lazy"></button><figcaption><b>04</b>Terceira pessoa<span class="nt">Mais um desconhecido ao volante, no posto.</span></figcaption></figure><figure class="fr"><span class="mk new">novo</span><div class="pair"><img src="/byd-filme/nova-etapa/img/bateria-hvm.webp" alt="" loading="lazy"><img src="/byd-filme/nova-etapa/img/estilo-produto.webp" alt="" loading="lazy"></div><figcaption><b>09b</b>Close da bateria<span class="nt">A Battery Box HVM em close de produto, logo depois do plug.</span></figcaption></figure><figure class="fr"><span class="mk new">novo</span><div class="ph">Aguardando a imagem de referência de vocês</div><figcaption><b>13</b>Estrada<span class="nt">Ele com o Seal na estrada.</span></figcaption></figure><figure class="fr"><span class="mk new">novo</span><div class="ph">Aguardando a imagem de referência de vocês</div><figcaption><b>14</b>Praia<span class="nt">Ele com o Seal na praia.</span></figcaption></figure></div></div><div class="blk"><p class="blk-h"><span>Ajustes</span>A bateria volta a aparecer na casa, como a torre real da linha HVM.</p><div class="fr-grid"><figure class="fr"><span class="mk adj">ajuste</span><button type="button" data-full="/byd-filme/producao/img/v3/p07.webp"><img src="/byd-filme/producao/img/v3/p07.webp" alt="Instalação" loading="lazy"></button><figcaption><b>07</b>Instalação<span class="nt">Bateria na garagem.</span></figcaption></figure><figure class="fr"><span class="mk adj">ajuste</span><button type="button" data-full="/byd-filme/producao/img/v3/p10.webp"><img src="/byd-filme/producao/img/v3/p10.webp" alt="Casa, placas e carro" loading="lazy"></button><figcaption><b>10</b>Casa, placas e carro<span class="nt">Bateria ao lado do inversor.</span></figcaption></figure></div></div><div class="blk"><p class="blk-h"><span>Continuam como estão</span>Aprovados na versão 3 e já em movimento.</p><div class="fr-grid"><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p04b.webp"><img src="/byd-filme/producao/img/v3/p04b.webp" alt="Reserva" loading="lazy"></button><figcaption><b>04b</b>Reserva<span class="nt"></span></figcaption></figure><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p08.webp"><img src="/byd-filme/producao/img/v3/p08.webp" alt="Chega e pluga" loading="lazy"></button><figcaption><b>08</b>Chega e pluga<span class="nt"></span></figcaption></figure><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p09.webp"><img src="/byd-filme/producao/img/v3/p09.webp" alt="Plug" loading="lazy"></button><figcaption><b>09</b>Plug<span class="nt"></span></figcaption></figure><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p11.webp"><img src="/byd-filme/producao/img/v3/p11.webp" alt="Família no sofá" loading="lazy"></button><figcaption><b>11</b>Família no sofá<span class="nt"></span></figcaption></figure><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p12.webp"><img src="/byd-filme/producao/img/v3/p12.webp" alt="Passa pela fila" loading="lazy"></button><figcaption><b>12</b>Passa pela fila<span class="nt"></span></figcaption></figure><figure class="fr"><span class="mk keep">mantém</span><button type="button" data-full="/byd-filme/producao/img/v3/p12b.webp"><img src="/byd-filme/producao/img/v3/p12b.webp" alt="Seal passando" loading="lazy"></button><figcaption><b>12b</b>Seal passando<span class="nt"></span></figcaption></figure></div></div><div class="blk"><p class="blk-h"><span>Saem do filme</span>Pedido de 16.12.</p><div class="fr-grid"><figure class="fr out"><span class="mk out">sai</span><button type="button" data-full="/byd-filme/producao/img/v3/p05.webp"><img src="/byd-filme/producao/img/v3/p05.webp" alt="Ele olha em volta" loading="lazy"></button><figcaption><b>05</b>Ele olha em volta<span class="nt"></span></figcaption></figure><figure class="fr out"><span class="mk out">sai</span><button type="button" data-full="/byd-filme/producao/img/v3/p06.webp"><img src="/byd-filme/producao/img/v3/p06.webp" alt="Outdoor" loading="lazy"></button><figcaption><b>06</b>Outdoor<span class="nt"></span></figcaption></figure></div></div>
+    <div class="after r">
+      <div><p class="label">Em aberto</p><p>Sem o outdoor, a frase <b>"até que uma solução aparece: painéis solares da BYD"</b> fica sem imagem. Podemos criar uma imagem nova para ela ou ajustar o texto.</p></div>
+      <div><p class="label">Assinatura</p><p>Confirmar se o filme fecha com o <b>logo BYD</b> depois da praia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cronograma">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>03</b> &nbsp;Cronograma</p>
+      <div>
+        <h2 class="h2">A nova <em>data.</em></h2>
+        <p class="lead" style="margin-top:24px">As datas contam a partir da aprovação desta etapa e das imagens de referência. Se elas atrasarem, o cronograma anda junto.</p>
+      </div>
+    </div>
+    <table class="sched r">
+      <thead><tr><th>Dia</th><th>Etapa</th><th>Aprovação</th></tr></thead>
+      <tbody>
+        <tr class="today"><td>qui 17.12</td><td>Estrutura nova e animatic</td><td><b>Estrutura e aditivo</b></td></tr>
+        <tr><td>sex 18.12</td><td>Frames novos e ajustes, versão 4</td><td></td></tr>
+        <tr><td>seg 21.12</td><td>Revisão dos frames</td><td><b>Frames, versão 4</b></td></tr>
+        <tr><td>ter 22.12</td><td>Movimento dos planos novos</td><td></td></tr>
+        <tr><td>qua 23.12</td><td>Locução e trilha finais, montagem, letreiros, fluxo de energia e logo. 1º corte</td><td><b>Corte</b></td></tr>
+        <tr class="last"><td>seg 28.12</td><td>Ajustes finais e entrega em 4k</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="orcamento" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>04</b> &nbsp;Orçamento</p>
+      <div>
+        <h2 class="h2">O que muda <em>no valor.</em></h2>
+        <p class="lead" style="margin-top:24px">A proposta aprovada prevê duas rodadas por etapa. Os pedidos novos depois da aprovação dos frames entram como aditivo. Os ajustes ficam por minha conta.</p>
+      </div>
+    </div>
+    <dl class="money r">
+      <div><dt>Filme aprovado<small>30s vertical 9:16, com a criança no elenco</small></dt><dd>R$ 19.800</dd></div>
+      <div class="free"><dt>Ajustes absorvidos<small>Letreiro e fila num plano só, frentista, posto mais aberto, bateria nos planos 07 e 10, close da bateria (09b), saída dos planos 05 e 06</small></dt><dd><s>R$ 1.500</s>sem custo</dd></div>
+      <div><dt>Aditivo<small>Elenco novo no posto (três pessoas, planos 03b, 03c e 04) e duas cenas que não estavam no roteiro (13 estrada e 14 praia)</small></dt><dd>R$ 3.000</dd></div>
+      <div class="tot"><dt>Novo total</dt><dd>R$ 22.800</dd></div>
+    </dl>
+    <p class="note">Pagamento a combinar. Pedidos que mudem a estrutura depois desta aprovação seguem a mesma regra da proposta: diária extra de R$ 1.500.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split r">
+      <p class="label"><b>05</b> &nbsp;Como responder</p>
+      <div>
+        <h2 class="h2">Um <em>"aprovado"</em> basta.</h2>
+        <p class="lead" style="margin-top:24px">No grupo, com "aprovado" para a estrutura e o aditivo, ou com o número do plano e o ajuste. Junto, a imagem da estrada e da praia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><span>Thiago Vitamina · BYD Energia Solar Residencial</span><a href="/byd-filme/producao/">Diário de produção</a></footer>
+
+<div class="lb" hidden><button type="button" aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.r');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  els.forEach(e => io.observe(e));
+})();
+(() => {
+  const lb=document.querySelector('.lb'), im=lb.querySelector('img');
+  document.querySelectorAll('.fr button').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.hidden=false;}));
+  lb.addEventListener('click',()=>{lb.hidden=true;im.src='';});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true;});
+})();
+</script>
+</body>
+</html>
