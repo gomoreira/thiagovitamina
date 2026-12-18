@@ -56,6 +56,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .ilu img{display:block;width:100%;height:100%;object-fit:cover}
 .ilu .prov{position:absolute;left:12px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 10px;color:var(--texto-2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+[data-i="pl.aviso"]:empty{display:none}
 </style>
 </head>
 <body>
@@ -451,7 +452,7 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 </style>
 <section class="s" id="planos" style="padding-top:0" aria-labelledby="h-planos">
   <div class="wrap">
-    <div class="col rv"><p class="rotulo" data-i="pl.rot">Planos</p><h2 id="h-planos" data-i="pl.h">Comece grátis.<br><em>Cresça quando quiser.</em></h2><p class="aviso" data-i="pl.aviso">No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.</p></div>
+    <div class="col rv"><p class="rotulo" data-i="pl.rot">Planos</p><h2 id="h-planos" data-i="pl.h">Comece grátis.<br><em>Cresça quando quiser.</em></h2><p class="aviso" data-i="pl.aviso"></p></div>
     <div class="planos rv" id="planos-l"></div>
     <div class="garantias" id="garantias"></div>
   </div>
@@ -555,7 +556,7 @@ pt:{
 iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Você edita tudo antes de publicar'],['user','O texto continua sendo seu']],
 'como.rot':'Como funciona','como.h':'Seu portfólio no ar<br><em>em três passos.</em>',
 'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas criarem a conta, você ganha um mês extra no seu plano.',
-'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.',
+'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'',
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
 'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
@@ -572,7 +573,7 @@ flut:[['8 obras','na galeria da home'],['2 de 4','passos feitos'],['No ar','ana.
 passos:[['Crie sua conta.','Escolha seu nome de usuário. Ele vira o seu endereço: voce.criaaa.com. No Pro, dá pra usar um domínio seu.'],['Organize suas obras.','Arraste, ordene e agrupe em séries. Imagens, vídeos e textos no mesmo lugar.'],['Compartilhe com o mundo.','Um link limpo, sem anúncio e sem distração. Só o que você criou.']],
 conv:['Seu link de convite fica no painel.','Cada pessoa que se cadastra por ele vale um convite.','A cada 5 convites aceitos, 1 mês grátis.','Não tem limite: quanto mais você indica, mais meses acumula.'],
 planos:[['Free','Criativo','R$0','para sempre',['5 galerias','10 imagens por galeria','voce.criaaa.com','Os layouts disponíveis'],'Começar grátis','https://criaaa.com/criar-conta'],
-['Pro · recomendado','Profissional','R$49,90','por mês · cancele quando quiser',['Galerias e imagens ilimitadas','Vídeos ilimitados','Domínio próprio incluso','Aparência personalizada','voce.criaaa.com'],'Assinar o Pro','https://criaaa.com/criar-conta'],
+['Pro · lançamento','Profissional','R$19,90','por mês nos 6 primeiros meses, depois R$49 · cancele quando quiser',['Galerias e imagens ilimitadas','Vídeos ilimitados','Domínio próprio incluso','Aparência personalizada','voce.criaaa.com'],'Assinar o Pro','https://criaaa.com/criar-conta'],
 ['Premium','Exclusivo','Sob consulta','montagem + acompanhamento',['Diagnóstico e estratégia visual','Criação completa do portfólio','Aparência exclusiva','Domínio e configuração técnica','Curadoria das obras','30 dias de revisões','Suporte direto'],'Pedir orçamento','mailto:ola@criaaa.com']],
 garantias:[['credit-card','Free sem cartão'],['arrow-counter-clockwise','Cancele pelo painel, quando quiser'],['lock-simple','Pagamento seguro pelo Stripe'],['chat-circle','Gente de verdade no suporte']],
 faq:[['O CRIAAA já está aberto?','Já. É só criar sua conta, escolher o endereço do seu site e começar a montar o portfólio. Grátis pra começar.'],
@@ -603,7 +604,7 @@ en:{
 iaLista:[['images','Starts from the images you already uploaded'],['pencil-simple','You edit everything before publishing'],['user','The words are still yours']],
 'como.rot':'How it works','como.h':'Your portfolio live<br><em>in three steps.</em>',
 'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they sign up, you get an extra month on your plan.',
-'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'During early access, every plan comes with 3 free months and everything unlocked, except custom domain.',
+'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'',
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
 'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
