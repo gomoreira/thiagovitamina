@@ -15,9 +15,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://img.mjpro-img.com"><link rel="preconnect" href="https://opdpvilgsmedxipwgwho.supabase.co">
+<link rel="preconnect" href="https://opdpvilgsmedxipwgwho.supabase.co">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="style" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"></noscript>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload')window.scrollTo(0,0)})}</script>
 <style>
 /* v2 · Marca V3.3 (logo 700) + DS v4 + grid. Hero com scroll: a marca vira o logo e as bolinhas dos A abrem o como funciona. */
 :root{color-scheme:light;
@@ -29,7 +30,7 @@
 @media(max-width:1023px){:root{--grid-margem:32px;--grid-gutter:20px;--grid-secao:112px}}
 @media(max-width:599px){:root{--grid-margem:20px;--grid-gutter:16px;--grid-secao:88px}}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--branco);color:var(--grafite);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{overflow-anchor:none;margin:0;background:var(--branco);color:var(--grafite);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
 .wrap{max-width:calc(1312px + 2*var(--grid-margem));margin:0 auto;padding:0 var(--grid-margem)}
 .col{max-width:760px;margin:0 auto;text-align:center;display:grid;justify-items:center;gap:24px}
@@ -523,24 +524,9 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const MJ=id=>`https://img.mjpro-img.com/v1600/collections/${id}.webp`;
 const MS=f=>`https://opdpvilgsmedxipwgwho.supabase.co/storage/v1/render/image/public/gallery-images/ef20494b-e5b5-4370-b416-9e90c2410d4d/home/1794355724157-${f}.webp?width=900&quality=72`;
-/* obras de exemplo usadas na demonstração */
-const ART=[
- MJ('illustrative-3d/character_--ar_34_--seed_3223785677_--sref_6372582411_3440861_ee7a4b3e-4c04-4bb3-a02e-e245cea89e4c_2'),
- MS('6-fb2b70fd-2996-45e9-af2b-5db07684302f'),
- MJ('v82/illustration_botanical_florals_--sref_491565450410_6083444921_68392969-8157-4a9f-841e-36f29e8e1f5a_0'),
- '/cria-redesign/img/vitamina-1-letra.jpg',
- MJ('illustrative-3d/_--ar_34_--seed_557969596_--sref_34408613_1917912972_--profil_d41eaf6a-c58a-4948-bb80-b914f661685d_1'),
- MS('10-47791afb-6165-4ffd-8506-fee56f097935'),
- MJ('v82/illustration_food_--sref_491565450410_6083444921_8177112200_7_195a8547-cd6d-4767-9ed5-df1c8dc19c23_1'),
- MS('4-f0e26966-af19-4125-872e-55cd080f7954'),
- MJ('v81/_--chaos_30_--ar_169_--exp_10_--sref_3126551149_--profile_d4c_53d22a91-3d58-4158-a148-1a8231de297d_3'),
- MS('1-e97438cc-4f71-45d3-908f-9ff2c2597944'),
- MJ('v82-preview/startup_--ar_9151_--sref_3016930748_--profile_s8c6hi2_--hd_--_252bfaf6-dd30-4926-a810-6337be3567c3_3'),
- MS('3-7ceecf01-9dfc-4b06-b8a0-71486a389007'),
- '/cria-redesign/img/vitamina-2-letra.jpg',
- MJ('v82/illustration_Nature_--sref_491565450410_6083444921_8177112200_255fd682-87df-4608-9bd5-032c8ff24591_0')];
+/* obras da demonstração: fotos do mostra.se e quadros do filme da Vitamina, dois sites feitos no CRIAAA */
+const OBRAS=[MS('6-fb2b70fd-2996-45e9-af2b-5db07684302f'),MS('10-47791afb-6165-4ffd-8506-fee56f097935'),'/cria-redesign/img/vitamina-1.jpg',MS('4-f0e26966-af19-4125-872e-55cd080f7954'),MS('1-e97438cc-4f71-45d3-908f-9ff2c2597944'),'/cria-redesign/img/vitamina-2.jpg',MS('3-7ceecf01-9dfc-4b06-b8a0-71486a389007'),MS('2-7a0765c9-3ec1-447d-8425-22a95b984344')];
 const ILU={ /* ilustrações em pintura, Seedream 5.5 (Magnific · CRIAAA — Ilustrações da landing) */
  p1:'/cria-redesign/img/cena1.webp',p2:'/cria-redesign/img/cena2.webp',p3:'/cria-redesign/img/cena4.webp',
  conv:'/cria-redesign/img/cena5.webp',faq:'/cria-redesign/img/cena3.webp'};
@@ -570,7 +556,7 @@ iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Vo
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
 'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
-'ft.cred':'Ilustrações das seções criadas com IA para o CRIAAA. Obras de exemplo na demonstração: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
+'ft.cred':'Ilustrações criadas com IA para o CRIAAA. Obras da demonstração: mostra.se e Vitamina, dois sites feitos no CRIAAA.',
 'prov.tag':'Ilustração provisória',
 ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D','Filme com IA'],
 prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
@@ -618,7 +604,7 @@ iaLista:[['images','Starts from the images you already uploaded'],['pencil-simpl
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
 'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
-'ft.cred':'Section illustrations made with AI for CRIAAA. Sample works in the demo: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
+'ft.cred':'Illustrations made with AI for CRIAAA. Works in the demo: mostra.se and Vitamina, two sites made with CRIAAA.',
 'prov.tag':'Placeholder illustration',
 ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D','AI film'],
 prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],
@@ -720,7 +706,7 @@ const hx=(()=>{
   return {medir:()=>{if(G||root.classList.contains('mov')){limpar();medir()}},quadro};
 })();
 /* ---------- demo ---------- */
-const obrasDemo=[ART[1],ART[0],ART[5],ART[2],ART[3],ART[9],ART[6],ART[11]];
+const obrasDemo=OBRAS;
 $('#ia-fotos').innerHTML=[MS('2-7a0765c9-3ec1-447d-8425-22a95b984344'),MS('7-57cb7a4c-c2f3-4f9b-bdb4-f9e1362ab46b'),MS('9-f7bd554e-4e50-4f64-b4f5-5dabacc7e094')].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
 $('#d-obras').innerHTML=obrasDemo.map(u=>`<div><img src="${u}" alt="" loading="lazy"></div>`).join('');
 const limpa=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-/,'');
