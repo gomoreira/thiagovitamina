@@ -503,8 +503,8 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 <style>
 footer{background:#0E0E0E;color:rgba(250,247,242,.75);font-size:14px;padding-bottom:96px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:36px;flex-wrap:wrap}
-footer .logo{color:var(--amarelo)}footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
-footer .ig{display:inline-flex;align-items:center;gap:6px}footer .ig i{font-size:18px}
+footer .logo{color:var(--amarelo)}footer nav{display:flex;column-gap:22px;row-gap:0;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
+footer .redes{display:flex;gap:8px}footer .redes a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(250,247,242,.22);transition:border-color .15s,color .15s}footer .redes a:hover{border-color:var(--amarelo)}footer .redes i{font-size:20px}
 footer :focus-visible{outline-color:var(--amarelo)}
 footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px solid rgba(250,247,242,.1)}footer .cred a{text-decoration:underline;padding:0}
 .barra-fixa{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 14px 40px rgba(20,20,20,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;visibility:hidden;width:min(620px,calc(100% - 24px))}
@@ -517,7 +517,8 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 <footer>
   <div class="wrap">
     <svg class="logo" role="img" aria-label="CRIAAA"><use href="#marca"/></svg>
-    <nav aria-label="Rodapé"><a href="https://criaaa.com/sobre" data-i="ft.sobre">Sobre</a><a href="#planos" data-i="nav.planos">Planos</a><a href="https://criaaa.com/termos" data-i="ft.termos">Termos</a><a href="https://criaaa.com/privacidade" data-i="ft.priv">Privacidade</a><a href="https://criaaa.com/contato" data-i="ft.contato">Contato</a><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener" class="ig"><i class="ph ph-instagram-logo" aria-hidden="true"></i>@quemcriaaa<span class="sr" data-i="ft.ig"> no Instagram (abre em nova aba)</span></a></nav>
+    <nav aria-label="Rodapé"><a href="https://criaaa.com/sobre" data-i="ft.sobre">Sobre</a><a href="#planos" data-i="nav.planos">Planos</a><a href="https://criaaa.com/termos" data-i="ft.termos">Termos</a><a href="https://criaaa.com/privacidade" data-i="ft.priv">Privacidade</a><a href="https://criaaa.com/contato" data-i="ft.contato">Contato</a></nav>
+    <nav class="redes" aria-label="Redes sociais" data-al="ft.redes"><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="sr" data-i="ft.ig">Instagram do CRIAAA (abre em nova aba)</span></a><a href="https://www.linkedin.com/company/135013910" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i><span class="sr" data-i="ft.li">LinkedIn do CRIAAA (abre em nova aba)</span></a></nav>
     <span data-i="ft.feito">Feito em São Paulo, por quem cria.</span>
     <p class="cred" data-i="ft.cred"></p>
   </div>
@@ -563,7 +564,7 @@ iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Vo
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
 'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
-'ft.cred':'Ilustrações e obras de exemplo criadas com IA para o CRIAAA.','ft.ig':' no Instagram (abre em nova aba)',
+'ft.cred':'Ilustrações e obras de exemplo criadas com IA para o CRIAAA.','ft.ig':'Instagram do CRIAAA (abre em nova aba)','ft.li':'LinkedIn do CRIAAA (abre em nova aba)','ft.redes':'Redes sociais',
 'prov.tag':'Ilustração provisória',
 ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D','Filme com IA'],
 prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
@@ -611,7 +612,7 @@ iaLista:[['images','Starts from the images you already uploaded'],['pencil-simpl
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
 'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
-'ft.cred':'Illustrations and sample works made with AI for CRIAAA.','ft.ig':' on Instagram (opens in a new tab)',
+'ft.cred':'Illustrations and sample works made with AI for CRIAAA.','ft.ig':'CRIAAA on Instagram (opens in a new tab)','ft.li':'CRIAAA on LinkedIn (opens in a new tab)','ft.redes':'Social media',
 'prov.tag':'Placeholder illustration',
 ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D','AI film'],
 prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],

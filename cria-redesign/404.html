@@ -311,8 +311,8 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 </style><style>
 footer{background:#0E0E0E;color:rgba(250,247,242,.75);font-size:14px;padding-bottom:96px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:36px;flex-wrap:wrap}
-footer .logo{color:var(--amarelo)}footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
-footer .ig{display:inline-flex;align-items:center;gap:6px}footer .ig i{font-size:18px}
+footer .logo{color:var(--amarelo)}footer nav{display:flex;column-gap:22px;row-gap:0;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
+footer .redes{display:flex;gap:8px}footer .redes a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(250,247,242,.22);transition:border-color .15s,color .15s}footer .redes a:hover{border-color:var(--amarelo)}footer .redes i{font-size:20px}
 footer :focus-visible{outline-color:var(--amarelo)}
 footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px solid rgba(250,247,242,.1)}footer .cred a{text-decoration:underline;padding:0}
 .barra-fixa{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 14px 40px rgba(20,20,20,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;visibility:hidden;width:min(620px,calc(100% - 24px))}
@@ -397,7 +397,8 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 <footer>
   <div class="wrap">
     <svg class="logo" role="img" aria-label="CRIAAA"><use href="#marca"/></svg>
-    <nav aria-label="Rodapé"><a href="/cria-redesign/sobre">Sobre</a><a href="/cria-redesign#planos">Planos</a><a href="https://criaaa.com/termos">Termos</a><a href="https://criaaa.com/privacidade">Privacidade</a><a href="/cria-redesign/contato">Contato</a><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener" class="ig"><i class="ph ph-instagram-logo" aria-hidden="true"></i>@quemcriaaa<span class="sr"> no Instagram (abre em nova aba)</span></a></nav>
+    <nav aria-label="Rodapé"><a href="/cria-redesign/sobre">Sobre</a><a href="/cria-redesign#planos">Planos</a><a href="https://criaaa.com/termos">Termos</a><a href="https://criaaa.com/privacidade">Privacidade</a><a href="/cria-redesign/contato">Contato</a></nav>
+    <nav class="redes" aria-label="Redes sociais" data-al="ft.redes"><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="sr">Instagram do CRIAAA (abre em nova aba)</span></a><a href="https://www.linkedin.com/company/135013910" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i><span class="sr">LinkedIn do CRIAAA (abre em nova aba)</span></a></nav>
     <span>Feito em São Paulo, por quem cria.</span>
     <p class="cred">Ilustrações e obras de exemplo criadas com IA para o CRIAAA.</p>
   </div>
