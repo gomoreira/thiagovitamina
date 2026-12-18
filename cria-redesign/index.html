@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="CRIAAA · Você já cria. Agora apareça.">
 <meta property="og:description" content="Proposta da nova landing do CRIAAA.">
-<meta property="og:image" content="https://thiagovitamina.com/cria-redesign/img/mostrase-1.jpg">
+<meta property="og:image" content="https://thiagovitamina.com/cria-redesign/img/og.jpg">
 <meta property="og:url" content="https://thiagovitamina.com/cria-redesign">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://opdpvilgsmedxipwgwho.supabase.co">
+
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="style" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"></noscript>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',()=>{const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload')window.scrollTo(0,0)})}</script>
@@ -394,8 +394,8 @@ html:not(.mov) .topo>a:first-child{display:none}html:not(.mov) .topo{justify-con
       <div class="seta-ia" aria-hidden="true"><i class="ph ph-arrow-right"></i><span data-i="ia.seta">IA</span></div>
       <div class="doc" aria-hidden="true">
         <div class="cab-d"><span data-i="ia.doc">Estudo de caso · rascunho</span><span><i class="ph ph-sparkle"></i><span data-i="ia.gerado">Gerado com IA</span></span></div>
-        <h3 data-i="ia.tit">Ateliê de pintura, em retrato</h3>
-        <div class="bl"><b data-i="ia.b1">Contexto</b><p data-i="ia.p1">Uma série feita dentro do ateliê, acompanhando o processo de quem pinta do primeiro traço ao quadro pronto.</p></div>
+        <h3 data-i="ia.tit">Ateliê de cerâmica, do barro à peça</h3>
+        <div class="bl"><b data-i="ia.b1">Contexto</b><p data-i="ia.p1">Uma série feita dentro do ateliê, acompanhando a ceramista do barro no torno à peça pronta.</p></div>
         <div class="bl"><b data-i="ia.b2">Processo</b><div class="linha"></div><div class="linha c"></div></div>
         <div class="bl"><b data-i="ia.b3">Resultado</b><div class="linha"></div><div class="linha c"></div></div>
         <div class="acoes"><span data-i="ia.a1">Revisar</span><span data-i="ia.a2">Reescrever</span></div>
@@ -524,9 +524,8 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const MS=f=>`https://opdpvilgsmedxipwgwho.supabase.co/storage/v1/render/image/public/gallery-images/ef20494b-e5b5-4370-b416-9e90c2410d4d/home/1794355724157-${f}.webp?width=900&quality=72`;
-/* obras da demonstração: fotos do mostra.se e quadros do filme da Vitamina, dois sites feitos no CRIAAA */
-const OBRAS=[MS('6-fb2b70fd-2996-45e9-af2b-5db07684302f'),MS('10-47791afb-6165-4ffd-8506-fee56f097935'),'/cria-redesign/img/vitamina-1.jpg',MS('4-f0e26966-af19-4125-872e-55cd080f7954'),MS('1-e97438cc-4f71-45d3-908f-9ff2c2597944'),'/cria-redesign/img/vitamina-2.jpg',MS('3-7ceecf01-9dfc-4b06-b8a0-71486a389007'),MS('2-7a0765c9-3ec1-447d-8425-22a95b984344')];
+/* obras da demonstração: oito obras de exemplo criadas com IA para o CRIAAA (Magnific · Obras de exemplo), de linguagens diferentes */
+const OBRAS=['retrato','ilustracao','arquitetura','moda','pintura','still','personagem','colagem'].map(n=>`/cria-redesign/img/obras/${n}.webp`);
 const ILU={ /* ilustrações em pintura, Seedream 5.5 (Magnific · CRIAAA — Ilustrações da landing) */
  p1:'/cria-redesign/img/cena1.webp',p2:'/cria-redesign/img/cena2.webp',p3:'/cria-redesign/img/cena4.webp',
  conv:'/cria-redesign/img/cena5.webp',faq:'/cria-redesign/img/cena3.webp'};
@@ -548,7 +547,7 @@ pt:{
 'demo.menu':'<span>Obras</span><span>Séries</span><span>Sobre</span>',
 'painel.h':'Você sobe as obras.<br><em>Eu cuido do resto.</em>','painel.sub':'Endereço, hospedagem, versão pro celular e Google ficam comigo. No painel, eu te mostro o que está no ar, o que ainda é rascunho e qual é o próximo passo.','painel.ex':'Conta de exemplo.','painel.alt':'O painel do CRIAAA: menu lateral, saudação dizendo que o site está quase pronto, próximos passos e cards de cada parte do site',
 'd.noar':'● No ar','d.oi':'Oi, Ana.<br>Seu site está quase pronto.','d.prox':'Próximos passos','d.de':'2 de 4','d.site':'Seu site',
-'hero.ia':'<b>Em breve</b>IA na criação do seu portfólio <span aria-hidden="true">→</span>','ia.rot':'Em breve · IA na criação','ia.h':'Você sobe as imagens.<br><em>A IA escreve o case.</em>','ia.sub':'Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.','ia.seta':'IA','ia.doc':'Estudo de caso · rascunho','ia.gerado':'Gerado com IA','ia.tit':'Ateliê de pintura, em retrato','ia.b1':'Contexto','ia.p1':'Uma série feita dentro do ateliê, acompanhando o processo de quem pinta do primeiro traço ao quadro pronto.','ia.b2':'Processo','ia.b3':'Resultado','ia.a1':'Revisar','ia.a2':'Reescrever','ia.cta':'Criar conta e testar primeiro','ia.alt':'Exemplo: três fotos de um projeto viram um rascunho de estudo de caso, com contexto, processo e resultado.',
+'hero.ia':'<b>Em breve</b>IA na criação do seu portfólio <span aria-hidden="true">→</span>','ia.rot':'Em breve · IA na criação','ia.h':'Você sobe as imagens.<br><em>A IA escreve o case.</em>','ia.sub':'Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.','ia.seta':'IA','ia.doc':'Estudo de caso · rascunho','ia.gerado':'Gerado com IA','ia.tit':'Ateliê de cerâmica, do barro à peça','ia.b1':'Contexto','ia.p1':'Uma série feita dentro do ateliê, acompanhando a ceramista do barro no torno à peça pronta.','ia.b2':'Processo','ia.b3':'Resultado','ia.a1':'Revisar','ia.a2':'Reescrever','ia.cta':'Criar conta e testar primeiro','ia.alt':'Exemplo: três fotos de um projeto viram um rascunho de estudo de caso, com contexto, processo e resultado.',
 iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Você edita tudo antes de publicar'],['user','O texto continua sendo seu']],
 'como.rot':'Como funciona','como.h':'Seu portfólio no ar<br><em>em três passos.</em>',
 'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas criarem a conta, você ganha um mês extra no seu plano.',
@@ -556,7 +555,7 @@ iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Vo
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
 'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
-'ft.cred':'Ilustrações criadas com IA para o CRIAAA. Obras da demonstração: mostra.se e Vitamina, dois sites feitos no CRIAAA.',
+'ft.cred':'Ilustrações e obras de exemplo criadas com IA para o CRIAAA.',
 'prov.tag':'Ilustração provisória',
 ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D','Filme com IA'],
 prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
@@ -596,7 +595,7 @@ en:{
 'demo.menu':'<span>Works</span><span>Series</span><span>About</span>',
 'painel.h':'You upload the work.<br><em>I handle the rest.</em>','painel.sub':'Address, hosting, the mobile version and Google are on me. In the panel, I show you what is live, what is still a draft and what comes next.','painel.ex':'Sample account.','painel.alt':'The CRIAAA panel: side menu, a greeting saying the site is almost ready, next steps and a card for each part of the site',
 'd.noar':'● Live','d.oi':'Hi, Ana.<br>Your site is almost ready.','d.prox':'Next steps','d.de':'2 of 4','d.site':'Your site',
-'hero.ia':'<b>Soon</b>AI to help build your portfolio <span aria-hidden="true">→</span>','ia.rot':'Soon · AI in the making','ia.h':'You upload the images.<br><em>AI writes the case.</em>','ia.sub':'Pick the images from a project and AI drafts the case study: context, process and result. You review it, make it yours and publish.','ia.seta':'AI','ia.doc':'Case study · draft','ia.gerado':'Made with AI','ia.tit':'A painting studio, in portraits','ia.b1':'Context','ia.p1':'A series shot inside the studio, following the painter from the first stroke to the finished canvas.','ia.b2':'Process','ia.b3':'Result','ia.a1':'Review','ia.a2':'Rewrite','ia.cta':'Create an account and try it first','ia.alt':'Example: three photos from a project become a case study draft, with context, process and result.',
+'hero.ia':'<b>Soon</b>AI to help build your portfolio <span aria-hidden="true">→</span>','ia.rot':'Soon · AI in the making','ia.h':'You upload the images.<br><em>AI writes the case.</em>','ia.sub':'Pick the images from a project and AI drafts the case study: context, process and result. You review it, make it yours and publish.','ia.seta':'AI','ia.doc':'Case study · draft','ia.gerado':'Made with AI','ia.tit':'A ceramics studio, from clay to bowl','ia.b1':'Context','ia.p1':'A series shot inside the studio, following the ceramist from clay on the wheel to the finished bowl.','ia.b2':'Process','ia.b3':'Result','ia.a1':'Review','ia.a2':'Rewrite','ia.cta':'Create an account and try it first','ia.alt':'Example: three photos from a project become a case study draft, with context, process and result.',
 iaLista:[['images','Starts from the images you already uploaded'],['pencil-simple','You edit everything before publishing'],['user','The words are still yours']],
 'como.rot':'How it works','como.h':'Your portfolio live<br><em>in three steps.</em>',
 'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they sign up, you get an extra month on your plan.',
@@ -604,7 +603,7 @@ iaLista:[['images','Starts from the images you already uploaded'],['pencil-simpl
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
 'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
-'ft.cred':'Illustrations made with AI for CRIAAA. Works in the demo: mostra.se and Vitamina, two sites made with CRIAAA.',
+'ft.cred':'Illustrations and sample works made with AI for CRIAAA.',
 'prov.tag':'Placeholder illustration',
 ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D','AI film'],
 prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],
@@ -707,7 +706,7 @@ const hx=(()=>{
 })();
 /* ---------- demo ---------- */
 const obrasDemo=OBRAS;
-$('#ia-fotos').innerHTML=[MS('2-7a0765c9-3ec1-447d-8425-22a95b984344'),MS('7-57cb7a4c-c2f3-4f9b-bdb4-f9e1362ab46b'),MS('9-f7bd554e-4e50-4f64-b4f5-5dabacc7e094')].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
+$('#ia-fotos').innerHTML=['ceramica-1','ceramica-2','ceramica-3'].map(n=>`/cria-redesign/img/obras/${n}.webp`).map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
 $('#d-obras').innerHTML=obrasDemo.map(u=>`<div><img src="${u}" alt="" loading="lazy"></div>`).join('');
 const limpa=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-/,'');
 const nomeIn=$('#d-nome');
