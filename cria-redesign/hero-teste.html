@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>CRIAAA · Teste do hero com scroll</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root{--amarelo:#FFC926;--grafite:#141414;--papel:#FAF7F2;--madeira:#E9C39B;--borracha:#F4A9B8;--azul:#0057FF;--texto-2:#3D3A35;--suave:#4F4B45;--eco:#6B665E;--borda:#E8E4DC;--borda-forte:#D3CEC4;
+--ui:'Figtree','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--m:64px;--g:24px}
+@media(max-width:1023px){:root{--m:32px;--g:20px}}@media(max-width:599px){:root{--m:20px;--g:16px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--grafite);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;text-wrap:balance}h1 em,h2 em{font-style:normal;color:var(--eco)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 28px;border-radius:999px;font:600 17px/1 var(--ui);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;background:var(--grafite);color:#fff}
+.btn:hover{background:#000}
+.topo{display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 var(--m);position:relative;z-index:5}
+.logo{display:block;width:118px;height:23px;color:var(--grafite)}
+.topo nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}.topo nav a{text-decoration:none;padding:12px 0}
+.entrar{border:1.5px solid var(--grafite);border-radius:999px;padding:11px 18px!important}
+@media(max-width:899px){.so-desk{display:none}}
+
+/* ---------- modo estático (celular e quem pede menos movimento) ---------- */
+.palco{position:relative}
+.marca-est{display:block;width:100%;height:auto;margin:8px 0 32px}
+.texto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:40px}
+.texto h1{font-size:clamp(40px,5.2vw,76px);line-height:1}
+.texto .lead{font-size:19px;color:var(--texto-2);max-width:520px;margin-top:16px}
+.campo{display:flex;align-items:center;gap:8px;height:64px;padding:4px 4px 4px 22px;border:1.5px solid var(--grafite);border-radius:999px;width:min(440px,100%)}
+.campo input{flex:1;border:0;background:none;font:17px var(--ui);color:var(--grafite);outline:none;height:100%}
+.campo .btn{height:54px}
+.nota{display:flex;gap:16px;margin-top:10px;font-size:14px;color:var(--suave)}.nota i{color:var(--grafite)}
+.passos-t{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:24px 0 28px}
+.passos-t h2{font-size:clamp(30px,3.4vw,48px);line-height:1.05}
+.blocos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding-bottom:64px}
+.bloco{position:relative;border-radius:28px;overflow:hidden;min-height:420px}
+.bloco .a,.bloco .enche{display:none}
+.bloco .fundo{position:absolute;inset:0;background:var(--c)}
+.cartao{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px}
+.cartao .n{font:500 13px/1 var(--mono);letter-spacing:.06em}
+.cartao h3{font-size:clamp(24px,2.1vw,30px);line-height:1.08;margin-top:10px}
+.cartao p{font-size:16px;line-height:1.5;color:#2a2722;margin-top:10px;max-width:30ch}
+/* mini interfaces, sem foto */
+.ui{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 0 rgba(20,20,20,.06),0 18px 40px rgba(20,20,20,.10)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grade span{aspect-ratio:1;border-radius:10px;background:var(--papel);border:1px solid var(--borda)}
+.grade span.up{display:grid;place-items:center;border:1.5px dashed var(--grafite);background:#fff;font-size:22px}
+.grade span.f1{background:#F3E3CF}.grade span.f2{background:#FBE3E8}.grade span.f3{background:#FFF0C2}
+.lista{display:grid;gap:8px}
+.lista div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--papel);font-size:14px;font-weight:600}
+.lista small{font:500 12px var(--mono);color:var(--suave)}
+.lista div.on{background:var(--grafite);color:#fff}.lista div.on small{color:#D9D4CB}
+.nav-b{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--papel);font:500 13px var(--mono)}
+.nav-b i{font-size:15px}
+.pub{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.pub .ok{font-size:13px;font-weight:600;color:#0B6B3A;display:flex;gap:6px;align-items:center}
+.pub b{background:var(--grafite);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
+.prox{padding:120px var(--m);background:var(--papel);text-align:center}
+.prox h2{font-size:clamp(30px,4vw,56px);line-height:1.05}
+.prox p{margin-top:12px;color:var(--suave)}
+.wrap{padding:0 var(--m)}
+@media(max-width:899px){.texto{grid-template-columns:1fr}.blocos{grid-template-columns:1fr}.bloco{min-height:0}.passos-t{flex-direction:column;align-items:start}}
+@media(max-width:479px){.campo{flex-direction:column;height:auto;border:0;padding:0;gap:10px}.campo input{flex:none;width:100%;height:56px;border:1.5px solid var(--grafite);border-radius:999px;padding:0 22px}.campo .btn{width:100%}}
+
+/* ---------- modo com scroll (desktop) ---------- */
+.mov .palco{height:300vh}
+.mov .cena{position:sticky;top:0;height:100vh;overflow:hidden}
+.mov .marca-est{display:none}
+.mov .cri{position:absolute;left:0;top:0;transform-origin:0 0;color:var(--grafite)}
+.mov .cri svg{display:block;width:1360px;height:265px}
+.mov .texto,.mov .passos-t{position:absolute;left:var(--m);right:var(--m);margin:0;padding:0}
+.mov .blocos{position:static;padding:0}
+.mov .bloco{position:absolute;min-height:0;border-radius:0;overflow:hidden}
+.mov .bloco .fundo{display:none}
+.mov .bloco .a{display:block;position:absolute;inset:0;width:100%;height:100%;color:var(--c)}
+.mov .bloco .enche{display:block;position:absolute;left:0;right:0;bottom:0;background:var(--c)}
+.mov .cartao{position:absolute;inset:0;height:auto}
+.mov .topo .logo{opacity:0}
+.cri{display:none}.mov .cri{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="simbolo" viewBox="606.73 0 239.09 264.8"><path fill="currentColor" fill-rule="evenodd" d="M726.315 0C784.539 76.5367 826.163 166.385 845.822 264.181V264.801H758.412V219.811C758.412 202.063 744.024 187.675 726.276 187.675C708.528 187.675 694.14 202.063 694.14 219.811V264.801H606.73V264.175C626.39 166.381 668.013 76.5349 726.235 0H726.315ZM726.276 113.119C714.917 113.119 705.709 122.327 705.709 133.686C705.709 145.045 714.917 154.253 726.276 154.253C737.635 154.253 746.843 145.045 746.843 133.686C746.843 122.327 737.635 113.119 726.276 113.119Z"/></symbol>
+<symbol id="marca" viewBox="0 0 1360 265"><g fill="currentColor">
+<path d="M192.817 100.264H128.544C108.666 100.264 92.5519 116.379 92.5519 136.257C92.5519 156.135 108.666 172.249 128.544 172.249H192.817V264.801H128.544C57.5513 264.801 0 207.25 0 136.257C0 65.2637 57.5513 7.7124 128.544 7.7124H192.817V100.264Z"/>
+<path fill-rule="evenodd" d="M359.924 7.7124C405.36 7.7124 442.193 44.5452 442.193 89.9808C442.193 117.632 428.55 142.095 407.63 157.011L470.472 264.801H369.95L315.993 172.249H313.648V264.801H226.238V7.7124H359.924ZM359.924 64.5293C345.868 64.5293 334.473 75.9242 334.473 89.9808C334.473 104.037 345.868 115.432 359.924 115.432C373.981 115.432 385.376 104.037 385.376 89.9808C385.376 75.9242 373.981 64.5293 359.924 64.5293Z"/>
+<path d="M493.61 7.7124H581.021V264.801H493.61V7.7124Z"/>
+<use href="#simbolo" x="606.73" width="239.09" height="264.8"/><use href="#simbolo" x="863.82" width="239.09" height="264.8"/><use href="#simbolo" x="1120.91" width="239.09" height="264.8"/>
+</g></symbol>
+</defs></svg>
+<div class="palco" id="palco"><div class="cena" id="cena">
+<header class="topo">
+  <a href="#" aria-label="CRIAAA, início"><svg class="logo" id="logo" aria-hidden="true"><use href="#marca"/></svg></a>
+  <nav aria-label="Principal"><a class="so-desk" href="#">Cases</a><a class="so-desk" href="#">Planos</a><a class="so-desk" href="#">Perguntas</a><a class="entrar" href="https://criaaa.com/entrar">Entrar</a></nav>
+</header>
+<main class="wrap" id="conteudo">
+  <svg class="marca-est" viewBox="0 0 1360 265" aria-hidden="true"><g fill="var(--grafite)"><path d="M192.817 100.264H128.544C108.666 100.264 92.5519 116.379 92.5519 136.257C92.5519 156.135 108.666 172.249 128.544 172.249H192.817V264.801H128.544C57.5513 264.801 0 207.25 0 136.257C0 65.2637 57.5513 7.7124 128.544 7.7124H192.817V100.264Z"/><path fill-rule="evenodd" d="M359.924 7.7124C405.36 7.7124 442.193 44.5452 442.193 89.9808C442.193 117.632 428.55 142.095 407.63 157.011L470.472 264.801H369.95L315.993 172.249H313.648V264.801H226.238V7.7124H359.924ZM359.924 64.5293C345.868 64.5293 334.473 75.9242 334.473 89.9808C334.473 104.037 345.868 115.432 359.924 115.432C373.981 115.432 385.376 104.037 385.376 89.9808C385.376 75.9242 373.981 64.5293 359.924 64.5293Z"/><path d="M493.61 7.7124H581.021V264.801H493.61V7.7124Z"/></g>
+    <use href="#simbolo" x="606.73" width="239.09" height="264.8" style="color:var(--amarelo)"/><use href="#simbolo" x="863.82" width="239.09" height="264.8" style="color:var(--borracha)"/><use href="#simbolo" x="1120.91" width="239.09" height="264.8" style="color:var(--madeira)"/></svg>
+  <div class="cri" id="cri" aria-hidden="true"><svg viewBox="0 0 1360 265"><path d="M192.817 100.264H128.544C108.666 100.264 92.5519 116.379 92.5519 136.257C92.5519 156.135 108.666 172.249 128.544 172.249H192.817V264.801H128.544C57.5513 264.801 0 207.25 0 136.257C0 65.2637 57.5513 7.7124 128.544 7.7124H192.817V100.264Z"/><path fill-rule="evenodd" d="M359.924 7.7124C405.36 7.7124 442.193 44.5452 442.193 89.9808C442.193 117.632 428.55 142.095 407.63 157.011L470.472 264.801H369.95L315.993 172.249H313.648V264.801H226.238V7.7124H359.924ZM359.924 64.5293C345.868 64.5293 334.473 75.9242 334.473 89.9808C334.473 104.037 345.868 115.432 359.924 115.432C373.981 115.432 385.376 104.037 385.376 89.9808C385.376 75.9242 373.981 64.5293 359.924 64.5293Z"/><path d="M493.61 7.7124H581.021V264.801H493.61V7.7124Z"/></svg></div>
+
+  <div class="texto" id="texto">
+    <div><h1>Seu trabalho<br><em>no seu endereço.</em></h1>
+    <p class="lead">Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.</p></div>
+    <form action="https://criaaa.com/criar-conta" method="get"><label class="sr" for="em">Seu e-mail</label>
+      <div class="campo"><input id="em" name="email" type="email" placeholder="seu@email.com" autocomplete="email"><button class="btn" type="submit">Criar conta grátis</button></div>
+      <p class="nota"><span><i class="ph ph-check" aria-hidden="true"></i> Grátis pra começar</span><span><i class="ph ph-check" aria-hidden="true"></i> Sem cartão</span></p></form>
+  </div>
+
+  <div class="passos-t" id="passos-t"><h2>Do upload ao endereço,<br><em>em três passos.</em></h2><a class="btn" href="https://criaaa.com/criar-conta">Criar conta grátis</a></div>
+
+  <ol class="blocos" aria-label="Como funciona" style="list-style:none;margin:0;padding-left:0">
+    <li class="bloco" style="--c:var(--amarelo)"><div class="fundo"></div><svg class="a" viewBox="606.73 0 239.09 264.8" preserveAspectRatio="none" aria-hidden="true"><use href="#simbolo" x="606.73" width="239.09" height="264.8"/></svg><div class="enche"></div>
+      <div class="cartao"><div class="ui" aria-hidden="true"><div class="grade"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f2"></span><span class="f3"></span><span class="up"><i class="ph ph-upload-simple"></i></span></div></div>
+      <div><span class="n">01</span><h3>Suba seu trabalho</h3><p>Fotos, ilustrações, pinturas e filmes, direto do computador.</p></div></div></li>
+    <li class="bloco" style="--c:var(--borracha)"><div class="fundo"></div><svg class="a" viewBox="606.73 0 239.09 264.8" preserveAspectRatio="none" aria-hidden="true"><use href="#simbolo" x="606.73" width="239.09" height="264.8"/></svg><div class="enche"></div>
+      <div class="cartao"><div class="ui lista" aria-hidden="true"><div class="on">Retratos <small>12 obras</small></div><div>Ensaios <small>8 obras</small></div><div>Comerciais <small>5 obras</small></div></div>
+      <div><span class="n">02</span><h3>Organize em séries</h3><p>Galerias e séries do seu jeito, com o layout que combina com o trabalho.</p></div></div></li>
+    <li class="bloco" style="--c:var(--madeira)"><div class="fundo"></div><svg class="a" viewBox="606.73 0 239.09 264.8" preserveAspectRatio="none" aria-hidden="true"><use href="#simbolo" x="606.73" width="239.09" height="264.8"/></svg><div class="enche"></div>
+      <div class="cartao"><div class="ui" aria-hidden="true"><div class="nav-b"><i class="ph ph-lock-simple"></i>voce.criaaa.com</div><div class="pub"><span class="ok"><i class="ph ph-check-circle"></i>Pronto</span><b>Publicar</b></div></div>
+      <div><span class="n">03</span><h3>Publique no seu endereço</h3><p>Um link seu, ou o seu próprio domínio, pra mandar pra quem contrata.</p></div></div></li>
+  </ol>
+</main>
+</div></div>
+<section class="prox"><h2>Aqui entra o resto da landing.</h2><p>Teste só do hero. Role de volta pra cima pra ver de novo.</p></section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const caixaA=[[606.73,0,239.09,264.8],[863.82,0,239.09,264.8],[1120.91,0,239.09,264.8]];
+const mq=matchMedia('(min-width:900px) and (min-height:620px) and (prefers-reduced-motion: no-preference)');
+const blocos=$$('.bloco'),cri=$('#cri'),texto=$('#texto'),pt=$('#passos-t'),logo=$('#logo'),palco=$('#palco');
+const cl=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
+let G=null;
+function medir(){
+  const vw=innerWidth,vh=innerHeight,m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||64;
+  const W0=Math.min(vw-2*m,1680,(vh-84-300)*1360/265),s0=W0/1360,x0=(vw-W0)/2,y0=84+Math.max(8,(vh-84-W0*265/1360-300)/2);
+  const tTop=y0+W0*265/1360+44;
+  const g=24,cw=(vw-2*m-2*g)/3,top=84+40+pt.offsetHeight+32,ch=Math.min(vh-top-48,cw*1.25);
+  G={vw,vh,m,s0,x0,y0,tTop,cw,ch,top,g,e:118/1360,lx:m,ly:(84-23)/2};
+}
+function quadro(){
+  if(!G)return;
+  const r=palco.getBoundingClientRect(),p=cl(-r.top/(r.height-G.vh));
+  // texto de abertura sai
+  const ts=seg(p,0,.18);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-40*ease(ts)}px)`;texto.inert=ts>.6;
+  // CRI vai para o logo do topo
+  const c=ease(seg(p,.06,.62));
+  cri.style.transform=`translate(${mix(G.x0,G.lx,c)}px,${mix(G.y0,G.ly,c)}px) scale(${mix(G.s0,G.e,c)})`;
+  const tr=seg(p,.62,.7);cri.style.opacity=1-tr;logo.style.opacity=tr;
+  // título dos passos entra
+  const ht=ease(seg(p,.58,.8));pt.style.top=(84+40)+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${24*(1-ht)}px)`;pt.inert=ht<.5;
+  // os três A viram blocos
+  blocos.forEach((b,i)=>{
+    const [bx,by,bw,bh]=caixaA[i],d=i*.035;
+    const k=ease(seg(p,.04+d,.6+d)),f=ease(seg(p,.28+d,.7+d)),ct=ease(seg(p,.7+d,.88+d));
+    const sx=G.x0+bx*G.s0,sy=G.y0+by*G.s0,sw=bw*G.s0,sh=bh*G.s0;
+    const ex=G.m+i*(G.cw+G.g),ey=G.top;
+    b.style.left=mix(sx,ex,k)+'px';b.style.top=mix(sy,ey,k)+'px';b.style.width=mix(sw,G.cw,k)+'px';b.style.height=mix(sh,G.ch,k)+'px';
+    b.style.borderRadius=(28*f)+'px';
+    b.querySelector('.enche').style.height=(f*100)+'%';
+    const ca=b.querySelector('.cartao');ca.style.opacity=ct;ca.style.transform=`translateY(${16*(1-ct)}px)`;ca.inert=ct<.5;
+  });
+}
+function limpar(){[texto,pt,cri,logo,...blocos,...$$('.cartao,.enche')].forEach(el=>{el.removeAttribute('style');el.inert=false});blocos.forEach((b,i)=>b.style.setProperty('--c',['var(--amarelo)','var(--borracha)','var(--madeira)'][i]))}
+function modo(){
+  if(mq.matches){document.documentElement.classList.add('mov');medir();quadro()}
+  else{document.documentElement.classList.remove('mov');G=null;limpar()}
+}
+addEventListener('scroll',()=>requestAnimationFrame(quadro),{passive:true});
+addEventListener('resize',()=>{if(mq.matches){medir();quadro()}});
+mq.addEventListener('change',modo);
+document.fonts.ready.then(modo);modo();
+</script>
+</body>
+</html>
