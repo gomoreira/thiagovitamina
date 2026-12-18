@@ -137,7 +137,6 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 /* com movimento: a cena fica presa enquanto o scroll conta a história */
 .mov .hx-palco{height:240vh}
 .mov .hx-cena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.mov-m .hx-palco{height:340vh}
 .mov-m .hx-passos-t .rotulo{margin-bottom:8px}
 .mov-c .hx-ptxt h3{font-size:16px!important}.mov-c .hx-ptxt p{font-size:13px!important;line-height:1.4!important}.mov-c .hx-passos-t h2{font-size:26px!important}.mov-c .hx-ptxt small{font-size:11px}
 .mov .hx-marca{position:absolute;left:0;top:0;width:1360px;margin:0;transform-origin:0 0;will-change:transform}
@@ -660,52 +659,51 @@ const hx=(()=>{
     const altT=texto.offsetHeight;
     const W0=cel?C:Math.min(C*.85,(vh-H-altT-90)*1360/265),s0=W0/1360,H0=265*s0;
     const y0=H+Math.max(12,(vh-H-H0-altT-48)/2*(cel?.5:1));
-    const top=H+(cel?12:36)+pt.offsetHeight+(cel?16:32);
-    const E=[];let fundo=0,passo=0,maxT=0;
-    if(cel)$$('.hx-ptxt').forEach(t=>{t.style.width=Math.round(C*.84)+'px';maxT=Math.max(maxT,t.offsetHeight)});
+    const top=H+(cel?28:36)+pt.offsetHeight+(cel?24:32);
+    const E=[];let fundo=0,yM=top;
     $$('.hx-etapa').forEach((li,i)=>{
       const t=li.querySelector('.hx-ptxt');
       if(cel){
-        // celular: cards verticais como no desktop (imagem em cima, texto embaixo), lado a lado;
-        // o fim do scroll desliza a fileira para mostrar o segundo e o terceiro passo
-        const cw=Math.round(C*.84),gc=16,ih=Math.round(Math.min(cw*.75,vh-top-maxT-16-20)),x=cx+i*(cw+gc);
-        E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+16,tw:cw});fundo=Math.max(fundo,top+ih+16+t.offsetHeight);
-        passo=cw+gc;
+        // celular: cards verticais (imagem em cima, texto embaixo), um embaixo do outro.
+        // A animação acontece com a cena presa; depois a página rola normal e os passos 2 e 3 vêm na sequência.
+        t.style.width=C+'px';const ih=Math.round(C*.75),y=yM;
+        E.push({x:cx,y,w:C,h:ih,tx:cx,ty:y+ih+16,tw:C});yM=y+ih+16+t.offsetHeight+40;fundo=yM-40;
       }else{
         const cw=(C-2*g)/3,ih=Math.max(150,Math.min(cw*.75,vh-top-200));t.style.width=cw+'px';
         const x=cx+i*(cw+g);E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+20,tw:cw});fundo=Math.max(fundo,top+ih+20+t.offsetHeight);
       }
     });
-    // no celular, se os três passos não cabem na tela, a página fica sem a animação
-    if(cel&&fundo>vh-8){if(!root.classList.contains('mov-c')){root.classList.add('mov-c');limpar();return medir()}naoCabe=true;modo();return}
-    // a próxima seção sobe para logo depois dos passos
-    palco.style.marginBottom=-Math.max(0,vh-fundo-(cel?56:96))+'px';
-    G={vh,m,cx,cel,passo,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
+    // desktop: a próxima seção sobe para logo depois dos passos.
+    // celular: a cena cresce até caber os três passos e o palco ganha só o trecho da animação
+    let pin=palco.offsetHeight-vh;
+    if(cel){const alt=Math.ceil(fundo+56);pin=Math.round(vh*1.3);cena.style.height=alt+'px';palco.style.height=(alt+pin)+'px'}
+    else palco.style.marginBottom=-Math.max(0,vh-fundo-96)+'px';
+    G={vh,pin,m,cx,cel,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
   }
   function quadro(){
     pedido=false;if(!G)return;
-    const r=palco.getBoundingClientRect(),p=cl(-r.top/(palco.offsetHeight-G.vh));
+    const r=palco.getBoundingClientRect(),p=cl(-r.top/G.pin);
     const ts=seg(p,0,.16);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-36*ease(ts)}px)`;texto.style.visibility=ts>=1?'hidden':'';
     const c=ease(seg(p,.24,.62)),cs=ease(seg(p,.24,.5)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,cs);
     marca.style.transform=`translate(${mx}px,${my}px) scale(${ms})`;
     const tr=seg(p,.62,.68);marca.style.opacity=1-tr;logo.style.opacity=tr;
-    const ht=ease(seg(p,.5,.72));pt.style.top=(H+(root.classList.contains('mov-m')?12:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
+    const ht=ease(seg(p,.5,.72));pt.style.top=(H+(G.cel?28:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
     $$('.hx-etapa').forEach((li,i)=>{
       const e=G.E[i];if(!e)return;
-      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.62+d,.8+d)),sh=G.cel?G.passo*(ease(seg(p,.78,.87))+ease(seg(p,.9,.99))):0;
+      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.62+d,.8+d)),sh=0;
       const hd=2*R*G.s0,hx=G.x0+BOLA[i][0]*G.s0,hy=G.y0+BOLA[i][1]*G.s0;
       const w=mix(hd,e.w,k),h=mix(hd,e.h,k),x=mix(hx-hd/2,e.x,k)-sh,y=mix(hy-hd/2,e.y,k);
-      const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+(e.w<300?14:20)*k)+'px';
+      const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+20*k)+'px';
       j.querySelector('img').style.opacity=io;
-      const t=li.querySelector('.hx-ptxt');t.style.top=e.ty+'px';t.style.left=(e.tx-sh)+'px';const foco=G.cel?Math.max(0,1-Math.abs(e.x-sh-G.cx)/(e.w*.7)):1;t.style.opacity=tx*foco;t.style.transform=`translateY(${14*(1-tx)}px)`;
+      const t=li.querySelector('.hx-ptxt');t.style.top=e.ty+'px';t.style.left=(e.tx-sh)+'px';t.style.opacity=tx;t.style.transform=`translateY(${14*(1-tx)}px)`;
     });
   }
   const pede=()=>{if(!pedido){pedido=true;requestAnimationFrame(quadro)}};
   // teclado: focar algo da cena leva o scroll até o momento em que aquilo está visível
-  const irPara=f=>{const y=palco.getBoundingClientRect().top+scrollY+(palco.offsetHeight-innerHeight)*f;scrollTo({top:y,behavior:'instant'})};
-  como.addEventListener('focusin',()=>{if(G){const r=palco.getBoundingClientRect(),p=-r.top/(palco.offsetHeight-G.vh);if(p<.88)irPara(G.cel?1:.92)}});
+  const irPara=f=>{const y=palco.getBoundingClientRect().top+scrollY+(G?G.pin:palco.offsetHeight-innerHeight)*f;scrollTo({top:y,behavior:'instant'})};
+  como.addEventListener('focusin',()=>{if(G){const r=palco.getBoundingClientRect(),p=-r.top/G.pin;if(p<.88)irPara(G.cel?1:.92)}});
   texto.addEventListener('focusin',()=>{if(G&&palco.getBoundingClientRect().top<-5)irPara(0)});
-  function limpar(){palco.removeAttribute('style');[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>el.removeAttribute('style'))}
+  function limpar(){palco.removeAttribute('style');cena.removeAttribute('style');[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>el.removeAttribute('style'))}
   function modo(){
     const d=mqD.matches,m=mqM.matches&&!naoCabe;root.classList.toggle('mov',d||m);root.classList.toggle('mov-m',m);root.classList.remove('mov-c');
     if(d||m){limpar();medir();quadro()}else{G=null;limpar()}
