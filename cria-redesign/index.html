@@ -129,12 +129,16 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .hx-ptxt small{font:500 13px/1 var(--mono);letter-spacing:.06em;color:var(--suave)}
 .hx-ptxt h3{margin-top:10px}
 .hx-ptxt p{font-size:16px;line-height:1.55;color:var(--texto-2);margin-top:8px;max-width:36ch}
+@media(max-width:359px){.topo nav{gap:8px}.entrar{padding:11px 14px!important}}
+@media(max-width:599px){.hx-texto h1{font-size:clamp(32px,9.4vw,44px)}.hx-texto .lead{font-size:17px;line-height:1.5}.hx-texto .selo-ia{font-size:13px;gap:8px;max-width:100%}.hx-texto .selo-ia b{white-space:nowrap;flex:none}.hx-texto .nota{gap:6px 16px}.hx-passos-t h2{font-size:clamp(28px,8vw,36px)}}
 @media(max-width:899px){.hx-texto{grid-template-columns:minmax(0,1fr)}.hx-lista{grid-template-columns:minmax(0,1fr);gap:40px}.hx-passos-t{flex-direction:column;align-items:start}}
 /* sem movimento (quem pede menos movimento ou tela muito baixa): a marca grande faz o papel do logo */
-html:not(.mov) .topo>a:first-child{display:none}html:not(.mov) .topo{justify-content:flex-end}
+html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 /* com movimento: a cena fica presa enquanto o scroll conta a história */
 .mov .hx-palco{height:240vh}
 .mov .hx-cena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mov-m .hx-passos-t .rotulo{margin-bottom:8px}
+.mov-c .hx-ptxt h3{font-size:16px!important}.mov-c .hx-ptxt p{font-size:13px!important;line-height:1.4!important}.mov-c .hx-passos-t h2{font-size:26px!important}.mov-c .hx-ptxt small{font-size:11px}
 .mov .hx-marca{position:absolute;left:0;top:0;width:1360px;margin:0;transform-origin:0 0;will-change:transform}
 .mov .hx-marca svg{width:1360px;height:265px}
 .mov .hx-texto,.mov .hx-passos-t{position:absolute;margin:0;padding:0}
@@ -641,32 +645,35 @@ let L='pt';
 const hx=(()=>{
   const BOLA=[[726.276,133.686],[983.366,133.686],[1240.456,133.686]],R=20.567,H=84;
   const mqD=matchMedia('(min-width:900px) and (min-height:640px) and (prefers-reduced-motion: no-preference)');
-  const mqM=matchMedia('(max-width:899px) and (min-height:700px) and (prefers-reduced-motion: no-preference)');
+  const mqM=matchMedia('(max-width:899px) and (min-height:540px) and (prefers-reduced-motion: no-preference)');
+  const cena=$('#hx-cena');let naoCabe=false,largura=0;
   const palco=$('#hx-palco'),marca=$('#hx-marca'),texto=$('#hx-texto'),pt=$('#hx-passos-t'),logo=$('#topo .logo'),como=$('#como');
   const cl=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
   const root=document.documentElement;let G=null,pedido=false;
   function medir(){
     if(!root.classList.contains('mov')){G=null;return}
-    const vw=root.clientWidth,vh=innerHeight,cs=getComputedStyle(root),m=parseFloat(cs.getPropertyValue('--grid-margem')),g=parseFloat(cs.getPropertyValue('--grid-gutter'));
+    const vw=root.clientWidth,vh=cena.clientHeight||innerHeight,cs=getComputedStyle(root),m=parseFloat(cs.getPropertyValue('--grid-margem')),g=parseFloat(cs.getPropertyValue('--grid-gutter'));
     const cel=root.classList.contains('mov-m');
     const W=Math.min(vw-2*m,1312),C=cel?vw-2*m:(W-11*g)/12*10+9*g,cx=(vw-C)/2;
     texto.style.left=cx+'px';texto.style.width=C+'px';pt.style.left=cx+'px';pt.style.width=C+'px';
     const altT=texto.offsetHeight;
     const W0=cel?C:Math.min(C*.85,(vh-H-altT-90)*1360/265),s0=W0/1360,H0=265*s0;
     const y0=H+Math.max(12,(vh-H-H0-altT-48)/2*(cel?.5:1));
-    const top=H+(cel?20:36)+pt.offsetHeight+(cel?20:32);
+    const top=H+(cel?12:36)+pt.offsetHeight+(cel?16:32);
     const E=[];let fundo=0,yM=top;
     $$('.hx-etapa').forEach((li,i)=>{
       const t=li.querySelector('.hx-ptxt');
       if(cel){
-        const iw=Math.round(C*.38),gap=16,tw=C-iw-gap;t.style.width=tw+'px';
-        const rh=Math.max(t.offsetHeight,iw*.75),ih=Math.min(iw*.75,rh);
-        const y=yM;yM+=rh+24;E.push({x:cx,y,w:iw,h:ih,tx:cx+iw+gap,ty:y,tw});fundo=Math.max(fundo,y+rh);
+        const iw=Math.round(C*.34),gap=14,tw=C-iw-gap;t.style.width=tw+'px';
+        const rh=Math.max(t.offsetHeight,iw*.75),ih=iw*.75;
+        const y=yM;yM+=rh+(root.classList.contains('mov-c')?10:16);E.push({x:cx,y,w:iw,h:ih,tx:cx+iw+gap,ty:y,tw});fundo=Math.max(fundo,y+rh);
       }else{
         const cw=(C-2*g)/3,ih=Math.max(150,Math.min(cw*.75,vh-top-200));t.style.width=cw+'px';
         const x=cx+i*(cw+g);E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+20,tw:cw});fundo=Math.max(fundo,top+ih+20+t.offsetHeight);
       }
     });
+    // no celular, se os três passos não cabem na tela, a página fica sem a animação
+    if(cel&&fundo>vh-8){if(!root.classList.contains('mov-c')){root.classList.add('mov-c');limpar();return medir()}naoCabe=true;modo();return}
     // a próxima seção sobe para logo depois dos passos
     palco.style.marginBottom=-Math.max(0,vh-fundo-(cel?56:96))+'px';
     G={vh,m,cx,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
@@ -678,7 +685,7 @@ const hx=(()=>{
     const c=ease(seg(p,.24,.62)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,c);
     marca.style.transform=`translate(${mx}px,${my}px) scale(${ms})`;
     const tr=seg(p,.62,.68);marca.style.opacity=1-tr;logo.style.opacity=tr;
-    const ht=ease(seg(p,.5,.72));pt.style.top=(H+(G.E.length&&root.classList.contains('mov-m')?20:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
+    const ht=ease(seg(p,.5,.72));pt.style.top=(H+(root.classList.contains('mov-m')?12:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
     $$('.hx-etapa').forEach((li,i)=>{
       const e=G.E[i];if(!e)return;
       const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.66+d,.86+d));
@@ -696,11 +703,13 @@ const hx=(()=>{
   texto.addEventListener('focusin',()=>{if(G&&palco.getBoundingClientRect().top<-5)irPara(0)});
   function limpar(){palco.removeAttribute('style');[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>el.removeAttribute('style'))}
   function modo(){
-    const d=mqD.matches,m=mqM.matches;root.classList.toggle('mov',d||m);root.classList.toggle('mov-m',m);
+    const d=mqD.matches,m=mqM.matches&&!naoCabe;root.classList.toggle('mov',d||m);root.classList.toggle('mov-m',m);root.classList.remove('mov-c');
     if(d||m){limpar();medir();quadro()}else{G=null;limpar()}
   }
   addEventListener('scroll',pede,{passive:true});
-  addEventListener('resize',()=>{if(G){limpar();medir();quadro()}});
+  // a barra do Safari sobe e desce e muda a altura da janela: só remede quando a largura muda
+  largura=innerWidth;
+  addEventListener('resize',()=>{if(innerWidth===largura)return;largura=innerWidth;naoCabe=false;modo()});
   mqD.addEventListener('change',modo);mqM.addEventListener('change',modo);document.fonts.ready.then(modo);modo();
   return {medir:()=>{if(G||root.classList.contains('mov')){limpar();medir()}},quadro};
 })();
