@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>
-/* v2 · Marca V3.3 (logo 700) + DS v4 + grid. Hero de tela cheia com obras dentro das letras. */
+/* v2 · Marca V3.3 (logo 700) + DS v4 + grid. Hero com scroll: a marca vira o logo e as bolinhas dos A abrem o como funciona. */
 :root{color-scheme:light;
 --amarelo:#FFC926;--grafite:#141414;--papel:#FAF7F2;--madeira:#E9C39B;--borracha:#F4A9B8;--branco:#FFF;--azul:#0057FF;
 --texto-2:#3D3A35;--suave:#4F4B45;--eco:#6B665E;--borda:#E8E4DC;--borda-forte:#D3CEC4;--ok-t:#0B6B3A;
@@ -100,12 +100,48 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .nota{font-size:14px;color:var(--suave);display:flex;gap:16px;flex-wrap:wrap}.nota span{display:inline-flex;align-items:center;gap:6px}.nota i{color:var(--ok-t)}
 .tipo{display:inline-block;white-space:nowrap;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}.tipo.sai{opacity:0;transform:translateY(-.25em)}.tipo.entra{opacity:0;transform:translateY(.25em);transition:none}
 .fonte{display:inline-flex;align-items:center;gap:10px;min-height:32px}.fonte b{font-weight:600;color:var(--grafite)}.fonte a{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--mono);color:var(--grafite);background:var(--papel);border:1px solid var(--borda);border-radius:999px;padding:7px 12px;text-decoration:none}.fonte a:hover{background:var(--amarelo);border-color:var(--amarelo)}.fonte .ex{font:500 13px/1 var(--mono);color:var(--suave);border:1px dashed var(--borda-forte);border-radius:999px;padding:7px 12px}
-.topo .logo{transition:opacity .35s}.marca-grande .topo .logo{opacity:0}.topo a:focus-visible .logo{opacity:1}
+.topo a:focus-visible .logo{opacity:1!important}
 .creditos{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1680px;width:100%;margin:28px auto 0;padding-top:14px;border-top:1px solid var(--borda);font-size:13px;color:var(--suave)}
 .creditos button{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:1px solid var(--borda-forte);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px var(--ui);cursor:pointer;color:var(--texto-2)}
 @media(max-width:899px){.pe{grid-template-columns:minmax(0,1fr);gap:24px}.claim{justify-self:stretch;max-width:none}}
 @media(max-width:479px){.fonte>b{display:none}.campo{flex-direction:column;height:auto;border:0;padding:0;gap:10px;background:none}.campo input{flex:none;width:100%;height:56px;border:1.5px solid var(--grafite);border-radius:999px;padding:0 22px;background:#fff}.campo .btn{width:100%;height:54px}}
 </style>
+
+
+<style>
+/* HERO com scroll: a marca preta vira o logo do topo e as bolinhas dos A abrem as janelas do "como funciona" */
+.hero{min-height:0;display:block;padding:0;position:static}
+.hx-cena{--c:1180px}
+.hx-cena .hero,.hx-como{max-width:calc(var(--c) + 2*var(--grid-margem));margin:0 auto;padding:0 var(--grid-margem)}
+.hx-marca{color:var(--grafite);margin:8px 0 36px}.hx-marca svg{display:block;width:100%;height:auto}
+.hx-texto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:56px}
+.hx-texto h1{font-size:clamp(40px,5vw,72px);line-height:1}
+.hx-texto .lead{margin-top:16px;max-width:520px}
+.hx-passos-t{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:16px 0 36px}
+.hx-passos-t .rotulo{margin-bottom:14px}
+.hx-passos-t h2{font-size:clamp(30px,3.4vw,48px);line-height:1.05}
+.hx-lista{list-style:none;margin:0;padding:0 0 var(--grid-secao);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.hx-janela{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--papel)}
+.hx-janela img{display:block;width:100%;height:100%;object-fit:cover}
+.hx-ptxt{padding-top:20px}
+.hx-ptxt small{font:500 13px/1 var(--mono);letter-spacing:.06em;color:var(--suave)}
+.hx-ptxt h3{font-size:24px;line-height:1.15;margin-top:10px}
+.hx-ptxt p{font-size:16px;line-height:1.55;color:var(--texto-2);margin-top:8px;max-width:36ch}
+@media(max-width:899px){.hx-texto{grid-template-columns:minmax(0,1fr)}.hx-lista{grid-template-columns:minmax(0,1fr);gap:40px}.hx-passos-t{flex-direction:column;align-items:start}}
+/* desktop com movimento: a cena fica presa enquanto o scroll conta a história */
+.mov .hx-palco{height:280vh}
+.mov .hx-cena{position:sticky;top:0;height:100vh;overflow:hidden}
+.mov .hx-marca{position:absolute;left:0;top:0;width:1360px;margin:0;transform-origin:0 0}
+.mov .hx-marca svg{width:1360px;height:265px}
+.mov .hx-texto,.mov .hx-passos-t{position:absolute;margin:0;padding:0}
+.mov .hx-lista{padding:0}
+.mov .hx-etapa{position:absolute;left:0;top:0}
+.mov .hx-janela{position:absolute;left:0;top:0;aspect-ratio:auto;background:#fff;z-index:2}
+.mov .hx-ptxt{position:absolute;padding:0}
+.mov .topo .logo{opacity:0}
+</style>
+<main id="conteudo">
+<div class="hx-palco" id="hx-palco"><div class="hx-cena" id="hx-cena">
 <header class="topo" id="topo">
     <a href="#topo" aria-label="CRIAAA, início"><svg class="logo" aria-hidden="true"><use href="#marca"/></svg></a>
     <nav aria-label="Principal">
@@ -117,22 +153,12 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
       <a class="entrar" href="https://criaaa.com/entrar" data-i="nav.entrar">Entrar</a>
     </nav>
 </header>
-
-<main id="conteudo">
 <section class="hero" aria-labelledby="h-hero">
-
-  <div class="palavra">
-    <svg id="palavra" viewBox="-8 -8 1376 281" role="img" aria-labelledby="palavra-t">
-      <title id="palavra-t" data-i="hero.alt">CRIAAA, escrito com fotos, filmes, ilustrações e pinturas dentro de cada letra</title>
-      <defs id="clips"></defs>
-      <g id="letras"></g>
-    </svg>
-  </div>
-
-  <div class="pe">
+  <div class="hx-marca" id="hx-marca" aria-hidden="true"><svg viewBox="0 0 1360 265"><use href="#marca"/></svg></div>
+  <div class="hx-texto" id="hx-texto">
     <div>
       <a class="selo-ia" href="#ia" data-i="hero.ia"><b>Em breve</b>IA na criação do seu portfólio →</a>
-      <h1 id="h-hero"><span class="sr" data-i="hero.h.sr">Seu trabalho no seu endereço.</span><span aria-hidden="true" id="h1v"></span></h1>
+      <h1 id="h-hero" data-i="hero.h">Seu trabalho<br><em>no seu endereço.</em></h1>
       <p class="lead" data-i="hero.sub">Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.</p>
     </div>
     <form class="claim" action="https://criaaa.com/criar-conta" method="get">
@@ -141,11 +167,12 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
       <p class="nota" data-i="form.nota"></p>
     </form>
   </div>
-  <div class="creditos">
-    <span class="fonte" id="fonte" aria-live="off"></span>
-    <button type="button" id="pausa" aria-pressed="false"><i class="ph ph-pause" aria-hidden="true"></i><span data-i="hero.pausa">Pausar animações</span></button>
-  </div>
 </section>
+<section class="hx-como" id="como" aria-labelledby="h-como">
+  <div class="hx-passos-t" id="hx-passos-t"><div><p class="rotulo" data-i="como.rot">Como funciona</p><h2 id="h-como" data-i="como.h">Seu portfólio no ar<br><em>em três passos.</em></h2></div><a class="btn pri" href="https://criaaa.com/criar-conta" data-i="form.cta">Criar conta grátis</a></div>
+  <ol class="hx-lista" id="passos"></ol>
+</section>
+</div></div>
 <style>
 .ticker{border-block:1px solid var(--borda);overflow:hidden;padding:18px 0}
 .ticker .trilho{display:flex;width:max-content;animation:rola 60s linear infinite}
@@ -369,20 +396,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
   </div>
 </section>
 
-<style>
-.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);max-width:1312px;margin:64px auto 0;text-align:left}
-.passos article{display:grid;gap:12px;align-content:start}
-.passos .ilu{aspect-ratio:16/10;margin-bottom:8px;background:#F1EFEA}
-.passos small{font:500 14px/1 var(--mono);color:var(--suave)}
-.passos p{color:var(--texto-2)}
-@media(max-width:899px){.passos{grid-template-columns:minmax(0,1fr);gap:40px}.passos .ilu{aspect-ratio:4/3}}
-</style>
-<section class="s" id="como" aria-labelledby="h-como">
-  <div class="wrap">
-    <div class="col rv"><p class="rotulo" data-i="como.rot">Como funciona</p><h2 id="h-como" data-i="como.h">Do zero ao ar<br><em>em três passos.</em></h2></div>
-    <div class="passos rv" id="passos"></div>
-  </div>
-</section>
+
 
 <style>
 .convite{background:var(--amarelo);border-radius:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1312px;margin:0 auto;overflow:hidden}
@@ -502,7 +516,7 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const MJ=id=>`https://img.mjpro-img.com/v1600/collections/${id}.webp`;
 const MS=f=>`https://opdpvilgsmedxipwgwho.supabase.co/storage/v1/render/image/public/gallery-images/ef20494b-e5b5-4370-b416-9e90c2410d4d/home/1794355724157-${f}.webp?width=900&quality=72`;
-/* obras das letras: alterna foto (mostra.se), filme (Vitamina), pintura e ilustração */
+/* obras de exemplo usadas na demonstração */
 const ART=[
  MJ('illustrative-3d/character_--ar_34_--seed_3223785677_--sref_6372582411_3440861_ee7a4b3e-4c04-4bb3-a02e-e245cea89e4c_2'),
  MS('6-fb2b70fd-2996-45e9-af2b-5db07684302f'),
@@ -527,7 +541,7 @@ pt:{
 'nav.cases':'Cases','nav.demo':'Experimente','nav.planos':'Planos','nav.faq':'Perguntas','nav.entrar':'Entrar',
 'hero.alt':'CRIAAA, escrito com fotos, filmes, ilustrações e pinturas dentro de cada letra',
 'hero.sub':'Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.',
-'hero.h.sr':'Seu trabalho no seu endereço.','hero.h.a':'Seu trabalho de','hero.h.b':'','hero.h.em':'no seu endereço.','hero.agora':'Agora nas letras:','hero.prov':'exemplo provisório',tipos:['fotografia','filme','pintura','ilustração'],'hero.pausa':'Pausar animações','hero.tocar':'Retomar animações','novaaba':'(abre em nova aba)','prov.lista':'Lugares que não foram feitos pro seu portfólio',
+'hero.h':'Seu trabalho<br><em>no seu endereço.</em>','hero.h.a':'Seu trabalho de','hero.h.b':'','hero.h.em':'no seu endereço.','hero.agora':'Agora nas letras:','hero.prov':'exemplo provisório',tipos:['fotografia','filme','pintura','ilustração'],'hero.pausa':'Pausar animações','hero.tocar':'Retomar animações','novaaba':'(abre em nova aba)','prov.lista':'Lugares que não foram feitos pro seu portfólio',
 'form.label':'Seu e-mail','form.ph':'seu@email.com','form.cta':'Criar conta grátis','form.cta2':'Criar conta',
 'form.nota':'<span><i class="ph ph-check" aria-hidden="true"></i>Grátis pra começar</span><span><i class="ph ph-check" aria-hidden="true"></i>Sem cartão</span><span><i class="ph ph-check" aria-hidden="true"></i>No ar em minutos</span>',
 'cases.rot':'Feito no CRIAAA','cases.h':'Gente de verdade,<br><em>no ar de verdade.</em>',
@@ -541,13 +555,13 @@ pt:{
 'd.noar':'● No ar','d.oi':'Oi, Ana.<br>Seu site está quase pronto.','d.prox':'Próximos passos','d.de':'2 de 4','d.site':'Seu site',
 'hero.ia':'<b>Em breve</b>IA na criação do seu portfólio <span aria-hidden="true">→</span>','ia.rot':'Em breve · IA na criação','ia.h':'Você sobe as imagens.<br><em>A IA escreve o case.</em>','ia.sub':'Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.','ia.seta':'IA','ia.doc':'Estudo de caso · rascunho','ia.gerado':'Gerado com IA','ia.tit':'Ateliê de pintura, em retrato','ia.b1':'Contexto','ia.p1':'Uma série feita dentro do ateliê, acompanhando o processo de quem pinta do primeiro traço ao quadro pronto.','ia.b2':'Processo','ia.b3':'Resultado','ia.a1':'Revisar','ia.a2':'Reescrever','ia.cta':'Criar conta e testar primeiro','ia.alt':'Exemplo: três fotos de um projeto viram um rascunho de estudo de caso, com contexto, processo e resultado.',
 iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Você edita tudo antes de publicar'],['user','O texto continua sendo seu']],
-'como.rot':'Como funciona','como.h':'Do zero ao ar<br><em>em três passos.</em>',
+'como.rot':'Como funciona','como.h':'Seu portfólio no ar<br><em>em três passos.</em>',
 'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas criarem a conta, você ganha um mês extra no seu plano.',
 'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'No acesso antecipado, todos os planos vêm com 3 meses grátis e tudo liberado, menos domínio próprio.',
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
 'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
-'ft.cred':'Ilustrações das seções criadas com IA para o CRIAAA. Pinturas provisórias nas letras: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
+'ft.cred':'Ilustrações das seções criadas com IA para o CRIAAA. Obras de exemplo na demonstração: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
 'prov.tag':'Ilustração provisória',
 ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D','Filme com IA'],
 prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
@@ -575,7 +589,7 @@ en:{
 'nav.cases':'Cases','nav.demo':'Try it','nav.planos':'Pricing','nav.faq':'FAQ','nav.entrar':'Log in',
 'hero.alt':'CRIAAA, written with photos, films, illustrations and paintings inside each letter',
 'hero.sub':'Your portfolio with galleries, series and your own domain. You build it yourself, no code.',
-'hero.h.sr':'Your work at your own address.','hero.h.a':'Your','hero.h.b':' work','hero.h.em':'at your own address.','hero.agora':'Now in the letters:','hero.prov':'placeholder sample',tipos:['photography','film','painting','illustration'],'hero.pausa':'Pause animations','hero.tocar':'Resume animations','novaaba':'(opens in a new tab)','prov.lista':'Places that weren’t made for your portfolio',
+'hero.h':'Your work<br><em>at your own address.</em>','hero.h.a':'Your','hero.h.b':' work','hero.h.em':'at your own address.','hero.agora':'Now in the letters:','hero.prov':'placeholder sample',tipos:['photography','film','painting','illustration'],'hero.pausa':'Pause animations','hero.tocar':'Resume animations','novaaba':'(opens in a new tab)','prov.lista':'Places that weren’t made for your portfolio',
 'form.label':'Your email','form.ph':'you@email.com','form.cta':'Create free account','form.cta2':'Create account',
 'form.nota':'<span><i class="ph ph-check" aria-hidden="true"></i>Free to start</span><span><i class="ph ph-check" aria-hidden="true"></i>No card</span><span><i class="ph ph-check" aria-hidden="true"></i>Live in minutes</span>',
 'cases.rot':'Made with CRIAAA','cases.h':'Real people.<br><em>Real sites.</em>',
@@ -589,13 +603,13 @@ en:{
 'd.noar':'● Live','d.oi':'Hi, Ana.<br>Your site is almost ready.','d.prox':'Next steps','d.de':'2 of 4','d.site':'Your site',
 'hero.ia':'<b>Soon</b>AI to help build your portfolio <span aria-hidden="true">→</span>','ia.rot':'Soon · AI in the making','ia.h':'You upload the images.<br><em>AI writes the case.</em>','ia.sub':'Pick the images from a project and AI drafts the case study: context, process and result. You review it, make it yours and publish.','ia.seta':'AI','ia.doc':'Case study · draft','ia.gerado':'Made with AI','ia.tit':'A painting studio, in portraits','ia.b1':'Context','ia.p1':'A series shot inside the studio, following the painter from the first stroke to the finished canvas.','ia.b2':'Process','ia.b3':'Result','ia.a1':'Review','ia.a2':'Rewrite','ia.cta':'Create an account and try it first','ia.alt':'Example: three photos from a project become a case study draft, with context, process and result.',
 iaLista:[['images','Starts from the images you already uploaded'],['pencil-simple','You edit everything before publishing'],['user','The words are still yours']],
-'como.rot':'How it works','como.h':'From zero to live<br><em>in three steps.</em>',
+'como.rot':'How it works','como.h':'Your portfolio live<br><em>in three steps.</em>',
 'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they sign up, you get an extra month on your plan.',
 'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'During early access, every plan comes with 3 free months and everything unlocked, except custom domain.',
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
 'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
-'ft.cred':'Section illustrations made with AI for CRIAAA. Placeholder paintings in the letters: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
+'ft.cred':'Section illustrations made with AI for CRIAAA. Sample works in the demo: <a href="https://mjpro.ai">MJ Pro by ciguleva</a>.',
 'prov.tag':'Placeholder illustration',
 ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D','AI film'],
 prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],
@@ -621,53 +635,48 @@ faq:[['Is CRIAAA open yet?','Yes. Create your account, pick your site address an
 }};
 
 /* ---------- hero: uma obra dentro de cada letra ---------- */
-const NS='http://www.w3.org/2000/svg';
-const mp=$$('#marca > g > path');
-const A_D=$('#simbolo path').getAttribute('d');
-const LETRAS=[{d:mp[0].getAttribute('d')},{d:mp[1].getAttribute('d')},{d:mp[2].getAttribute('d')},{a:0},{a:257.09},{a:514.18}];
-const caixa=[[0,7.7,192.8,257.1],[226.2,7.7,244.3,257.1],[493.6,7.7,87.4,257.1],[606.7,0,239.1,264.8],[863.8,0,239.1,264.8],[1120.9,0,239.1,264.8]];
-const fundo=['#FFC926','#F4A9B8','#E9C39B','#141414','#FFC926','#F4A9B8'];
-const set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);return e};
-const letras=[];let k=0;
-LETRAS.forEach((Lt,i)=>{
-  const cp=set(document.createElementNS(NS,'clipPath'),{id:'cl'+i});
-  const p=set(document.createElementNS(NS,'path'),{d:Lt.a!=null?A_D:Lt.d,'clip-rule':'evenodd'});
-  if(Lt.a!=null)p.setAttribute('transform',`translate(${Lt.a} 0)`);
-  cp.appendChild(p);$('#clips').appendChild(cp);
-  const g=set(document.createElementNS(NS,'g'),{'clip-path':`url(#cl${i})`,class:'letra'});
-  const [x,y,w,h]=caixa[i];
-  g.appendChild(set(document.createElementNS(NS,'rect'),{x,y,width:w,height:h,fill:fundo[i]}));
-  const im=[0,1].map(n=>{const e=set(document.createElementNS(NS,'image'),{x,y,width:w,height:h,preserveAspectRatio:'xMidYMid slice'});e.style.opacity=n?0:1;g.appendChild(e);return e});
-  im[0].setAttribute('href',ART[[1,5,7,9,11,1][i]]);im[0].setAttribute('preserveAspectRatio',['xMidYMid','xMinYMid','xMaxYMid','xMidYMin','xMidYMax','xMinYMin'][i]+' slice');
-  const fora=document.createElementNS(NS,'g');fora.appendChild(g);$('#letras').appendChild(fora);letras.push({im,on:0,fora,a:Lt.a!=null});
-});
-/* no celular a marca quebra em duas linhas (CRI / AAA) pra ficar enorme */
-const mq=matchMedia('(max-width:599px)');
-function quebra(){const m=mq.matches;$('#palavra').setAttribute('viewBox',m?'-8 -8 776 566':'-8 -8 1376 281');letras.forEach(l=>l.fora.setAttribute('transform',m?(l.a?'translate(-603.2 286)':'translate(89.5 0)'):''))}
-quebra();mq.addEventListener('change',quebra);
-const cache=new Set();const pre=u=>cache.has(u)?Promise.resolve():new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{cache.add(u);r()};i.src=u});
-let qual=0,pausado=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,L='pt';
-/* ondas por tipo de obra: as 6 letras trocam juntas e a palavra do título acompanha */
-const AL=['xMidYMid','xMinYMid','xMaxYMid','xMidYMin','xMidYMax','xMinYMin'];
-const ONDAS=[
- {obras:[1,5,7,9,11,1],site:'mostra.se',url:'https://mostra.se'},
- {obras:[3,12,3,12,3,12],al:['xMidYMin','xMinYMin','xMaxYMin','xMidYMin','xMinYMin','xMaxYMin'],site:'vitamina.criaaa.com',url:'https://vitamina.criaaa.com'},
- {obras:[0,4,0,4,0,4]},
- {obras:[2,6,8,13,10,2]}];
-let onda=0;
-function titulo(anim){const t=T[L],w=t.tipos[onda];const v=$('#h1v');
-  const html=`${t['hero.h.a']}<br><span class="tipo" id="tipo">${w}${t['hero.h.b']}</span><br><em>${t['hero.h.em']}</em>`;
-  const o=ONDAS[onda];$('#fonte').innerHTML=`<b>${t['hero.agora']}</b> ${w} `+(o.site?`<a href="${o.url}" target="_blank" rel="noopener">${o.site} <span aria-hidden="true">↗</span><span class="sr">${t.novaaba}</span></a>`:`<span class="ex">${t['hero.prov']}</span>`);
-  if(!anim||!$('#tipo')){v.innerHTML=html;return}
-  const tp=$('#tipo');tp.classList.add('sai');setTimeout(()=>{v.innerHTML=html;const n=$('#tipo');n.classList.add('entra');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('entra')))},280)}
-async function troca(){onda=(onda+1)%ONDAS.length;const o=ONDAS[onda];await Promise.all(o.obras.map(i=>pre(ART[i])));titulo(true);
-  letras.forEach((Lt,i)=>setTimeout(()=>{const prox=Lt.im[1-Lt.on];prox.setAttribute('href',ART[o.obras[i]]);prox.setAttribute('preserveAspectRatio',(o.al||AL)[i]+' slice');prox.style.opacity=1;Lt.im[Lt.on].style.opacity=0;Lt.on=1-Lt.on},i*90))}
-const play=()=>{clearInterval(timer);if(!pausado&&!document.hidden)timer=setInterval(troca,3200)};
-const btnP=$('#pausa');
-function marcaPausa(){btnP.setAttribute('aria-pressed',pausado);btnP.querySelector('i').className='ph '+(pausado?'ph-play':'ph-pause');btnP.querySelector('span').textContent=T[L][pausado?'hero.tocar':'hero.pausa'];document.body.classList.toggle('parado',pausado)}
-btnP.addEventListener('click',()=>{pausado=!pausado;marcaPausa();play()});
-document.addEventListener('visibilitychange',play);
+let L='pt';
 
+/* ---------- hero com scroll ---------- */
+const hx=(()=>{
+  const BOLA=[[726.276,133.686],[983.366,133.686],[1240.456,133.686]],R=20.567;
+  const mq=matchMedia('(min-width:900px) and (min-height:640px) and (prefers-reduced-motion: no-preference)');
+  const palco=$('#hx-palco'),marca=$('#hx-marca'),texto=$('#hx-texto'),pt=$('#hx-passos-t'),logo=$('#topo .logo');
+  const cl=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
+  let G=null;
+  function medir(){
+    if(!document.documentElement.classList.contains('mov')){G=null;return}
+    const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement),m=parseFloat(cs.getPropertyValue('--grid-margem'))||64,g=32;
+    const C=Math.min(vw-2*m,1180),cx=(vw-C)/2;
+    const W0=Math.min(C*.85,(vh-84-330)*1360/265),s0=W0/1360,H0=265*s0,y0=84+Math.max(12,(vh-84-H0-330)/2);
+    texto.style.left=cx+'px';texto.style.width=C+'px';pt.style.left=cx+'px';pt.style.width=C+'px';
+    const top=84+36+pt.offsetHeight+36,cw=(C-2*g)/3,ih=Math.max(160,Math.min(cw*.75,vh-top-190));
+    G={vh,m,cx,x0:cx,y0,s0,tTop:y0+H0+48,top,cw,ih,g,e:118/1360,ly:(84-23)/2};
+  }
+  function quadro(){
+    if(!G)return;
+    const r=palco.getBoundingClientRect(),p=cl(-r.top/(r.height-G.vh));
+    const ts=seg(p,0,.16);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-36*ease(ts)}px)`;texto.inert=ts>.6;
+    const c=ease(seg(p,.24,.62)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,c);
+    marca.style.transform=`translate(${mx}px,${my}px) scale(${ms})`;
+    const tr=seg(p,.62,.68);marca.style.opacity=1-tr;logo.style.opacity=tr;
+    const ht=ease(seg(p,.5,.72));pt.style.top=(84+36)+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;pt.inert=ht<.5;
+    $$('.hx-etapa').forEach((li,i)=>{
+      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.66+d,.84+d));
+      const hd=2*R*G.s0,hx=G.x0+BOLA[i][0]*G.s0,hy=G.y0+BOLA[i][1]*G.s0,ex=G.cx+i*(G.cw+G.g),ey=G.top;
+      const w=mix(hd,G.cw,k),h=mix(hd,G.ih,k),x=mix(hx-hd/2,ex,k),y=mix(hy-hd/2,ey,k);
+      const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+20*k)+'px';
+      j.querySelector('img').style.opacity=io;
+      const t=li.querySelector('.hx-ptxt');t.style.top=(ey+G.ih+20)+'px';t.style.left=ex+'px';t.style.width=G.cw+'px';t.style.opacity=tx;t.style.transform=`translateY(${14*(1-tx)}px)`;t.inert=tx<.5;
+    });
+  }
+  function limpar(){[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>{el.removeAttribute('style');el.inert=false})}
+  function modo(){if(mq.matches){document.documentElement.classList.add('mov');medir();quadro()}else{document.documentElement.classList.remove('mov');G=null;limpar()}}
+  addEventListener('scroll',()=>requestAnimationFrame(quadro),{passive:true});
+  addEventListener('resize',()=>{medir();quadro()});
+  mq.addEventListener('change',modo);document.fonts.ready.then(modo);modo();
+  return {medir,quadro};
+})();
 /* ---------- demo ---------- */
 const obrasDemo=[ART[1],ART[0],ART[5],ART[2],ART[3],ART[9],ART[6],ART[11]];
 $('#ia-fotos').innerHTML=[MS('2-7a0765c9-3ec1-447d-8425-22a95b984344'),MS('7-57cb7a4c-c2f3-4f9b-bdb4-f9e1362ab46b'),MS('9-f7bd554e-4e50-4f64-b4f5-5dabacc7e094')].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');
@@ -699,17 +708,16 @@ function render(l){
   $('#d-passos').innerHTML=t.passosD.map(([a,d,b],k)=>`<div class="passo${k<2?' f':''}"><span class="chk${k<2?'':' n'}">${k<2?'<i class="ph ph-check"></i>':''}</span><div><b>${a}</b><small>${d}</small></div>${b?`<span class="pbtn">${b}</span>`:''}</div>`).join('');
   $('#d-tiles').innerHTML=[['image','in','ok'],['file-text','ok','ok'],['list','er','ne']].map(([i,c,p],k)=>`<div class="dcard d-tile"><div class="t"><span class="circ t-${c}"><i class="ph ph-${i}"></i></span><span class="pl t-${p}">${t.tiles[k][0]}</span></div><div><small>${t.tiles[k][1]}</small><strong>${t.tiles[k][2]}</strong></div></div>`).join('');
   $('#flut').innerHTML=[['am f1','images'],['br f2','list-checks'],['gr f3','globe-simple'],['pa f4','thumbs-up']].map(([c,i],k)=>`<div class="fc ${c}"><div class="tp"><i class="ph ph-${i}"></i></div><div><b>${t.flut[k][0]}</b><span>${t.flut[k][1]}</span></div></div>`).join('');
-  $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<article><div class="ilu">${ilu(ILU['p'+(k+1)],t['prov.tag'])}</div><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></article>`).join('');
+  $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<li class="hx-etapa"><div class="hx-janela">${ilu(ILU['p'+(k+1)])}</div><div class="hx-ptxt"><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></div></li>`).join('');hx.medir();hx.quadro();
   $('#ilu-conv').innerHTML=ilu(ILU.conv,t['prov.tag']);$('#ilu-faq').innerHTML=ilu(ILU.faq,t['prov.tag']);
   $('#ia-lista').innerHTML=t.iaLista.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
   $('#conv-l').innerHTML=t.conv.map(x=>`<li>${x}</li>`).join('');
   $('#planos-l').innerHTML=t.planos.map(([tag,n,p,per,it,c,h],k)=>`<article class="plano${k==1?' pro':k==2?' ex':''}" aria-label="${n}"><span class="pl tag ${['tag-fr','tag-pro','tag-ex'][k]}">${tag}</span><h3>${n}</h3><div class="preco">${p}</div><p class="per">${per}</p><a class="btn ${k==1?'pri':'out'}" href="${h}">${c}</a><ul>${it.map(i=>`<li><i class="ph ph-check" aria-hidden="true"></i>${i}</li>`).join('')}</ul></article>`).join('');
   $('#garantias').innerHTML=t.garantias.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
   $('#faq').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}<i class="ph ph-plus" aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
-  marcaPausa();nome();titulo(false);
+  nome();
 }
-render(L);play();
-new IntersectionObserver(es=>document.body.classList.toggle('marca-grande',es[0].isIntersecting),{threshold:.35}).observe($('#palavra'));
+render(L);
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('criaaa-lang',L)}catch(e){}render(L)}));
 $$('form[action]').forEach(f=>f.addEventListener('submit',e=>{const i=f.querySelector('input');if(!i.value.trim()){e.preventDefault();location.href=f.action}}));
 const tela=$('#tela'),dash=$('#dash');new ResizeObserver(()=>{dash.style.transform=`scale(${tela.clientWidth/1180})`}).observe(tela);
