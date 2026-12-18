@@ -32,6 +32,8 @@
 body{overflow-anchor:none;margin:0;background:var(--branco);color:var(--grafite);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
 .wrap{max-width:calc(1312px + 2*var(--grid-margem));margin:0 auto;padding:0 var(--grid-margem)}
+/* grade única: o conteúdo ocupa 10 das 12 colunas (2 a 11) no computador; topo e rodapé usam as 12 */
+@media(min-width:900px){.wrap{max-width:calc((min(100vw - 2*var(--grid-margem),1312px) - 11*var(--grid-gutter))/12*10 + 9*var(--grid-gutter) + 2*var(--grid-margem))}footer .wrap{max-width:calc(1312px + 2*var(--grid-margem))}}
 .col{max-width:760px;margin:0 auto;text-align:center;display:grid;justify-items:center;gap:24px}
 section.s{padding:var(--grid-secao) 0}
 h1,h2{font-weight:800;margin:0;letter-spacing:-.035em;text-wrap:balance}
@@ -310,6 +312,7 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 footer{background:#0E0E0E;color:rgba(250,247,242,.75);font-size:14px;padding-bottom:96px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:36px;flex-wrap:wrap}
 footer .logo{color:var(--amarelo)}footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
+footer .ig{display:inline-flex;align-items:center;gap:6px}footer .ig i{font-size:18px}
 footer :focus-visible{outline-color:var(--amarelo)}
 footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px solid rgba(250,247,242,.1)}footer .cred a{text-decoration:underline;padding:0}
 .barra-fixa{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 14px 40px rgba(20,20,20,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;visibility:hidden;width:min(620px,calc(100% - 24px))}
@@ -394,7 +397,7 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 <footer>
   <div class="wrap">
     <svg class="logo" role="img" aria-label="CRIAAA"><use href="#marca"/></svg>
-    <nav aria-label="Rodapé"><a href="/cria-redesign/sobre">Sobre</a><a href="/cria-redesign#planos">Planos</a><a href="https://criaaa.com/termos">Termos</a><a href="https://criaaa.com/privacidade">Privacidade</a><a href="/cria-redesign/contato">Contato</a><a href="https://instagram.com/quemcriaaa">Instagram</a></nav>
+    <nav aria-label="Rodapé"><a href="/cria-redesign/sobre">Sobre</a><a href="/cria-redesign#planos">Planos</a><a href="https://criaaa.com/termos">Termos</a><a href="https://criaaa.com/privacidade">Privacidade</a><a href="/cria-redesign/contato">Contato</a><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener" class="ig"><i class="ph ph-instagram-logo" aria-hidden="true"></i>@quemcriaaa<span class="sr"> no Instagram (abre em nova aba)</span></a></nav>
     <span>Feito em São Paulo, por quem cria.</span>
     <p class="cred">Ilustrações e obras de exemplo criadas com IA para o CRIAAA.</p>
   </div>
