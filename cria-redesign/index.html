@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img.mjpro-img.com"><link rel="preconnect" href="https://opdpvilgsmedxipwgwho.supabase.co">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" as="style" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"></noscript>
 <style>
 /* v2 · Marca V3.3 (logo 700) + DS v4 + grid. Hero com scroll: a marca vira o logo e as bolinhas dos A abrem o como funciona. */
 :root{color-scheme:light;
@@ -78,7 +78,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .topo nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
 .topo nav a{text-decoration:none;padding:12px 0}.topo nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .lang{display:flex;border:1px solid var(--borda-forte);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;font:500 12px/1 var(--mono);min-height:38px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer;color:var(--suave)}
+.lang button{border:0;background:none;font:500 12px/1 var(--mono);min-height:44px;min-width:44px;padding:0 10px;border-radius:999px;cursor:pointer;color:var(--suave)}
 .lang button[aria-pressed=true]{background:var(--grafite);color:#fff}
 .entrar{border:1.5px solid var(--grafite);border-radius:999px;padding:11px 18px!important}
 @media(max-width:899px){.so-desk{display:none}.topo nav{gap:12px}}
@@ -88,7 +88,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .palavra .letra{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center bottom}
 .palavra .letra:hover{transform:translateY(-3%) rotate(-1.5deg)}
 .pe{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end;max-width:1680px;width:100%;margin:0 auto}
-.selo-ia{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--papel);border:1px solid var(--borda);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}.selo-ia:hover{background:#F2EEE6}.selo-ia b{background:var(--grafite);color:#fff;border-radius:999px;padding:4px 10px;font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.selo-ia{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:20px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--papel);border:1px solid var(--borda);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}.selo-ia:hover{background:#F2EEE6}.selo-ia b{background:var(--grafite);color:#fff;border-radius:999px;padding:4px 10px;font:500 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .pe h1{font-size:clamp(36px,4.4vw,64px);line-height:1}
 .pe .lead{margin-top:16px;font-size:19px}
 .claim{width:100%;max-width:480px;display:grid;gap:12px;justify-self:end}
@@ -109,36 +109,45 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 
 
 <style>
-/* HERO com scroll: a marca preta vira o logo do topo e as bolinhas dos A abrem as janelas do "como funciona" */
+/* HERO com scroll: a marca preta vira o logo do topo e as bolinhas dos A abrem as janelas do "como funciona".
+   Grade: o hero ocupa 10 das 12 colunas (colunas 2 a 11), com o gutter da grade. */
 .hero{min-height:0;display:block;padding:0;position:static}
-.hx-cena{--c:1180px}
+.hx-cena{--c:min(100%,calc((min(100vw - 2*var(--grid-margem),1312px) - 11*var(--grid-gutter))/12*10 + 9*var(--grid-gutter)))}
 .hx-cena .hero,.hx-como{max-width:calc(var(--c) + 2*var(--grid-margem));margin:0 auto;padding:0 var(--grid-margem)}
 .hx-marca{color:var(--grafite);margin:8px 0 36px}.hx-marca svg{display:block;width:100%;height:auto}
-.hx-texto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:56px}
+.hx-texto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--grid-gutter);align-items:end;padding-bottom:56px}
 .hx-texto h1{font-size:clamp(40px,5vw,72px);line-height:1}
 .hx-texto .lead{margin-top:16px;max-width:520px}
-.hx-passos-t{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:16px 0 36px}
+.hx-passos-t{display:flex;align-items:end;justify-content:space-between;gap:var(--grid-gutter);padding:16px 0 32px}
 .hx-passos-t .rotulo{margin-bottom:14px}
 .hx-passos-t h2{font-size:clamp(30px,3.4vw,48px);line-height:1.05}
-.hx-lista{list-style:none;margin:0;padding:0 0 var(--grid-secao);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.hx-lista{list-style:none;margin:0;padding:0 0 var(--grid-secao);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter)}
 .hx-janela{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--papel)}
 .hx-janela img{display:block;width:100%;height:100%;object-fit:cover}
 .hx-ptxt{padding-top:20px}
 .hx-ptxt small{font:500 13px/1 var(--mono);letter-spacing:.06em;color:var(--suave)}
-.hx-ptxt h3{font-size:24px;line-height:1.15;margin-top:10px}
+.hx-ptxt h3{margin-top:10px}
 .hx-ptxt p{font-size:16px;line-height:1.55;color:var(--texto-2);margin-top:8px;max-width:36ch}
 @media(max-width:899px){.hx-texto{grid-template-columns:minmax(0,1fr)}.hx-lista{grid-template-columns:minmax(0,1fr);gap:40px}.hx-passos-t{flex-direction:column;align-items:start}}
-/* desktop com movimento: a cena fica presa enquanto o scroll conta a história */
-.mov .hx-palco{height:280vh}
-.mov .hx-cena{position:sticky;top:0;height:100vh;overflow:hidden}
-.mov .hx-marca{position:absolute;left:0;top:0;width:1360px;margin:0;transform-origin:0 0}
+/* sem movimento (quem pede menos movimento ou tela muito baixa): a marca grande faz o papel do logo */
+html:not(.mov) .topo>a:first-child{display:none}html:not(.mov) .topo{justify-content:flex-end}
+/* com movimento: a cena fica presa enquanto o scroll conta a história */
+.mov .hx-palco{height:240vh}
+.mov .hx-cena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mov .hx-marca{position:absolute;left:0;top:0;width:1360px;margin:0;transform-origin:0 0;will-change:transform}
 .mov .hx-marca svg{width:1360px;height:265px}
 .mov .hx-texto,.mov .hx-passos-t{position:absolute;margin:0;padding:0}
 .mov .hx-lista{padding:0}
 .mov .hx-etapa{position:absolute;left:0;top:0}
-.mov .hx-janela{position:absolute;left:0;top:0;aspect-ratio:auto;background:#fff;z-index:2}
+.mov .hx-janela{position:absolute;left:0;top:0;aspect-ratio:auto;background:#fff;z-index:2;will-change:transform}
 .mov .hx-ptxt{position:absolute;padding:0}
 .mov .topo .logo{opacity:0}
+/* celular com movimento: os passos terminam em linhas, imagem à esquerda e texto à direita */
+.mov-m .hx-passos-t .btn{display:none}
+.mov-m .hx-passos-t h2{font-size:30px}
+.mov-m .hx-ptxt small{font-size:12px}
+.mov-m .hx-ptxt h3{font-size:18px;line-height:1.2;margin-top:6px}
+.mov-m .hx-ptxt p{font-size:14px;line-height:1.45;margin-top:4px}
 </style>
 <main id="conteudo">
 <div class="hx-palco" id="hx-palco"><div class="hx-cena" id="hx-cena">
@@ -637,45 +646,78 @@ faq:[['Is CRIAAA open yet?','Yes. Create your account, pick your site address an
 /* ---------- hero: uma obra dentro de cada letra ---------- */
 let L='pt';
 
-/* ---------- hero com scroll ---------- */
+/* ---------- hero com scroll ----------
+   A cena fica presa enquanto o scroll vai de 0 a 1:
+   0 a .16   o texto de abertura sai
+   .06 a .66 as bolinhas dos A crescem e viram as janelas dos passos (com as ilustrações)
+   .24 a .62 a marca encolhe até o logo do topo (troca pelo logo real em .62)
+   .5 a .72  entra o título do "como funciona"; .66 a .86 entram os textos dos passos
+   No fim, a próxima seção encosta logo depois dos passos (margem negativa no palco). */
 const hx=(()=>{
-  const BOLA=[[726.276,133.686],[983.366,133.686],[1240.456,133.686]],R=20.567;
-  const mq=matchMedia('(min-width:900px) and (min-height:640px) and (prefers-reduced-motion: no-preference)');
-  const palco=$('#hx-palco'),marca=$('#hx-marca'),texto=$('#hx-texto'),pt=$('#hx-passos-t'),logo=$('#topo .logo');
+  const BOLA=[[726.276,133.686],[983.366,133.686],[1240.456,133.686]],R=20.567,H=84;
+  const mqD=matchMedia('(min-width:900px) and (min-height:640px) and (prefers-reduced-motion: no-preference)');
+  const mqM=matchMedia('(max-width:899px) and (min-height:700px) and (prefers-reduced-motion: no-preference)');
+  const palco=$('#hx-palco'),marca=$('#hx-marca'),texto=$('#hx-texto'),pt=$('#hx-passos-t'),logo=$('#topo .logo'),como=$('#como');
   const cl=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
-  let G=null;
+  const root=document.documentElement;let G=null,pedido=false;
   function medir(){
-    if(!document.documentElement.classList.contains('mov')){G=null;return}
-    const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement),m=parseFloat(cs.getPropertyValue('--grid-margem'))||64,g=32;
-    const C=Math.min(vw-2*m,1180),cx=(vw-C)/2;
-    const W0=Math.min(C*.85,(vh-84-330)*1360/265),s0=W0/1360,H0=265*s0,y0=84+Math.max(12,(vh-84-H0-330)/2);
+    if(!root.classList.contains('mov')){G=null;return}
+    const vw=root.clientWidth,vh=innerHeight,cs=getComputedStyle(root),m=parseFloat(cs.getPropertyValue('--grid-margem')),g=parseFloat(cs.getPropertyValue('--grid-gutter'));
+    const cel=root.classList.contains('mov-m');
+    const W=Math.min(vw-2*m,1312),C=cel?vw-2*m:(W-11*g)/12*10+9*g,cx=(vw-C)/2;
     texto.style.left=cx+'px';texto.style.width=C+'px';pt.style.left=cx+'px';pt.style.width=C+'px';
-    const top=84+36+pt.offsetHeight+36,cw=(C-2*g)/3,ih=Math.max(160,Math.min(cw*.75,vh-top-190));
-    G={vh,m,cx,x0:cx,y0,s0,tTop:y0+H0+48,top,cw,ih,g,e:118/1360,ly:(84-23)/2};
+    const altT=texto.offsetHeight;
+    const W0=cel?C:Math.min(C*.85,(vh-H-altT-90)*1360/265),s0=W0/1360,H0=265*s0;
+    const y0=H+Math.max(12,(vh-H-H0-altT-48)/2*(cel?.5:1));
+    const top=H+(cel?20:36)+pt.offsetHeight+(cel?20:32);
+    const E=[];let fundo=0,yM=top;
+    $$('.hx-etapa').forEach((li,i)=>{
+      const t=li.querySelector('.hx-ptxt');
+      if(cel){
+        const iw=Math.round(C*.38),gap=16,tw=C-iw-gap;t.style.width=tw+'px';
+        const rh=Math.max(t.offsetHeight,iw*.75),ih=Math.min(iw*.75,rh);
+        const y=yM;yM+=rh+24;E.push({x:cx,y,w:iw,h:ih,tx:cx+iw+gap,ty:y,tw});fundo=Math.max(fundo,y+rh);
+      }else{
+        const cw=(C-2*g)/3,ih=Math.max(150,Math.min(cw*.75,vh-top-200));t.style.width=cw+'px';
+        const x=cx+i*(cw+g);E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+20,tw:cw});fundo=Math.max(fundo,top+ih+20+t.offsetHeight);
+      }
+    });
+    // a próxima seção sobe para logo depois dos passos
+    palco.style.marginBottom=-Math.max(0,vh-fundo-(cel?56:96))+'px';
+    G={vh,m,cx,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
   }
   function quadro(){
-    if(!G)return;
-    const r=palco.getBoundingClientRect(),p=cl(-r.top/(r.height-G.vh));
-    const ts=seg(p,0,.16);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-36*ease(ts)}px)`;texto.inert=ts>.6;
+    pedido=false;if(!G)return;
+    const r=palco.getBoundingClientRect(),p=cl(-r.top/(palco.offsetHeight-G.vh));
+    const ts=seg(p,0,.16);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-36*ease(ts)}px)`;texto.style.visibility=ts>=1?'hidden':'';
     const c=ease(seg(p,.24,.62)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,c);
     marca.style.transform=`translate(${mx}px,${my}px) scale(${ms})`;
     const tr=seg(p,.62,.68);marca.style.opacity=1-tr;logo.style.opacity=tr;
-    const ht=ease(seg(p,.5,.72));pt.style.top=(84+36)+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;pt.inert=ht<.5;
+    const ht=ease(seg(p,.5,.72));pt.style.top=(H+(G.E.length&&root.classList.contains('mov-m')?20:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
     $$('.hx-etapa').forEach((li,i)=>{
-      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.66+d,.84+d));
-      const hd=2*R*G.s0,hx=G.x0+BOLA[i][0]*G.s0,hy=G.y0+BOLA[i][1]*G.s0,ex=G.cx+i*(G.cw+G.g),ey=G.top;
-      const w=mix(hd,G.cw,k),h=mix(hd,G.ih,k),x=mix(hx-hd/2,ex,k),y=mix(hy-hd/2,ey,k);
-      const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+20*k)+'px';
+      const e=G.E[i];if(!e)return;
+      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.66+d,.86+d));
+      const hd=2*R*G.s0,hx=G.x0+BOLA[i][0]*G.s0,hy=G.y0+BOLA[i][1]*G.s0;
+      const w=mix(hd,e.w,k),h=mix(hd,e.h,k),x=mix(hx-hd/2,e.x,k),y=mix(hy-hd/2,e.y,k);
+      const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+(e.w<300?14:20)*k)+'px';
       j.querySelector('img').style.opacity=io;
-      const t=li.querySelector('.hx-ptxt');t.style.top=(ey+G.ih+20)+'px';t.style.left=ex+'px';t.style.width=G.cw+'px';t.style.opacity=tx;t.style.transform=`translateY(${14*(1-tx)}px)`;t.inert=tx<.5;
+      const t=li.querySelector('.hx-ptxt');t.style.top=e.ty+'px';t.style.left=e.tx+'px';t.style.opacity=tx;t.style.transform=`translateY(${14*(1-tx)}px)`;
     });
   }
-  function limpar(){[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>{el.removeAttribute('style');el.inert=false})}
-  function modo(){if(mq.matches){document.documentElement.classList.add('mov');medir();quadro()}else{document.documentElement.classList.remove('mov');G=null;limpar()}}
-  addEventListener('scroll',()=>requestAnimationFrame(quadro),{passive:true});
-  addEventListener('resize',()=>{medir();quadro()});
-  mq.addEventListener('change',modo);document.fonts.ready.then(modo);modo();
-  return {medir,quadro};
+  const pede=()=>{if(!pedido){pedido=true;requestAnimationFrame(quadro)}};
+  // teclado: focar algo da cena leva o scroll até o momento em que aquilo está visível
+  const irPara=f=>{const y=palco.getBoundingClientRect().top+scrollY+(palco.offsetHeight-innerHeight)*f;scrollTo({top:y,behavior:'instant'})};
+  como.addEventListener('focusin',()=>{if(G){const r=palco.getBoundingClientRect(),p=-r.top/(palco.offsetHeight-G.vh);if(p<.88)irPara(.92)}});
+  texto.addEventListener('focusin',()=>{if(G&&palco.getBoundingClientRect().top<-5)irPara(0)});
+  function limpar(){palco.removeAttribute('style');[texto,pt,marca,logo,...$$('.hx-janela,.hx-janela img,.hx-ptxt')].forEach(el=>el.removeAttribute('style'))}
+  function modo(){
+    const d=mqD.matches,m=mqM.matches;root.classList.toggle('mov',d||m);root.classList.toggle('mov-m',m);
+    if(d||m){limpar();medir();quadro()}else{G=null;limpar()}
+  }
+  addEventListener('scroll',pede,{passive:true});
+  addEventListener('resize',()=>{if(G){limpar();medir();quadro()}});
+  mqD.addEventListener('change',modo);mqM.addEventListener('change',modo);document.fonts.ready.then(modo);modo();
+  return {medir:()=>{if(G||root.classList.contains('mov')){limpar();medir()}},quadro};
 })();
 /* ---------- demo ---------- */
 const obrasDemo=[ART[1],ART[0],ART[5],ART[2],ART[3],ART[9],ART[6],ART[11]];
@@ -690,7 +732,7 @@ function layout(l){const o=$('#d-obras');o.classList.add('trocando');setTimeout(
 
 try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('criaaa-lang')||'pt'}catch(e){}
 if(!T[L])L='pt';
-const ilu=(u,t)=>`<img src="${u}" alt="" loading="lazy" width="1600" height="900">`;
+const ilu=(u,t,cedo)=>{const v=u.replace('.webp','-800.webp');const tem=/cena[124]\.webp/.test(u);return `<img src="${tem?v:u}"${tem?` srcset="${v} 800w, ${u} 1600w" sizes="(min-width:900px) 360px, 92vw"`:''} alt="" ${cedo?'decoding="async"':'loading="lazy"'} width="1600" height="900">`};
 function render(l){
   const t=T[l];document.documentElement.lang=l==='pt'?'pt-BR':'en';
   $$('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.innerHTML=v});
@@ -708,7 +750,7 @@ function render(l){
   $('#d-passos').innerHTML=t.passosD.map(([a,d,b],k)=>`<div class="passo${k<2?' f':''}"><span class="chk${k<2?'':' n'}">${k<2?'<i class="ph ph-check"></i>':''}</span><div><b>${a}</b><small>${d}</small></div>${b?`<span class="pbtn">${b}</span>`:''}</div>`).join('');
   $('#d-tiles').innerHTML=[['image','in','ok'],['file-text','ok','ok'],['list','er','ne']].map(([i,c,p],k)=>`<div class="dcard d-tile"><div class="t"><span class="circ t-${c}"><i class="ph ph-${i}"></i></span><span class="pl t-${p}">${t.tiles[k][0]}</span></div><div><small>${t.tiles[k][1]}</small><strong>${t.tiles[k][2]}</strong></div></div>`).join('');
   $('#flut').innerHTML=[['am f1','images'],['br f2','list-checks'],['gr f3','globe-simple'],['pa f4','thumbs-up']].map(([c,i],k)=>`<div class="fc ${c}"><div class="tp"><i class="ph ph-${i}"></i></div><div><b>${t.flut[k][0]}</b><span>${t.flut[k][1]}</span></div></div>`).join('');
-  $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<li class="hx-etapa"><div class="hx-janela">${ilu(ILU['p'+(k+1)])}</div><div class="hx-ptxt"><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></div></li>`).join('');hx.medir();hx.quadro();
+  $('#passos').innerHTML=t.passos.map(([h,p],k)=>`<li class="hx-etapa"><div class="hx-janela">${ilu(ILU['p'+(k+1)],0,1)}</div><div class="hx-ptxt"><small>0${k+1}</small><h3>${h}</h3><p>${p}</p></div></li>`).join('');hx.medir();hx.quadro();
   $('#ilu-conv').innerHTML=ilu(ILU.conv,t['prov.tag']);$('#ilu-faq').innerHTML=ilu(ILU.faq,t['prov.tag']);
   $('#ia-lista').innerHTML=t.iaLista.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
   $('#conv-l').innerHTML=t.conv.map(x=>`<li>${x}</li>`).join('');
