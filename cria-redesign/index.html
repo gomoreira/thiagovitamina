@@ -661,7 +661,7 @@ const hx=(()=>{
     const W0=cel?C:Math.min(C*.85,(vh-H-altT-90)*1360/265),s0=W0/1360,H0=265*s0;
     const y0=H+Math.max(12,(vh-H-H0-altT-48)/2*(cel?.5:1));
     const top=H+(cel?12:36)+pt.offsetHeight+(cel?16:32);
-    const E=[];let fundo=0,desliza=0,maxT=0;
+    const E=[];let fundo=0,passo=0,maxT=0;
     if(cel)$$('.hx-ptxt').forEach(t=>{t.style.width=Math.round(C*.84)+'px';maxT=Math.max(maxT,t.offsetHeight)});
     $$('.hx-etapa').forEach((li,i)=>{
       const t=li.querySelector('.hx-ptxt');
@@ -670,7 +670,7 @@ const hx=(()=>{
         // o fim do scroll desliza a fileira para mostrar o segundo e o terceiro passo
         const cw=Math.round(C*.84),gc=16,ih=Math.round(Math.min(cw*.75,vh-top-maxT-16-20)),x=cx+i*(cw+gc);
         E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+16,tw:cw});fundo=Math.max(fundo,top+ih+16+t.offsetHeight);
-        desliza=x+cw-(cx+C);
+        passo=cw+gc;
       }else{
         const cw=(C-2*g)/3,ih=Math.max(150,Math.min(cw*.75,vh-top-200));t.style.width=cw+'px';
         const x=cx+i*(cw+g);E.push({x,y:top,w:cw,h:ih,tx:x,ty:top+ih+20,tw:cw});fundo=Math.max(fundo,top+ih+20+t.offsetHeight);
@@ -680,19 +680,19 @@ const hx=(()=>{
     if(cel&&fundo>vh-8){if(!root.classList.contains('mov-c')){root.classList.add('mov-c');limpar();return medir()}naoCabe=true;modo();return}
     // a próxima seção sobe para logo depois dos passos
     palco.style.marginBottom=-Math.max(0,vh-fundo-(cel?56:96))+'px';
-    G={vh,m,cx,cel,desliza,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
+    G={vh,m,cx,cel,passo,x0:cx,y0,s0,tTop:y0+H0+(cel?28:48),E,e:118/1360,ly:(H-23)/2};
   }
   function quadro(){
     pedido=false;if(!G)return;
     const r=palco.getBoundingClientRect(),p=cl(-r.top/(palco.offsetHeight-G.vh));
     const ts=seg(p,0,.16);texto.style.top=G.tTop+'px';texto.style.opacity=1-ts;texto.style.transform=`translateY(${-36*ease(ts)}px)`;texto.style.visibility=ts>=1?'hidden':'';
-    const c=ease(seg(p,.24,.62)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,c);
+    const c=ease(seg(p,.24,.62)),cs=ease(seg(p,.24,.5)),mx=mix(G.x0,G.m,c),my=mix(G.y0,G.ly,c),ms=mix(G.s0,G.e,cs);
     marca.style.transform=`translate(${mx}px,${my}px) scale(${ms})`;
     const tr=seg(p,.62,.68);marca.style.opacity=1-tr;logo.style.opacity=tr;
     const ht=ease(seg(p,.5,.72));pt.style.top=(H+(root.classList.contains('mov-m')?12:36))+'px';pt.style.opacity=ht;pt.style.transform=`translateY(${20*(1-ht)}px)`;
     $$('.hx-etapa').forEach((li,i)=>{
       const e=G.E[i];if(!e)return;
-      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.62+d,.8+d)),sh=G.cel?G.desliza*ease(seg(p,.8,1)):0;
+      const d=i*.03,k=ease(seg(p,.06+d,.66+d)),io=seg(p,.08+d,.26+d),tx=ease(seg(p,.62+d,.8+d)),sh=G.cel?G.passo*(ease(seg(p,.78,.87))+ease(seg(p,.9,.99))):0;
       const hd=2*R*G.s0,hx=G.x0+BOLA[i][0]*G.s0,hy=G.y0+BOLA[i][1]*G.s0;
       const w=mix(hd,e.w,k),h=mix(hd,e.h,k),x=mix(hx-hd/2,e.x,k)-sh,y=mix(hy-hd/2,e.y,k);
       const j=li.querySelector('.hx-janela');j.style.width=w+'px';j.style.height=h+'px';j.style.transform=`translate(${x}px,${y}px)`;j.style.borderRadius=(Math.min(w,h)/2*(1-k)+(e.w<300?14:20)*k)+'px';
