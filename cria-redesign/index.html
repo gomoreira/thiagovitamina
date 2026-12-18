@@ -98,10 +98,13 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
 .campo:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,87,255,.15)}
 .campo .btn{height:48px;padding:0 22px;font-size:16px}
 .nota{font-size:14px;color:var(--suave);display:flex;gap:16px;flex-wrap:wrap}.nota span{display:inline-flex;align-items:center;gap:6px}.nota i{color:var(--ok-t)}
+.tipo{display:inline-block;white-space:nowrap;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}.tipo.sai{opacity:0;transform:translateY(-.25em)}.tipo.entra{opacity:0;transform:translateY(.25em);transition:none}
+.fonte{display:inline-flex;align-items:center;gap:10px;min-height:32px}.fonte b{font-weight:600;color:var(--grafite)}.fonte a{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--mono);color:var(--grafite);background:var(--papel);border:1px solid var(--borda);border-radius:999px;padding:7px 12px;text-decoration:none}.fonte a:hover{background:var(--amarelo);border-color:var(--amarelo)}.fonte .ex{font:500 13px/1 var(--mono);color:var(--suave);border:1px dashed var(--borda-forte);border-radius:999px;padding:7px 12px}
+.topo .logo{transition:opacity .35s}.marca-grande .topo .logo{opacity:0}.topo a:focus-visible .logo{opacity:1}
 .creditos{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1680px;width:100%;margin:28px auto 0;padding-top:14px;border-top:1px solid var(--borda);font-size:13px;color:var(--suave)}
 .creditos button{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:1px solid var(--borda-forte);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px var(--ui);cursor:pointer;color:var(--texto-2)}
 @media(max-width:899px){.pe{grid-template-columns:minmax(0,1fr);gap:24px}.claim{justify-self:stretch;max-width:none}}
-@media(max-width:479px){.campo{flex-direction:column;height:auto;border:0;padding:0;gap:10px;background:none}.campo input{flex:none;width:100%;height:56px;border:1.5px solid var(--grafite);border-radius:999px;padding:0 22px;background:#fff}.campo .btn{width:100%;height:54px}.creditos>span{display:none}}
+@media(max-width:479px){.fonte>b{display:none}.campo{flex-direction:column;height:auto;border:0;padding:0;gap:10px;background:none}.campo input{flex:none;width:100%;height:56px;border:1.5px solid var(--grafite);border-radius:999px;padding:0 22px;background:#fff}.campo .btn{width:100%;height:54px}}
 </style>
 <header class="topo" id="topo">
     <a href="#topo" aria-label="CRIAAA, início"><svg class="logo" aria-hidden="true"><use href="#marca"/></svg></a>
@@ -129,7 +132,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
   <div class="pe">
     <div>
       <a class="selo-ia" href="#ia" data-i="hero.ia"><b>Em breve</b>IA na criação do seu portfólio →</a>
-      <h1 id="h-hero" data-i="hero.h">Seu trabalho<br><em>no seu endereço.</em></h1>
+      <h1 id="h-hero"><span class="sr" data-i="hero.h.sr">Seu trabalho no seu endereço.</span><span aria-hidden="true" id="h1v"></span></h1>
       <p class="lead" data-i="hero.sub">Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.</p>
     </div>
     <form class="claim" action="https://criaaa.com/criar-conta" method="get">
@@ -139,7 +142,7 @@ p{margin:0}.lead{font-size:20px;line-height:1.55;color:var(--texto-2);max-width:
     </form>
   </div>
   <div class="creditos">
-    <span data-i="hero.cred">Nas letras: obras do mostra.se e da Vitamina, feitos no CRIAAA, e ilustrações provisórias.</span>
+    <span class="fonte" id="fonte" aria-live="off"></span>
     <button type="button" id="pausa" aria-pressed="false"><i class="ph ph-pause" aria-hidden="true"></i><span data-i="hero.pausa">Pausar animações</span></button>
   </div>
 </section>
@@ -504,7 +507,7 @@ const ART=[
  MJ('illustrative-3d/character_--ar_34_--seed_3223785677_--sref_6372582411_3440861_ee7a4b3e-4c04-4bb3-a02e-e245cea89e4c_2'),
  MS('6-fb2b70fd-2996-45e9-af2b-5db07684302f'),
  MJ('v82/illustration_botanical_florals_--sref_491565450410_6083444921_68392969-8157-4a9f-841e-36f29e8e1f5a_0'),
- '/cria-redesign/img/vitamina-1.jpg',
+ '/cria-redesign/img/vitamina-1-letra.jpg',
  MJ('illustrative-3d/_--ar_34_--seed_557969596_--sref_34408613_1917912972_--profil_d41eaf6a-c58a-4948-bb80-b914f661685d_1'),
  MS('10-47791afb-6165-4ffd-8506-fee56f097935'),
  MJ('v82/illustration_food_--sref_491565450410_6083444921_8177112200_7_195a8547-cd6d-4767-9ed5-df1c8dc19c23_1'),
@@ -513,7 +516,7 @@ const ART=[
  MS('1-e97438cc-4f71-45d3-908f-9ff2c2597944'),
  MJ('v82-preview/startup_--ar_9151_--sref_3016930748_--profile_s8c6hi2_--hd_--_252bfaf6-dd30-4926-a810-6337be3567c3_3'),
  MS('3-7ceecf01-9dfc-4b06-b8a0-71486a389007'),
- '/cria-redesign/img/vitamina-2.jpg',
+ '/cria-redesign/img/vitamina-2-letra.jpg',
  MJ('v82/illustration_Nature_--sref_491565450410_6083444921_8177112200_255fd682-87df-4608-9bd5-032c8ff24591_0')];
 const ILU={ /* ilustrações em pintura, Seedream 5.5 (Magnific · CRIAAA — Ilustrações da landing) */
  p1:'/cria-redesign/img/cena1.webp',p2:'/cria-redesign/img/cena2.webp',p3:'/cria-redesign/img/cena4.webp',
@@ -523,8 +526,8 @@ const T={
 pt:{
 'nav.cases':'Cases','nav.demo':'Experimente','nav.planos':'Planos','nav.faq':'Perguntas','nav.entrar':'Entrar',
 'hero.alt':'CRIAAA, escrito com fotos, filmes, ilustrações e pinturas dentro de cada letra',
-'hero.h':'Seu trabalho<br><em>no seu endereço.</em>','hero.sub':'Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.',
-'hero.cred':'Nas letras: obras do mostra.se e da Vitamina, dois sites feitos no CRIAAA, e pinturas provisórias.','hero.pausa':'Pausar animações','hero.tocar':'Retomar animações','novaaba':'(abre em nova aba)','prov.lista':'Lugares que não foram feitos pro seu portfólio',
+'hero.sub':'Seu portfólio com galerias, séries e domínio próprio. Você monta sozinho, sem código.',
+'hero.h.sr':'Seu trabalho no seu endereço.','hero.h.a':'Seu trabalho de','hero.h.b':'','hero.h.em':'no seu endereço.','hero.agora':'Agora nas letras:','hero.prov':'exemplo provisório',tipos:['fotografia','filme','pintura','ilustração'],'hero.pausa':'Pausar animações','hero.tocar':'Retomar animações','novaaba':'(abre em nova aba)','prov.lista':'Lugares que não foram feitos pro seu portfólio',
 'form.label':'Seu e-mail','form.ph':'seu@email.com','form.cta':'Criar conta grátis','form.cta2':'Criar conta',
 'form.nota':'<span><i class="ph ph-check" aria-hidden="true"></i>Grátis pra começar</span><span><i class="ph ph-check" aria-hidden="true"></i>Sem cartão</span><span><i class="ph ph-check" aria-hidden="true"></i>No ar em minutos</span>',
 'cases.rot':'Feito no CRIAAA','cases.h':'Gente de verdade,<br><em>no ar de verdade.</em>',
@@ -571,8 +574,8 @@ faq:[['O CRIAAA já está aberto?','Já. É só criar sua conta, escolher o ende
 en:{
 'nav.cases':'Cases','nav.demo':'Try it','nav.planos':'Pricing','nav.faq':'FAQ','nav.entrar':'Log in',
 'hero.alt':'CRIAAA, written with photos, films, illustrations and paintings inside each letter',
-'hero.h':'Your work<br><em>at your own address.</em>','hero.sub':'Your portfolio with galleries, series and your own domain. You build it yourself, no code.',
-'hero.cred':'In the letters: work from mostra.se and Vitamina, two sites made with CRIAAA, plus placeholder paintings.','hero.pausa':'Pause animations','hero.tocar':'Resume animations','novaaba':'(opens in a new tab)','prov.lista':'Places that weren’t made for your portfolio',
+'hero.sub':'Your portfolio with galleries, series and your own domain. You build it yourself, no code.',
+'hero.h.sr':'Your work at your own address.','hero.h.a':'Your','hero.h.b':' work','hero.h.em':'at your own address.','hero.agora':'Now in the letters:','hero.prov':'placeholder sample',tipos:['photography','film','painting','illustration'],'hero.pausa':'Pause animations','hero.tocar':'Resume animations','novaaba':'(opens in a new tab)','prov.lista':'Places that weren’t made for your portfolio',
 'form.label':'Your email','form.ph':'you@email.com','form.cta':'Create free account','form.cta2':'Create account',
 'form.nota':'<span><i class="ph ph-check" aria-hidden="true"></i>Free to start</span><span><i class="ph ph-check" aria-hidden="true"></i>No card</span><span><i class="ph ph-check" aria-hidden="true"></i>Live in minutes</span>',
 'cases.rot':'Made with CRIAAA','cases.h':'Real people.<br><em>Real sites.</em>',
@@ -635,7 +638,7 @@ LETRAS.forEach((Lt,i)=>{
   const [x,y,w,h]=caixa[i];
   g.appendChild(set(document.createElementNS(NS,'rect'),{x,y,width:w,height:h,fill:fundo[i]}));
   const im=[0,1].map(n=>{const e=set(document.createElementNS(NS,'image'),{x,y,width:w,height:h,preserveAspectRatio:'xMidYMid slice'});e.style.opacity=n?0:1;g.appendChild(e);return e});
-  im[0].setAttribute('href',ART[k++%ART.length]);
+  im[0].setAttribute('href',ART[[1,5,7,9,11,1][i]]);im[0].setAttribute('preserveAspectRatio',['xMidYMid','xMinYMid','xMaxYMid','xMidYMin','xMidYMax','xMinYMin'][i]+' slice');
   const fora=document.createElementNS(NS,'g');fora.appendChild(g);$('#letras').appendChild(fora);letras.push({im,on:0,fora,a:Lt.a!=null});
 });
 /* no celular a marca quebra em duas linhas (CRI / AAA) pra ficar enorme */
@@ -644,9 +647,22 @@ function quebra(){const m=mq.matches;$('#palavra').setAttribute('viewBox',m?'-8 
 quebra();mq.addEventListener('change',quebra);
 const cache=new Set();const pre=u=>cache.has(u)?Promise.resolve():new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{cache.add(u);r()};i.src=u});
 let qual=0,pausado=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,L='pt';
-const ordem=[3,0,5,1,4,2];
-async function troca(){const Lt=letras[ordem[qual++%6]];const u=ART[k++%ART.length];await pre(u);const prox=Lt.im[1-Lt.on];prox.setAttribute('href',u);prox.style.opacity=1;Lt.im[Lt.on].style.opacity=0;Lt.on=1-Lt.on}
-const play=()=>{clearInterval(timer);if(!pausado&&!document.hidden)timer=setInterval(troca,1500)};
+/* ondas por tipo de obra: as 6 letras trocam juntas e a palavra do título acompanha */
+const AL=['xMidYMid','xMinYMid','xMaxYMid','xMidYMin','xMidYMax','xMinYMin'];
+const ONDAS=[
+ {obras:[1,5,7,9,11,1],site:'mostra.se',url:'https://mostra.se'},
+ {obras:[3,12,3,12,3,12],al:['xMidYMin','xMinYMin','xMaxYMin','xMidYMin','xMinYMin','xMaxYMin'],site:'vitamina.criaaa.com',url:'https://vitamina.criaaa.com'},
+ {obras:[0,4,0,4,0,4]},
+ {obras:[2,6,8,13,10,2]}];
+let onda=0;
+function titulo(anim){const t=T[L],w=t.tipos[onda];const v=$('#h1v');
+  const html=`${t['hero.h.a']}<br><span class="tipo" id="tipo">${w}${t['hero.h.b']}</span><br><em>${t['hero.h.em']}</em>`;
+  const o=ONDAS[onda];$('#fonte').innerHTML=`<b>${t['hero.agora']}</b> ${w} `+(o.site?`<a href="${o.url}" target="_blank" rel="noopener">${o.site} <span aria-hidden="true">↗</span><span class="sr">${t.novaaba}</span></a>`:`<span class="ex">${t['hero.prov']}</span>`);
+  if(!anim||!$('#tipo')){v.innerHTML=html;return}
+  const tp=$('#tipo');tp.classList.add('sai');setTimeout(()=>{v.innerHTML=html;const n=$('#tipo');n.classList.add('entra');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('entra')))},280)}
+async function troca(){onda=(onda+1)%ONDAS.length;const o=ONDAS[onda];await Promise.all(o.obras.map(i=>pre(ART[i])));titulo(true);
+  letras.forEach((Lt,i)=>setTimeout(()=>{const prox=Lt.im[1-Lt.on];prox.setAttribute('href',ART[o.obras[i]]);prox.setAttribute('preserveAspectRatio',(o.al||AL)[i]+' slice');prox.style.opacity=1;Lt.im[Lt.on].style.opacity=0;Lt.on=1-Lt.on},i*90))}
+const play=()=>{clearInterval(timer);if(!pausado&&!document.hidden)timer=setInterval(troca,3200)};
 const btnP=$('#pausa');
 function marcaPausa(){btnP.setAttribute('aria-pressed',pausado);btnP.querySelector('i').className='ph '+(pausado?'ph-play':'ph-pause');btnP.querySelector('span').textContent=T[L][pausado?'hero.tocar':'hero.pausa'];document.body.classList.toggle('parado',pausado)}
 btnP.addEventListener('click',()=>{pausado=!pausado;marcaPausa();play()});
@@ -690,9 +706,10 @@ function render(l){
   $('#planos-l').innerHTML=t.planos.map(([tag,n,p,per,it,c,h],k)=>`<article class="plano${k==1?' pro':k==2?' ex':''}" aria-label="${n}"><span class="pl tag ${['tag-fr','tag-pro','tag-ex'][k]}">${tag}</span><h3>${n}</h3><div class="preco">${p}</div><p class="per">${per}</p><a class="btn ${k==1?'pri':'out'}" href="${h}">${c}</a><ul>${it.map(i=>`<li><i class="ph ph-check" aria-hidden="true"></i>${i}</li>`).join('')}</ul></article>`).join('');
   $('#garantias').innerHTML=t.garantias.map(([i,x])=>`<span><i class="ph ph-${i}" aria-hidden="true"></i>${x}</span>`).join('');
   $('#faq').innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}<i class="ph ph-plus" aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
-  marcaPausa();nome();
+  marcaPausa();nome();titulo(false);
 }
 render(L);play();
+new IntersectionObserver(es=>document.body.classList.toggle('marca-grande',es[0].isIntersecting),{threshold:.35}).observe($('#palavra'));
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('criaaa-lang',L)}catch(e){}render(L)}));
 $$('form[action]').forEach(f=>f.addEventListener('submit',e=>{const i=f.querySelector('input');if(!i.value.trim()){e.preventDefault();location.href=f.action}}));
 const tela=$('#tela'),dash=$('#dash');new ResizeObserver(()=>{dash.style.transform=`scale(${tela.clientWidth/1180})`}).observe(tela);
