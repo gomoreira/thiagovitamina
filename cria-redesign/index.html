@@ -426,7 +426,7 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 .convite .ilu{border-radius:0;min-height:420px;background:#F1EFEA}
 @media(max-width:899px){.convite{grid-template-columns:minmax(0,1fr)}.convite .ilu{min-height:300px;order:-1}}
 </style>
-<section class="s" style="padding-top:0" aria-labelledby="h-conv">
+<section class="s conv-s" aria-labelledby="h-conv">
   <div class="wrap">
     <div class="convite rv">
       <div class="txt"><p class="rotulo" style="color:var(--grafite)" data-i="conv.rot">Convites</p><h2 id="h-conv" style="margin-top:16px" data-i="conv.h">Chame cinco.<br><em>Ganhe um mês.</em></h2><p class="lead" data-i="conv.body">Indique cinco pessoas que criam. Quando elas entrarem, você ganha um mês extra no seu plano.</p><ol id="conv-l"></ol></div>
@@ -443,6 +443,8 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 .plano .tag{justify-self:start}.tag-pro{background:var(--amarelo);color:var(--grafite)}.tag-fr{background:var(--papel);color:var(--texto-2)}.tag-ex{background:rgba(250,247,242,.12);color:var(--papel)}
 .preco{font-size:48px;font-weight:800;letter-spacing:-.035em;line-height:1}.plano.ex .preco{font-size:32px}
 .per{font-size:15px;color:var(--suave);margin-top:-6px}
+.per .depois{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--papel);color:var(--grafite);font-size:14px;font-weight:600;line-height:1.35}
+.conv-s{padding-top:clamp(72px,9vw,128px)}
 .plano ul{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid var(--borda);display:grid;gap:10px;font-size:16px;color:var(--texto-2)}
 .plano li{display:flex;gap:10px}.plano li i{color:var(--ok-t);margin-top:4px}
 .plano .btn{height:52px;font-size:16px}
@@ -501,12 +503,26 @@ html:not(.mov) .hx-marca{display:none}html:not(.mov) .hero{padding-top:24px}
 </main>
 
 <style>
-footer{background:#0E0E0E;color:rgba(250,247,242,.75);font-size:14px;padding-bottom:96px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:36px;flex-wrap:wrap}
-footer .logo{color:var(--amarelo)}footer nav{display:flex;column-gap:22px;row-gap:0;flex-wrap:wrap}footer a{text-decoration:none;padding:10px 0}footer a:hover{color:var(--amarelo)}
-footer .redes{display:flex;gap:8px}footer .redes a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(250,247,242,.22);transition:border-color .15s,color .15s}footer .redes a:hover{border-color:var(--amarelo)}footer .redes i{font-size:20px}
+
+
+
+
+footer{background:var(--grafite,#141414);color:rgba(250,247,242,.82);font-size:16px;padding-bottom:40px}
+footer .ft{padding-block:80px 0}
+.ft-cols{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,2fr));gap:var(--grid-gutter)}
+.ft-frase{font-size:22px;line-height:1.3;font-weight:600;color:#FAF7F2;max-width:22ch;letter-spacing:-.01em}
+.ft-email{display:inline-block;margin-top:14px;padding:10px 0;color:rgba(250,247,242,.82);text-decoration:none;font:500 15px var(--mono)}
+footer nav{display:flex;flex-direction:column;align-items:flex-start}
+.ft-tit{font-size:13px;font-weight:600;color:rgba(250,247,242,.55);margin-bottom:8px}
+footer nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:rgba(250,247,242,.82);text-decoration:none;transition:color .15s}
+footer a:hover{color:var(--amarelo)}
+footer .redes i{font-size:20px}
+.ft-marca{display:block;margin-top:88px;color:var(--amarelo);line-height:0;border-radius:8px}
+.ft-marca svg{display:block;width:100%;height:auto}
+.ft-base{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid rgba(250,247,242,.12);font-size:13px;color:rgba(250,247,242,.6)}
+@media(max-width:899px){footer .ft{padding-block:56px 0}.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.ft-intro{grid-column:1/-1}.ft-marca{margin-top:56px}}
 footer :focus-visible{outline-color:var(--amarelo)}
-footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px solid rgba(250,247,242,.1)}footer .cred a{text-decoration:underline;padding:0}
+
 .barra-fixa{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 14px 40px rgba(20,20,20,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;visibility:hidden;width:min(620px,calc(100% - 24px))}
 .barra-fixa.on{transform:translate(-50%,0);visibility:visible}
 .barra-fixa .tg{font-size:14px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}.barra-fixa .tg svg{width:14px;height:16px}
@@ -515,12 +531,19 @@ footer .cred{flex-basis:100%;font-size:13px;padding-top:14px;border-top:1px soli
 @media(max-width:599px){.barra-fixa .tg{display:none}.barra-fixa{padding-left:6px}}
 </style>
 <footer>
-  <div class="wrap">
-    <svg class="logo" role="img" aria-label="CRIAAA"><use href="#marca"/></svg>
-    <nav aria-label="Rodapé"><a href="https://criaaa.com/sobre" data-i="ft.sobre">Sobre</a><a href="#planos" data-i="nav.planos">Planos</a><a href="https://criaaa.com/termos" data-i="ft.termos">Termos</a><a href="https://criaaa.com/privacidade" data-i="ft.priv">Privacidade</a><a href="https://criaaa.com/contato" data-i="ft.contato">Contato</a></nav>
-    <nav class="redes" aria-label="Redes sociais" data-al="ft.redes"><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i><span class="sr" data-i="ft.ig">Instagram do CRIAAA (abre em nova aba)</span></a><a href="https://www.linkedin.com/company/135013910" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i><span class="sr" data-i="ft.li">LinkedIn do CRIAAA (abre em nova aba)</span></a></nav>
-    <span data-i="ft.feito">Feito em São Paulo, por quem cria.</span>
-    <p class="cred" data-i="ft.cred"></p>
+  <div class="wrap ft">
+    <div class="ft-cols">
+      <div class="ft-intro">
+        <p class="ft-frase" data-i="ft.frase">Portfólio para quem cria, no seu endereço e sem código.</p>
+        <a class="ft-email" href="mailto:ola@criaaa.com">ola@criaaa.com</a>
+      </div>
+      <nav aria-label="Produto" data-al="ft.produto"><p class="ft-tit" aria-hidden="true" data-i="ft.produto">Produto</p><a href="https://criaaa.com/#como" data-i="ft.como">Como funciona</a><a href="https://criaaa.com/#planos" data-i="nav.planos">Planos</a><a href="https://criaaa.com/#perguntas" data-i="nav.faq">Perguntas</a><a href="https://criaaa.com/entrar" data-i="nav.entrar">Entrar</a></nav>
+      <nav aria-label="CRIAAA"><p class="ft-tit" aria-hidden="true">CRIAAA</p><a href="https://criaaa.com/sobre" data-i="ft.sobre">Sobre</a><a href="https://criaaa.com/contato" data-i="ft.contato">Contato</a><a href="https://criaaa.com/criar-conta" data-i="ft.criar">Criar conta</a></nav>
+      <nav aria-label="Legal"><p class="ft-tit" aria-hidden="true">Legal</p><a href="https://criaaa.com/termos" data-i="ft.termos">Termos de uso</a><a href="https://criaaa.com/privacidade" data-i="ft.priv">Privacidade</a></nav>
+      <nav class="redes" aria-label="Redes sociais" data-al="ft.redes"><p class="ft-tit" aria-hidden="true" data-i="ft.redes">Redes sociais</p><a href="https://instagram.com/quemcriaaa" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram<span class="sr" data-i="ft.nova"> (abre em nova aba)</span></a><a href="https://www.linkedin.com/company/135013910" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn<span class="sr" data-i="ft.nova"> (abre em nova aba)</span></a></nav>
+    </div>
+    <a class="ft-marca" href="https://criaaa.com/" aria-label="CRIAAA, início" data-al="ft.inicio"><svg viewBox="0 0 1360 265" aria-hidden="true" focusable="false"><use href="#marca" width="1360" height="265"/></svg></a>
+    <div class="ft-base"><span>© 2026 Vitamina Interativa LTDA · CNPJ 17.135.383/0001-08</span><span data-i="ft.feito">Feito em São Paulo, por quem cria.</span></div>
   </div>
 </footer>
 <form class="barra-fixa" id="barra" action="https://criaaa.com/criar-conta" method="get" aria-label="Criar conta">
@@ -559,12 +582,12 @@ pt:{
 'hero.ia':'<b>Em breve</b>IA na criação do seu portfólio <span aria-hidden="true">→</span>','ia.rot':'Em breve · IA na criação','ia.h':'Você sobe as imagens.<br><em>A IA escreve o case.</em>','ia.sub':'Escolhe as imagens de um projeto e a IA monta um rascunho do estudo de caso: contexto, processo e resultado. Você revisa, ajusta do seu jeito e publica.','ia.seta':'IA','ia.doc':'Estudo de caso · rascunho','ia.gerado':'Gerado com IA','ia.tit':'Ateliê de cerâmica, do barro à peça','ia.b1':'Contexto','ia.p1':'Uma série feita dentro do ateliê, acompanhando a ceramista do barro no torno à peça pronta.','ia.b2':'Processo','ia.b3':'Resultado','ia.a1':'Revisar','ia.a2':'Reescrever','ia.cta':'Criar conta e testar primeiro','ia.alt':'Exemplo: três fotos de um projeto viram um rascunho de estudo de caso, com contexto, processo e resultado.',
 iaLista:[['images','Parte das imagens que você já subiu'],['pencil-simple','Você edita tudo antes de publicar'],['user','O texto continua sendo seu']],
 'como.rot':'Como funciona','como.h':'Seu portfólio no ar<br><em>em três passos.</em>',
-'conv.rot':'Convites','conv.h':'Chame cinco.<br><em>Ganhe um mês.</em>','conv.body':'Indique cinco pessoas que criam. Quando elas criarem a conta, você ganha um mês extra no seu plano.',
-'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'',
+'conv.rot':'Convites','conv.h':'Convide alguém.<br><em>Ganham os dois.</em>','conv.body':'Quem cria a conta pelo seu link ganha 1 mês de Pro. Quando essa pessoa publica o site, você ganha 1 mês também.',
+'pl.rot':'Planos','pl.h':'Comece grátis.<br><em>Cresça quando quiser.</em>','pl.aviso':'Preço de lançamento: o Pro mensal sai por R$19,90 nos 6 primeiros meses de cada assinatura. A partir do 7º mês, a cobrança passa para R$49 por mês, sem você precisar fazer nada. Dá para cancelar antes, pelo painel.',
 'faq.h':'Perguntas','faq.mail':'Não achou sua dúvida? Escreva pra <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. Quem responde é uma pessoa.',
 'fim.h':'Você já cria.<br><em>Agora apareça.</em>','fim.sub':'Seu trabalho merece um endereço.',
-'ft.sobre':'Sobre','ft.termos':'Termos','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
-'ft.cred':'Ilustrações e obras de exemplo criadas com IA para o CRIAAA.','ft.ig':'Instagram do CRIAAA (abre em nova aba)','ft.li':'LinkedIn do CRIAAA (abre em nova aba)','ft.redes':'Redes sociais',
+'ft.sobre':'Sobre','ft.termos':'Termos de uso','ft.priv':'Privacidade','ft.contato':'Contato','ft.feito':'Feito em São Paulo, por quem cria.','bar.tag':'feito para quem cria.',
+'ft.frase':'Portfólio para quem cria, no seu endereço e sem código.','ft.produto':'Produto','ft.como':'Como funciona','ft.criar':'Criar conta','ft.nova':' (abre em nova aba)','ft.inicio':'CRIAAA, início','ft.ig':'Instagram do CRIAAA (abre em nova aba)','ft.li':'LinkedIn do CRIAAA (abre em nova aba)','ft.redes':'Redes sociais',
 'prov.tag':'Ilustração provisória',
 ticker:['Fotografia','Ilustração','Design','Direção de arte','Motion','Branding','UX/UI','Moda','Arquitetura','Videografia','Animação','Tipografia','Editorial','Identidade visual','Colagem','Gravura','Escultura digital','3D','Filme com IA'],
 prov:['Instagram é vitrine pra influenciador.','WhatsApp é pra grupo de família.','Behance é o inimigo do recrutador.'],
@@ -575,9 +598,9 @@ passosD:[['Subir as primeiras obras na home','8 obras publicadas'],['Escrever o 
 tiles:[['Publicada','Galeria da home','8 obras'],['Publicado','About','Preenchido'],['1 rascunho','Seções','2 no ar']],
 flut:[['8 obras','na galeria da home'],['2 de 4','passos feitos'],['No ar','ana.com.br'],['Aprovado','pelo cliente, pelo link']],
 passos:[['Crie sua conta.','Escolha seu nome de usuário. Ele vira o seu endereço: voce.criaaa.com. No Pro, dá pra usar um domínio seu.'],['Organize suas obras.','Arraste, ordene e agrupe em séries. Imagens, vídeos e textos no mesmo lugar.'],['Compartilhe com o mundo.','Um link limpo, sem anúncio e sem distração. Só o que você criou.']],
-conv:['Seu link de convite fica no painel.','Cada pessoa que se cadastra por ele vale um convite.','A cada 5 convites aceitos, 1 mês grátis.','Não tem limite: quanto mais você indica, mais meses acumula.'],
+conv:['Seu link de convite fica no painel.','Quem entra por ele começa com 1 mês de Pro.','Quando a pessoa publica o site, você ganha 1 mês de Pro.','Dá para ganhar até 12 meses por ano.'],
 planos:[['Free','Criativo','R$0','para sempre',['5 galerias','10 imagens por galeria','voce.criaaa.com','Os layouts disponíveis'],'Começar grátis','https://criaaa.com/criar-conta'],
-['Pro · lançamento','Profissional','R$19,90','por mês nos 6 primeiros meses, depois R$49 · cancele quando quiser',['Galerias e imagens ilimitadas','Vídeos ilimitados','Domínio próprio incluso','Aparência personalizada','voce.criaaa.com'],'Assinar o Pro','https://criaaa.com/criar-conta'],
+['Pro · lançamento','Profissional','R$19,90','por mês nos 6 primeiros meses<span class="depois">Do 7º mês em diante, R$49 por mês. Cancele quando quiser.</span>',['Galerias e imagens ilimitadas','Vídeos ilimitados','Domínio próprio incluso','Aparência personalizada','voce.criaaa.com'],'Assinar o Pro','https://criaaa.com/criar-conta'],
 ['Premium','Exclusivo','Sob consulta','montagem + acompanhamento',['Diagnóstico e estratégia visual','Criação completa do portfólio','Aparência exclusiva','Domínio e configuração técnica','Curadoria das obras','30 dias de revisões','Suporte direto'],'Pedir orçamento','mailto:ola@criaaa.com']],
 garantias:[['credit-card','Free sem cartão'],['arrow-counter-clockwise','Cancele pelo painel, quando quiser'],['lock-simple','Pagamento seguro pelo Stripe'],['chat-circle','Gente de verdade no suporte']],
 faq:[['O CRIAAA já está aberto?','Já. É só criar sua conta, escolher o endereço do seu site e começar a montar o portfólio. Grátis pra começar.'],
@@ -607,12 +630,12 @@ en:{
 'hero.ia':'<b>Soon</b>AI to help build your portfolio <span aria-hidden="true">→</span>','ia.rot':'Soon · AI in the making','ia.h':'You upload the images.<br><em>AI writes the case.</em>','ia.sub':'Pick the images from a project and AI drafts the case study: context, process and result. You review it, make it yours and publish.','ia.seta':'AI','ia.doc':'Case study · draft','ia.gerado':'Made with AI','ia.tit':'A ceramics studio, from clay to bowl','ia.b1':'Context','ia.p1':'A series shot inside the studio, following the ceramist from clay on the wheel to the finished bowl.','ia.b2':'Process','ia.b3':'Result','ia.a1':'Review','ia.a2':'Rewrite','ia.cta':'Create an account and try it first','ia.alt':'Example: three photos from a project become a case study draft, with context, process and result.',
 iaLista:[['images','Starts from the images you already uploaded'],['pencil-simple','You edit everything before publishing'],['user','The words are still yours']],
 'como.rot':'How it works','como.h':'Your portfolio live<br><em>in three steps.</em>',
-'conv.rot':'Invites','conv.h':'Invite five.<br><em>Get a month.</em>','conv.body':'Refer five creatives. When they sign up, you get an extra month on your plan.',
-'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'',
+'conv.rot':'Invites','conv.h':'Invite someone.<br><em>You both win.</em>','conv.body':'Whoever signs up through your link gets 1 month of Pro. When they publish their site, you get 1 month too.',
+'pl.rot':'Pricing','pl.h':'Start free.<br><em>Grow when you want.</em>','pl.aviso':'Launch price: monthly Pro is R$19.90 for the first 6 months of each subscription. From month 7, billing moves to R$49 per month automatically. You can cancel before that in your dashboard.',
 'faq.h':'FAQ','faq.mail':'Didn’t find your question? Write to <a href="mailto:ola@criaaa.com">ola@criaaa.com</a>. A person answers.',
 'fim.h':'You already create.<br><em>Now show up.</em>','fim.sub':'Your work deserves an address.',
-'ft.sobre':'About','ft.termos':'Terms','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
-'ft.cred':'Illustrations and sample works made with AI for CRIAAA.','ft.ig':'CRIAAA on Instagram (opens in a new tab)','ft.li':'CRIAAA on LinkedIn (opens in a new tab)','ft.redes':'Social media',
+'ft.sobre':'About','ft.termos':'Terms of use','ft.priv':'Privacy','ft.contato':'Contact','ft.feito':'Made in São Paulo, by people who create.','bar.tag':'made for those who create.',
+'ft.frase':'A portfolio for people who create, at your own address, with no code.','ft.produto':'Product','ft.como':'How it works','ft.criar':'Create account','ft.nova':' (opens in a new tab)','ft.inicio':'CRIAAA, home','ft.ig':'CRIAAA on Instagram (opens in a new tab)','ft.li':'CRIAAA on LinkedIn (opens in a new tab)','ft.redes':'Social media',
 'prov.tag':'Placeholder illustration',
 ticker:['Photography','Illustration','Design','Art direction','Motion','Branding','UX/UI','Fashion','Architecture','Videography','Animation','Typography','Editorial','Visual identity','Collage','Engraving','Digital sculpture','3D','AI film'],
 prov:['Instagram is a shelf for influencers.','WhatsApp is for family group chats.',"Behance is the recruiter's enemy."],
@@ -623,9 +646,9 @@ passosD:[['Upload your first works','8 works published'],['Write your About','fi
 tiles:[['Published','Home gallery','8 works'],['Published','About','Filled in'],['1 draft','Sections','2 live']],
 flut:[['8 works','in the home gallery'],['2 of 4','steps done'],['Live','ana.com.br'],['Approved','by the client, via link']],
 passos:[['Create your account.','Pick your username. It becomes your address: you.criaaa.com. On Pro, you can use your own domain.'],['Organize your work.','Drag, reorder and group into series. Images, videos and text in one place.'],['Share it with the world.','A clean link, no ads, no distractions. Just what you created.']],
-conv:['Your invite link is in the panel.','Everyone who signs up with it counts as one invite.','Every 5 accepted invites, 1 free month.','No limit: the more you refer, the more months you get.'],
+conv:['Your invite link is in your dashboard.','Whoever joins through it starts with 1 month of Pro.','When they publish their site, you get 1 month of Pro.','You can earn up to 12 months a year.'],
 planos:[['Free','Creative','$0','forever',['5 galleries','10 images per gallery','you.criaaa.com','Available layouts'],'Start free','https://criaaa.com/criar-conta'],
-['Pro · recommended','Professional','$19.90','per month · cancel anytime',['Unlimited galleries and images','Unlimited videos','Custom domain included','Custom appearance','you.criaaa.com'],'Get Pro','https://criaaa.com/criar-conta'],
+['Pro · launch','Professional','R$19.90','per month for the first 6 months<span class="depois">From month 7, R$49 per month. Cancel anytime.</span>',['Unlimited galleries and images','Unlimited videos','Custom domain included','Custom appearance','you.criaaa.com'],'Get Pro','https://criaaa.com/criar-conta'],
 ['Premium','Exclusive','Contact us','setup + ongoing support',['Visual strategy and diagnosis','Full portfolio creation','Exclusive appearance','Domain and technical setup','Curation of your work','30 days of revisions','Direct support'],'Get a quote','mailto:ola@criaaa.com']],
 garantias:[['credit-card','Free with no card'],['arrow-counter-clockwise','Cancel from the panel anytime'],['lock-simple','Secure payment via Stripe'],['chat-circle','Real people on support']],
 faq:[['Is CRIAAA open yet?','Yes. Create your account, pick your site address and start building your portfolio. Free to start.'],
