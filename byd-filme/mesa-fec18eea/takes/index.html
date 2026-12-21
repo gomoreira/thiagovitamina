@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>BYD · mesa de luz · todos os takes</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family:"Source Sans 3"; src:url(/byd-filme/assets/fonts/source-sans-3.woff2) format("woff2"); font-weight:200 900; font-display:swap; }
+:root { --ink:#1E2124; --gray:#696D71; --line:#E3E5E8; --paper:#F5F6F7; --blue:#4F9EDD; --red:#D70C19; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Source Sans 3",system-ui,sans-serif; color:var(--ink); background:var(--paper); padding:clamp(14px,4vw,56px); padding-bottom:140px; line-height:1.5; }
+header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+h1 { font-weight:300; font-size:clamp(28px,4vw,52px); } h1 b { color:var(--blue); font-weight:300; }
+h1 a { color:inherit; text-decoration:none; }
+.label { font-size:13px; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--gray); }
+.intro { color:var(--gray); max-width:72ch; }
+.intro b { color:var(--ink); }
+nav { position:sticky; top:0; z-index:5; background:var(--paper); padding:10px 0; margin:16px 0 0; display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); }
+nav a { font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; border:1px solid var(--line); background:#fff; border-radius:8px; padding:3px 10px; }
+nav a.has { background:var(--ink); color:#fff; border-color:var(--ink); }
+h2 { font-weight:400; font-size:24px; margin:36px 0 14px; scroll-margin-top:70px; } h2 small { font-size:14px; color:var(--gray); margin-left:8px; }
+.takes { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; align-items:start; }
+.take { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.take.starred { border-color:var(--blue); box-shadow:0 0 0 2px var(--blue); }
+.take video { width:100%; aspect-ratio:9/16; background:#000; display:block; object-fit:contain; cursor:pointer; }
+.bar { position:relative; height:16px; background:#EEF0F2; cursor:pointer; }
+.rng { position:absolute; top:0; bottom:0; display:none; }
+.rng.anim { background:#C9CDD2; top:10px; }
+.rng.mine { background:var(--blue); bottom:6px; }
+.head { position:absolute; top:0; bottom:0; width:2px; background:var(--red); left:0; }
+.ctl { display:flex; gap:4px; padding:6px 8px 0; align-items:center; flex-wrap:wrap; }
+.ctl button { font:inherit; font-size:14px; font-weight:600; border:1px solid var(--line); background:#fff; border-radius:7px; padding:3px 9px; cursor:pointer; min-width:34px; }
+.ctl button:active { background:var(--paper); }
+.ctl button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.ctl button[data-a=star].on { background:var(--blue); border-color:var(--blue); }
+.ctl .t { font-size:13px; color:var(--gray); margin-left:auto; font-variant-numeric:tabular-nums; }
+.meta { padding:8px 10px 12px; font-size:14px; }
+.meta b { color:var(--blue); } .meta span { color:var(--gray); display:block; font-size:12px; }
+.meta h3 { font-weight:600; font-size:16px; margin-top:4px; line-height:1.3; }
+.meta .sel { color:var(--ink); margin-top:4px; font-size:14px; font-variant-numeric:tabular-nums; }
+.meta .sel:empty { display:none; }
+.st { font-style:normal; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:2px 8px; border-radius:99px; background:#E7F2FB; color:#2a6fa8; display:inline-block; margin-top:4px; }
+.dock { position:fixed; left:0; right:0; bottom:0; background:var(--ink); color:#fff; padding:10px clamp(14px,4vw,56px); display:flex; gap:12px; align-items:center; flex-wrap:wrap; z-index:6; font-size:15px; }
+.dock button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:6px 14px; cursor:pointer; background:var(--blue); color:#fff; }
+.dock button.ghost { background:transparent; border:1px solid #555; }
+.dock .n { color:#bbb; }
+.list { position:fixed; left:0; right:0; bottom:52px; max-height:50vh; overflow:auto; background:#fff; border-top:1px solid var(--line); padding:14px clamp(14px,4vw,56px); display:none; z-index:6; font-size:15px; font-variant-numeric:tabular-nums; }
+.list.open { display:block; } .list li { margin:3px 0 3px 18px; } .list a { color:var(--ink); }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--gray); margin-top:10px; }
+.legend i { display:inline-block; width:22px; height:6px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+</style></head><body>
+<header><h1><a href="/byd-filme/mesa-fec18eea/">BYD</a> <b>·</b> todos os takes</h1><span class="label">Só para o Thiago · 83 gerações inteiras do Magnific</span></header>
+<p class="intro">Cada vídeo é a geração inteira, do primeiro ao último quadro, de todos os lotes, do mais novo para o mais antigo. Toque no vídeo para tocar, use ‹ › para andar quadro a quadro e marque <b>entrada</b> e <b>saída</b> do trecho que você quer. <b>☆</b> marca o take escolhido do plano. As marcações ficam salvas neste navegador; quando terminar, toque em <b>copiar</b> e me mande.</p>
+<div class="legend"><span><i style="background:#C9CDD2"></i>trecho que está no animatic v16</span><span><i style="background:var(--blue)"></i>o seu trecho</span><span><i style="background:var(--red);width:3px"></i>onde o vídeo está</span></div>
+<nav><a href="#s-01a">01a</a><a href="#s-02">02</a><a href="#s-03b">03b</a><a href="#s-03c">03c</a><a href="#s-04">04</a><a href="#s-04b">04b</a><a href="#s-04c">04c</a><a href="#s-07">07</a><a href="#s-07b">07b</a><a href="#s-07c">07c</a><a href="#s-08">08</a><a href="#s-09">09</a><a href="#s-10">10</a><a href="#s-11">11</a><a href="#s-12b">12b</a><a href="#s-13">13</a><a href="#s-14">14</a><a href="#s-15">15</a><a href="#s-fora-01">×01</a><a href="#s-fora-01b">×01b</a><a href="#s-fora-05">×05</a><a href="#s-fora-06">×06</a><a href="#s-fora-12">×12</a><a href="#s-fora-13-antigo-drl-">×13 antigo (DRL)</a><a href="#s-teste">testes</a></nav>
+<section id="s-01a"><h2>01a · Letreiro, preços sobem <small>2 takes</small></h2><div class="takes"><article class="take" data-id="mEV5ERvhJQ" data-shot="01a" data-name="01a · L4 · preços sobem, casal reage" data-ain="0.92" data-aout="4.12">
+<video src="v/mEV5ERvhJQ.mp4" poster="v/mEV5ERvhJQ.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · mEV5ERvhJQ</span><em class="st">no animatic v16</em><h3>L4 · preços sobem, casal reage</h3><p class="sel"></p></div></article><article class="take" data-id="cp6IpLH0eP" data-shot="01a" data-name="01a · L4 · preços sobem, casal reage">
+<video src="v/cp6IpLH0eP.mp4" poster="v/cp6IpLH0eP.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · cp6IpLH0eP</span><h3>L4 · preços sobem, casal reage</h3><p class="sel"></p></div></article></div></section>
+<section id="s-02"><h2>02 · Posto lotado <small>3 takes</small></h2><div class="takes"><article class="take" data-id="fHeKF5BCDY" data-shot="02" data-name="02 · L4 · posto lotado, travelling">
+<video src="v/fHeKF5BCDY.mp4" poster="v/fHeKF5BCDY.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · fHeKF5BCDY</span><h3>L4 · posto lotado, travelling</h3><p class="sel"></p></div></article><article class="take" data-id="fHeKFqdCDY" data-shot="02" data-name="02 · L4 · posto lotado, travelling" data-ain="2.00" data-aout="3.17">
+<video src="v/fHeKFqdCDY.mp4" poster="v/fHeKFqdCDY.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · fHeKFqdCDY</span><em class="st">no animatic v16</em><h3>L4 · posto lotado, travelling</h3><p class="sel"></p></div></article><article class="take" data-id="WD4mfJtcXe" data-shot="02" data-name="P02 · L2 · fila anda e trava">
+<video src="v/WD4mfJtcXe.mp4" poster="v/WD4mfJtcXe.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · WD4mfJtcXe</span><h3>L2 · fila anda e trava</h3><p class="sel"></p></div></article></div></section>
+<section id="s-03b"><h2>03b · Motorista de bigode <small>6 takes</small></h2><div class="takes"><article class="take" data-id="cp6BDmV0eP" data-shot="03b" data-name="03b · L4 · motorista de bigode" data-ain="1.50" data-aout="3.30">
+<video src="v/cp6BDmV0eP.mp4" poster="v/cp6BDmV0eP.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · cp6BDmV0eP</span><em class="st">no animatic v16</em><h3>L4 · motorista de bigode</h3><p class="sel"></p></div></article><article class="take" data-id="9ZszRzgNYZ" data-shot="03b" data-name="03b · L4 · motorista de bigode">
+<video src="v/9ZszRzgNYZ.mp4" poster="v/9ZszRzgNYZ.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · 9ZszRzgNYZ</span><h3>L4 · motorista de bigode</h3><p class="sel"></p></div></article><article class="take" data-id="bxIJ4In5Y2" data-shot="03b" data-name="P03b · L2 · tamborila no volante">
+<video src="v/bxIJ4In5Y2.mp4" poster="v/bxIJ4In5Y2.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · bxIJ4In5Y2</span><h3>L2 · tamborila no volante</h3><p class="sel"></p></div></article><article class="take" data-id="Td6auB8VNR" data-shot="03b" data-name="P03b · vídeo · a partir do CRU · MiniMax H3 2K">
+<video src="v/Td6auB8VNR.mp4" poster="v/Td6auB8VNR.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · Td6auB8VNR</span><h3>vídeo · a partir do CRU · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="aFVBqvbfSh" data-shot="03b" data-name="P03b · vídeo · MiniMax H3 2K">
+<video src="v/aFVBqvbfSh.mp4" poster="v/aFVBqvbfSh.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · aFVBqvbfSh</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="rgvFU5vxtc" data-shot="03b" data-name="P03b · vídeo · MiniMax H3 2K">
+<video src="v/rgvFU5vxtc.mp4" poster="v/rgvFU5vxtc.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · rgvFU5vxtc</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-03c"><h2>03c · Mulher no carona <small>5 takes</small></h2><div class="takes"><article class="take" data-id="If0Qa5jtvE" data-shot="03c" data-name="03c · L4 · mulher no carona">
+<video src="v/If0Qa5jtvE.mp4" poster="v/If0Qa5jtvE.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · If0Qa5jtvE</span><h3>L4 · mulher no carona</h3><p class="sel"></p></div></article><article class="take" data-id="LwQyU9VswO" data-shot="03c" data-name="03c · L4 · mulher no carona" data-ain="1.25" data-aout="3.08">
+<video src="v/LwQyU9VswO.mp4" poster="v/LwQyU9VswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · LwQyU9VswO</span><em class="st">no animatic v16</em><h3>L4 · mulher no carona</h3><p class="sel"></p></div></article><article class="take" data-id="nVyIv6gYQD" data-shot="03c" data-name="P03c · L2 · olha pra ele, cobrança muda">
+<video src="v/nVyIv6gYQD.mp4" poster="v/nVyIv6gYQD.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · nVyIv6gYQD</span><h3>L2 · olha pra ele, cobrança muda</h3><p class="sel"></p></div></article><article class="take" data-id="jUC6ZQKLD0" data-shot="03c" data-name="P03c · L2 · olha pra ele, cobrança muda">
+<video src="v/jUC6ZQKLD0.mp4" poster="v/jUC6ZQKLD0.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · jUC6ZQKLD0</span><h3>L2 · olha pra ele, cobrança muda</h3><p class="sel"></p></div></article><article class="take" data-id="IfYDqUQtvE" data-shot="03c" data-name="P03c · MiniMax H3 2K">
+<video src="v/IfYDqUQtvE.mp4" poster="v/IfYDqUQtvE.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · IfYDqUQtvE</span><h3>MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-04"><h2>04 · Olha o preço e o marcador <small>5 takes</small></h2><div class="takes"><article class="take" data-id="1lfws9Qr4r" data-shot="04" data-name="04 · L4 · olha o preço, depois o marcador" data-ain="1.50" data-aout="2.90">
+<video src="v/1lfws9Qr4r.mp4" poster="v/1lfws9Qr4r.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · 1lfws9Qr4r</span><em class="st">no animatic v16</em><h3>L4 · olha o preço, depois o marcador</h3><p class="sel"></p></div></article><article class="take" data-id="BhYCmHdoQR" data-shot="04" data-name="04 · L4 · olha o preço, depois o marcador">
+<video src="v/BhYCmHdoQR.mp4" poster="v/BhYCmHdoQR.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · BhYCmHdoQR</span><h3>L4 · olha o preço, depois o marcador</h3><p class="sel"></p></div></article><article class="take" data-id="MB3CFAnDCm" data-shot="04" data-name="P04 · L2 · engata e anda um palmo">
+<video src="v/MB3CFAnDCm.mp4" poster="v/MB3CFAnDCm.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · MB3CFAnDCm</span><h3>L2 · engata e anda um palmo</h3><p class="sel"></p></div></article><article class="take" data-id="O6Ks3OFynm" data-shot="04" data-name="P04 · vídeo · MiniMax H3 2K">
+<video src="v/O6Ks3OFynm.mp4" poster="v/O6Ks3OFynm.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · O6Ks3OFynm</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="nVOiDGjYQD" data-shot="04" data-name="P04 · vídeo · MiniMax H3 2K">
+<video src="v/nVOiDGjYQD.mp4" poster="v/nVOiDGjYQD.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · nVOiDGjYQD</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-04b"><h2>04b · Reserva acende <small>4 takes</small></h2><div class="takes"><article class="take" data-id="If0QaSytvE" data-shot="04b" data-name="04b · L4 · reserva acende, câmera parada" data-ain="0.00" data-aout="1.80">
+<video src="v/If0QaSytvE.mp4" poster="v/If0QaSytvE.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · If0QaSytvE</span><em class="st">no animatic v16</em><h3>L4 · reserva acende, câmera parada</h3><p class="sel"></p></div></article><article class="take" data-id="vQVxlB5a47" data-shot="04b" data-name="P04b · L2 · reserva acende e fica">
+<video src="v/vQVxlB5a47.mp4" poster="v/vQVxlB5a47.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · vQVxlB5a47</span><h3>L2 · reserva acende e fica</h3><p class="sel"></p></div></article><article class="take" data-id="yiklZN0PW9" data-shot="04b" data-name="P04b · vídeo · MiniMax H3 2K">
+<video src="v/yiklZN0PW9.mp4" poster="v/yiklZN0PW9.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · yiklZN0PW9</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="tCWpQhxmZJ" data-shot="04b" data-name="P04b · vídeo · MiniMax H3 2K">
+<video src="v/tCWpQhxmZJ.mp4" poster="v/tCWpQhxmZJ.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · tCWpQhxmZJ</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-04c"><h2>04c · Instaladores encaixam a placa <small>1 take</small></h2><div class="takes"><article class="take" data-id="UP56yA5wny" data-shot="04c" data-name="04c · L4 · instaladores encaixam a placa" data-ain="1.25" data-aout="3.35">
+<video src="v/UP56yA5wny.mp4" poster="v/UP56yA5wny.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · UP56yA5wny</span><em class="st">no animatic v16</em><h3>L4 · instaladores encaixam a placa</h3><p class="sel"></p></div></article></div></section>
+<section id="s-07"><h2>07 · Instalação, aperto de mão <small>7 takes</small></h2><div class="takes"><article class="take" data-id="mEVHCjzhJQ" data-shot="07" data-name="07 · L4 · grua até o telhado" data-ain="1.25" data-aout="2.95">
+<video src="v/mEVHCjzhJQ.mp4" poster="v/mEVHCjzhJQ.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · mEVHCjzhJQ</span><em class="st">no animatic v16</em><h3>L4 · grua até o telhado</h3><p class="sel"></p></div></article><article class="take" data-id="ksvIc3e16B" data-shot="07" data-name="07 · L3 · aperto de mão e última placa">
+<video src="v/ksvIc3e16B.mp4" poster="v/ksvIc3e16B.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · ksvIc3e16B</span><h3>L3 · aperto de mão e última placa</h3><p class="sel"></p></div></article><article class="take" data-id="cpNyruf0eP" data-shot="07" data-name="07 · L3 · aperto de mão e última placa">
+<video src="v/cpNyruf0eP.mp4" poster="v/cpNyruf0eP.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · cpNyruf0eP</span><h3>L3 · aperto de mão e última placa</h3><p class="sel"></p></div></article><article class="take" data-id="XmGHk8MBfo" data-shot="07" data-name="P07 · L2 · olham o telhado, joinha, sol na placa">
+<video src="v/XmGHk8MBfo.mp4" poster="v/XmGHk8MBfo.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · XmGHk8MBfo</span><h3>L2 · olham o telhado, joinha, sol na placa</h3><p class="sel"></p></div></article><article class="take" data-id="CqpsUC7EEy" data-shot="07" data-name="P07 · L2 · olham o telhado, joinha, sol na placa">
+<video src="v/CqpsUC7EEy.mp4" poster="v/CqpsUC7EEy.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · CqpsUC7EEy</span><h3>L2 · olham o telhado, joinha, sol na placa</h3><p class="sel"></p></div></article><article class="take" data-id="BhGTfvJoQR" data-shot="07" data-name="P07 · vídeo · MiniMax H3 2K">
+<video src="v/BhGTfvJoQR.mp4" poster="v/BhGTfvJoQR.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · BhGTfvJoQR</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="BhGTfmwoQR" data-shot="07" data-name="P07 · vídeo · MiniMax H3 2K">
+<video src="v/BhGTfmwoQR.mp4" poster="v/BhGTfmwoQR.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · BhGTfmwoQR</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-07b"><h2>07b · Bateria <small>1 take</small></h2><div class="takes"><article class="take" data-id="eIA3SKwdqL" data-shot="07b" data-name="07b · L3 · LED da bateria (suave)" data-ain="0.58" data-aout="1.38">
+<video src="v/eIA3SKwdqL.mp4" poster="v/eIA3SKwdqL.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · eIA3SKwdqL</span><em class="st">no animatic v16</em><h3>L3 · LED da bateria (suave)</h3><p class="sel"></p></div></article></div></section>
+<section id="s-07c"><h2>07c · Carregador <small>1 take</small></h2><div class="takes"><article class="take" data-id="P3xKhpq42C" data-shot="07c" data-name="07c · L3 · LED do carregador (suave)" data-ain="1.25" data-aout="2.45">
+<video src="v/P3xKhpq42C.mp4" poster="v/P3xKhpq42C.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · P3xKhpq42C</span><em class="st">no animatic v16</em><h3>L3 · LED do carregador (suave)</h3><p class="sel"></p></div></article></div></section>
+<section id="s-08"><h2>08 · Encaixa o plug <small>5 takes</small></h2><div class="takes"><article class="take" data-id="LwuaDzeswO" data-shot="08" data-name="08 · L3 · encaixa e tapinha">
+<video src="v/LwuaDzeswO.mp4" poster="v/LwuaDzeswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · LwuaDzeswO</span><h3>L3 · encaixa e tapinha</h3><p class="sel"></p></div></article><article class="take" data-id="0e6PxFvTfW" data-shot="08" data-name="08 · L3 · encaixa e tapinha" data-ain="3.33" data-aout="4.33">
+<video src="v/0e6PxFvTfW.mp4" poster="v/0e6PxFvTfW.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · 0e6PxFvTfW</span><em class="st">no animatic v16</em><h3>L3 · encaixa e tapinha</h3><p class="sel"></p></div></article><article class="take" data-id="MB3Ck8XDCm" data-shot="08" data-name="P08 · L2 · encaixa e tapinha na lataria">
+<video src="v/MB3Ck8XDCm.mp4" poster="v/MB3Ck8XDCm.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · MB3Ck8XDCm</span><h3>L2 · encaixa e tapinha na lataria</h3><p class="sel"></p></div></article><article class="take" data-id="jUC62gJLD0" data-shot="08" data-name="P08 · L2 · encaixa e tapinha na lataria">
+<video src="v/jUC62gJLD0.mp4" poster="v/jUC62gJLD0.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · jUC62gJLD0</span><h3>L2 · encaixa e tapinha na lataria</h3><p class="sel"></p></div></article><article class="take" data-id="KLtEO0Zkqp" data-shot="08" data-name="P08 · MiniMax H3 2K">
+<video src="v/KLtEO0Zkqp.mp4" poster="v/KLtEO0Zkqp.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · KLtEO0Zkqp</span><h3>MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-09"><h2>09 · Plug trava (macro) <small>2 takes</small></h2><div class="takes"><article class="take" data-id="u5XDZy4QLD" data-shot="09" data-name="09 · L3 · plug trava, macro" data-ain="2.50" data-aout="3.40">
+<video src="v/u5XDZy4QLD.mp4" poster="v/u5XDZy4QLD.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · u5XDZy4QLD</span><em class="st">no animatic v16</em><h3>L3 · plug trava, macro</h3><p class="sel"></p></div></article><article class="take" data-id="yi1WMN8PW9" data-shot="09" data-name="P09 · L2 · trava e a mão sai">
+<video src="v/yi1WMN8PW9.mp4" poster="v/yi1WMN8PW9.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · yi1WMN8PW9</span><h3>L2 · trava e a mão sai</h3><p class="sel"></p></div></article></div></section>
+<section id="s-10"><h2>10 · Casa ao anoitecer <small>3 takes</small></h2><div class="takes"><article class="take" data-id="u5BrbOlQLD" data-shot="10" data-name="10 · L4 · anoitecer, fachada travada" data-ain="1.00" data-aout="4.00">
+<video src="v/u5BrbOlQLD.mp4" poster="v/u5BrbOlQLD.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · u5BrbOlQLD</span><em class="st">no animatic v16</em><h3>L4 · anoitecer, fachada travada</h3><p class="sel"></p></div></article><article class="take" data-id="8aWGOLTIrU" data-shot="10" data-name="10 · L3 · casa ao anoitecer, grua">
+<video src="v/8aWGOLTIrU.mp4" poster="v/8aWGOLTIrU.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · 8aWGOLTIrU</span><h3>L3 · casa ao anoitecer, grua</h3><p class="sel"></p></div></article><article class="take" data-id="0eNvbBJTfW" data-shot="10" data-name="P10 · L2 · grua e luzes da casa acendem">
+<video src="v/0eNvbBJTfW.mp4" poster="v/0eNvbBJTfW.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · 0eNvbBJTfW</span><h3>L2 · grua e luzes da casa acendem</h3><p class="sel"></p></div></article></div></section>
+<section id="s-11"><h2>11 · Família no sofá <small>6 takes</small></h2><div class="takes"><article class="take" data-id="LwuaDcoswO" data-shot="11" data-name="11 · L3 · família no sofá">
+<video src="v/LwuaDcoswO.mp4" poster="v/LwuaDcoswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · LwuaDcoswO</span><h3>L3 · família no sofá</h3><p class="sel"></p></div></article><article class="take" data-id="yir5mB3PW9" data-shot="11" data-name="11 · L3 · família no sofá" data-ain="1.67" data-aout="3.77">
+<video src="v/yir5mB3PW9.mp4" poster="v/yir5mB3PW9.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · yir5mB3PW9</span><em class="st">no animatic v16</em><h3>L3 · família no sofá</h3><p class="sel"></p></div></article><article class="take" data-id="LwEiW9lswO" data-shot="11" data-name="P11 · L2 · pai rouba pipoca">
+<video src="v/LwEiW9lswO.mp4" poster="v/LwEiW9lswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · LwEiW9lswO</span><h3>L2 · pai rouba pipoca</h3><p class="sel"></p></div></article><article class="take" data-id="p8Zurvkehw" data-shot="11" data-name="P11 · L2 · pai rouba pipoca">
+<video src="v/p8Zurvkehw.mp4" poster="v/p8Zurvkehw.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · p8Zurvkehw</span><h3>L2 · pai rouba pipoca</h3><p class="sel"></p></div></article><article class="take" data-id="LwCbOObswO" data-shot="11" data-name="P11 · vídeo · MiniMax H3 2K">
+<video src="v/LwCbOObswO.mp4" poster="v/LwCbOObswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · LwCbOObswO</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="Do3nt8ipcl" data-shot="11" data-name="P11 · vídeo · MiniMax H3 2K">
+<video src="v/Do3nt8ipcl.mp4" poster="v/Do3nt8ipcl.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · Do3nt8ipcl</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-12b"><h2>12b · Seal na cidade <small>6 takes</small></h2><div class="takes"><article class="take" data-id="bxmlri75Y2" data-shot="12b" data-name="12b · L4 · cidade brasileira" data-ain="0.42" data-aout="2.02">
+<video src="v/bxmlri75Y2.mp4" poster="v/bxmlri75Y2.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 4 · 21.12</b> <span>MiniMax H3 · 5 s · bxmlri75Y2</span><em class="st">no animatic v16</em><h3>L4 · cidade brasileira</h3><p class="sel"></p></div></article><article class="take" data-id="5jmoYZDKxe" data-shot="12b" data-name="12b · L3 · Seal na cidade, tracking">
+<video src="v/5jmoYZDKxe.mp4" poster="v/5jmoYZDKxe.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · 5jmoYZDKxe</span><h3>L3 · Seal na cidade, tracking</h3><p class="sel"></p></div></article><article class="take" data-id="s7u3cZTl8e" data-shot="12b" data-name="P12B · L2 · tracking, sol estoura na lataria">
+<video src="v/s7u3cZTl8e.mp4" poster="v/s7u3cZTl8e.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · s7u3cZTl8e</span><h3>L2 · tracking, sol estoura na lataria</h3><p class="sel"></p></div></article><article class="take" data-id="gOFZTZnSXO" data-shot="12b" data-name="P12B · L2 · tracking, sol estoura na lataria">
+<video src="v/gOFZTZnSXO.mp4" poster="v/gOFZTZnSXO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · gOFZTZnSXO</span><h3>L2 · tracking, sol estoura na lataria</h3><p class="sel"></p></div></article><article class="take" data-id="P31gnBY42C" data-shot="12b" data-name="P12B · vídeo · MiniMax H3 2K">
+<video src="v/P31gnBY42C.mp4" poster="v/P31gnBY42C.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · P31gnBY42C</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="fHMorJTCDY" data-shot="12b" data-name="P12B · vídeo · MiniMax H3 2K">
+<video src="v/fHMorJTCDY.mp4" poster="v/fHMorJTCDY.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · fHMorJTCDY</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-13"><h2>13 · Estrada, Seal vem de frente <small>2 takes</small></h2><div class="takes"><article class="take" data-id="VX39LkFMMU" data-shot="13" data-name="13 · L3 · take 2 · sem giro" data-ain="1.00" data-aout="3.00">
+<video src="v/VX39LkFMMU.mp4" poster="v/VX39LkFMMU.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · VX39LkFMMU</span><em class="st">no animatic v16</em><h3>L3 · take 2 · sem giro</h3><p class="sel"></p></div></article><article class="take" data-id="dtGRgj6XSL" data-shot="13" data-name="13 · L3 · TESTE · Seal sai da curva, car-to-car">
+<video src="v/dtGRgj6XSL.mp4" poster="v/dtGRgj6XSL.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · dtGRgj6XSL</span><h3>L3 · TESTE · Seal sai da curva, car-to-car</h3><p class="sel"></p></div></article></div></section>
+<section id="s-14"><h2>14 · Serra vista do alto <small>1 take</small></h2><div class="takes"><article class="take" data-id="ovYAJgW829" data-shot="14" data-name="14 · L3 · drone do alto" data-ain="1.25" data-aout="3.05">
+<video src="v/ovYAJgW829.mp4" poster="v/ovYAJgW829.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · ovYAJgW829</span><em class="st">no animatic v16</em><h3>L3 · drone do alto</h3><p class="sel"></p></div></article></div></section>
+<section id="s-15"><h2>15 · Indo embora <small>1 take</small></h2><div class="takes"><article class="take" data-id="N2srfmV6D9" data-shot="15" data-name="15 · L3 · indo embora, drone sobe" data-ain="1.67" data-aout="4.27">
+<video src="v/N2srfmV6D9.mp4" poster="v/N2srfmV6D9.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 3 · 20.12</b> <span>MiniMax H3 · 5 s · N2srfmV6D9</span><em class="st">no animatic v16</em><h3>L3 · indo embora, drone sobe</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-01"><h2>Fora do roteiro atual · 01 <small>3 takes</small></h2><div class="takes"><article class="take" data-id="4Rx0DF49Aa" data-shot="fora:01" data-name="P01 · L2 · não dá, vira pra ela">
+<video src="v/4Rx0DF49Aa.mp4" poster="v/4Rx0DF49Aa.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · 4Rx0DF49Aa</span><h3>L2 · não dá, vira pra ela</h3><p class="sel"></p></div></article><article class="take" data-id="LwCbJkKswO" data-shot="fora:01" data-name="P01 · vídeo · MiniMax H3 2K">
+<video src="v/LwCbJkKswO.mp4" poster="v/LwCbJkKswO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · LwCbJkKswO</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="P31gZSr42C" data-shot="fora:01" data-name="P01 · vídeo · MiniMax H3 2K">
+<video src="v/P31gZSr42C.mp4" poster="v/P31gZSr42C.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · P31gZSr42C</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-01b"><h2>Fora do roteiro atual · 01B <small>4 takes</small></h2><div class="takes"><article class="take" data-id="nVyIv7kYQD" data-shot="fora:01b" data-name="P01b · L2 · solta o gatilho e tira o bico">
+<video src="v/nVyIv7kYQD.mp4" poster="v/nVyIv7kYQD.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · nVyIv7kYQD</span><h3>L2 · solta o gatilho e tira o bico</h3><p class="sel"></p></div></article><article class="take" data-id="fHDLSclCDY" data-shot="fora:01b" data-name="P01b · L2 · solta o gatilho e tira o bico">
+<video src="v/fHDLSclCDY.mp4" poster="v/fHDLSclCDY.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · fHDLSclCDY</span><h3>L2 · solta o gatilho e tira o bico</h3><p class="sel"></p></div></article><article class="take" data-id="hu0dFt6vqL" data-shot="fora:01b" data-name="P01b · vídeo · MiniMax H3 2K">
+<video src="v/hu0dFt6vqL.mp4" poster="v/hu0dFt6vqL.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · hu0dFt6vqL</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="4RrS2J29Aa" data-shot="fora:01b" data-name="P01b · vídeo · MiniMax H3 2K">
+<video src="v/4RrS2J29Aa.mp4" poster="v/4RrS2J29Aa.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · 4RrS2J29Aa</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-05"><h2>Fora do roteiro atual · 05 <small>1 take</small></h2><div class="takes"><article class="take" data-id="kshP6FH16B" data-shot="fora:05" data-name="P05 · L2 · olho trava em algo lá fora">
+<video src="v/kshP6FH16B.mp4" poster="v/kshP6FH16B.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · kshP6FH16B</span><h3>L2 · olho trava em algo lá fora</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-06"><h2>Fora do roteiro atual · 06 <small>3 takes</small></h2><div class="takes"><article class="take" data-id="kshP6qC16B" data-shot="fora:06" data-name="P06 · L2 · foco crava no outdoor">
+<video src="v/kshP6qC16B.mp4" poster="v/kshP6qC16B.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · kshP6qC16B</span><h3>L2 · foco crava no outdoor</h3><p class="sel"></p></div></article><article class="take" data-id="jUfqJgrLD0" data-shot="fora:06" data-name="P06 · vídeo · MiniMax H3 2K">
+<video src="v/jUfqJgrLD0.mp4" poster="v/jUfqJgrLD0.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · jUfqJgrLD0</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="TdNAoDGVNR" data-shot="fora:06" data-name="P06 · vídeo · MiniMax H3 2K">
+<video src="v/TdNAoDGVNR.mp4" poster="v/TdNAoDGVNR.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · TdNAoDGVNR</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-12"><h2>Fora do roteiro atual · 12 <small>4 takes</small></h2><div class="takes"><article class="take" data-id="MB3CkCvDCm" data-shot="fora:12" data-name="P12 · L2 · motorista da fila acompanha o Seal">
+<video src="v/MB3CkCvDCm.mp4" poster="v/MB3CkCvDCm.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · MB3CkCvDCm</span><h3>L2 · motorista da fila acompanha o Seal</h3><p class="sel"></p></div></article><article class="take" data-id="lJQR061gv9" data-shot="fora:12" data-name="P12 · L2 · motorista da fila acompanha o Seal">
+<video src="v/lJQR061gv9.mp4" poster="v/lJQR061gv9.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 5 s · lJQR061gv9</span><h3>L2 · motorista da fila acompanha o Seal</h3><p class="sel"></p></div></article><article class="take" data-id="XmA0urXBfo" data-shot="fora:12" data-name="P12 · vídeo · MiniMax H3 2K">
+<video src="v/XmA0urXBfo.mp4" poster="v/XmA0urXBfo.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · XmA0urXBfo</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="8anMHj1IrU" data-shot="fora:12" data-name="P12 · vídeo · MiniMax H3 2K">
+<video src="v/8anMHj1IrU.mp4" poster="v/8anMHj1IrU.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 1 · 14.12</b> <span>MiniMax H3 · 5 s · 8anMHj1IrU</span><h3>vídeo · MiniMax H3 2K</h3><p class="sel"></p></div></article></div></section>
+<section id="s-fora-13-antigo-drl-"><h2>Fora do roteiro atual · 13 ANTIGO (DRL) <small>1 take</small></h2><div class="takes"><article class="take" data-id="DoRE1EMpcl" data-shot="fora:13 antigo (DRL)" data-name="P13 · L2 · DRL acende (7 s)">
+<video src="v/DoRE1EMpcl.mp4" poster="v/DoRE1EMpcl.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>lote 2 · 15.12</b> <span>MiniMax H3 · 7 s · DoRE1EMpcl</span><h3>L2 · DRL acende (7 s)</h3><p class="sel"></p></div></article></div></section>
+<section id="s-teste"><h2>Testes de modelo <small>6 takes</small></h2><div class="takes"><article class="take" data-id="6ALYU9RiJO" data-shot="teste" data-name="P08 · Kling 3.0 1080p">
+<video src="v/6ALYU9RiJO.mp4" poster="v/6ALYU9RiJO.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>teste de modelos 12.12</b> <span>Kling 3.0 · 5 s · 6ALYU9RiJO</span><h3>Kling 3.0 1080p</h3><p class="sel"></p></div></article><article class="take" data-id="iGsWw9q3uK" data-shot="teste" data-name="P08 · MiniMax H3 2K">
+<video src="v/iGsWw9q3uK.mp4" poster="v/iGsWw9q3uK.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>teste de modelos 12.12</b> <span>MiniMax H3 · 5 s · iGsWw9q3uK</span><h3>MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="jUfOF1cLD0" data-shot="teste" data-name="P03c · Kling 3.0 1080p">
+<video src="v/jUfOF1cLD0.mp4" poster="v/jUfOF1cLD0.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>teste de modelos 12.12</b> <span>Kling 3.0 · 5 s · jUfOF1cLD0</span><h3>Kling 3.0 1080p</h3><p class="sel"></p></div></article><article class="take" data-id="cp4B3nV0eP" data-shot="teste" data-name="P03c · MiniMax H3 2K">
+<video src="v/cp4B3nV0eP.mp4" poster="v/cp4B3nV0eP.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>teste de modelos 12.12</b> <span>MiniMax H3 · 5 s · cp4B3nV0eP</span><h3>MiniMax H3 2K</h3><p class="sel"></p></div></article><article class="take" data-id="eI3TWxSdqL" data-shot="teste" data-name="TESTE B · P07 vídeo 9:16 1080p (a partir do recorte)">
+<video src="v/eI3TWxSdqL.mp4" poster="v/eI3TWxSdqL.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>testes 09.12</b> <span>Kling 3.0 · 4 s · eI3TWxSdqL</span><h3>TESTE B · P07 vídeo 9:16 1080p (a partir do recorte)</h3><p class="sel"></p></div></article><article class="take" data-id="s7f15ZZl8e" data-shot="teste" data-name="TESTE A · P07 vídeo 16:9 1080p (recorta na edição)">
+<video src="v/s7f15ZZl8e.mp4" poster="v/s7f15ZZl8e.jpg" playsinline preload="none" muted></video>
+<div class="bar"><div class="rng anim"></div><div class="rng mine"></div><div class="head"></div></div>
+<div class="ctl"><button data-a="back" title="voltar 1 quadro">‹</button><button data-a="play" title="tocar/pausar">▶</button><button data-a="fwd" title="avançar 1 quadro">›</button><button data-a="slow" title="velocidade">1×</button><span class="t">0,00 s</span></div>
+<div class="ctl"><button data-a="in">entrada</button><button data-a="out">saída</button><button data-a="loop">ver trecho</button><button data-a="star" title="escolhido">☆</button><button data-a="clr" title="limpar">×</button></div>
+<div class="meta"><b>testes 09.12</b> <span>Kling 3.0 · 4 s · s7f15ZZl8e</span><h3>TESTE A · P07 vídeo 16:9 1080p (recorta na edição)</h3><p class="sel"></p></div></article></div></section>
+<div class="list" id="list"></div>
+<div class="dock"><span id="count" class="n">nenhuma marcação ainda</span><button class="ghost" id="show">ver lista</button><button id="copy">copiar minhas escolhas</button></div>
+<script>
+const KEY='byd-takes-v1', FPS=24;
+let S={}; try{ S=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} ; render() };
+const f2=x=>x.toFixed(2).replace('.',',');
+const cards=[...document.querySelectorAll('.take')];
+function paint(c){
+  const v=c.querySelector('video'), id=c.dataset.id, s=S[id]||{}, d=v.duration||5;
+  const pct=x=>Math.max(0,Math.min(100,x/d*100))+'%';
+  const an=c.querySelector('.rng.anim');
+  if(c.dataset.ain){ an.style.display='block'; an.style.left=pct(+c.dataset.ain); an.style.width='calc('+pct(+c.dataset.aout)+' - '+pct(+c.dataset.ain)+')' }
+  const m=c.querySelector('.rng.mine');
+  if(s.in!=null||s.out!=null){ const a=s.in??0, b=s.out??d; m.style.display='block'; m.style.left=pct(a); m.style.width='calc('+pct(b)+' - '+pct(a)+')' } else m.style.display='none';
+  c.querySelector('[data-a=star]').classList.toggle('on',!!s.star); c.querySelector('[data-a=star]').textContent=s.star?'★':'☆';
+  c.classList.toggle('starred',!!s.star);
+  const p=[]; if(s.in!=null||s.out!=null) p.push('trecho '+f2(s.in??0)+' → '+f2(s.out??d)+' s ('+f2((s.out??d)-(s.in??0))+' s)'); if(s.star) p.push('★ escolhido');
+  c.querySelector('.sel').textContent=p.join(' · ');
+}
+function render(){
+  cards.forEach(paint);
+  const ids=Object.keys(S).filter(k=>S[k]&&(S[k].star||S[k].in!=null||S[k].out!=null));
+  document.getElementById('count').textContent=ids.length?ids.length+' take'+(ids.length>1?'s':'')+' marcado'+(ids.length>1?'s':''):'nenhuma marcação ainda';
+  document.querySelectorAll('nav a').forEach(a=>{ const sec=document.querySelector(a.getAttribute('href')); a.classList.toggle('has',!!sec.querySelector('.take.starred')) });
+  document.getElementById('list').innerHTML='<ul>'+lines().map(l=>'<li>'+l+'</li>').join('')+'</ul>';
+}
+function lines(){
+  const out=[];
+  cards.forEach(c=>{ const s=S[c.dataset.id]; if(!s||!(s.star||s.in!=null||s.out!=null)) return;
+    const d=c.querySelector('video').duration||5;
+    out.push(c.dataset.shot+' · '+c.dataset.id+(s.star?' ★':'')+(s.in!=null||s.out!=null?' · '+f2(s.in??0)+'–'+f2(s.out??d)+' s':'')+' · '+c.dataset.name) });
+  return out;
+}
+cards.forEach(c=>{
+  const v=c.querySelector('video'), id=c.dataset.id, t=c.querySelector('.t'), head=c.querySelector('.head'), play=c.querySelector('[data-a=play]');
+  let loop=false;
+  const load=()=>{ if(v.preload!=='auto'){ v.preload='auto'; v.load() } };
+  v.addEventListener('loadedmetadata',()=>paint(c));
+  v.addEventListener('timeupdate',()=>{ t.textContent=f2(v.currentTime)+' s'; head.style.left=(v.currentTime/(v.duration||5)*100)+'%';
+    const s=S[id]||{}; if(loop&&s.out!=null&&v.currentTime>=s.out){ v.currentTime=s.in??0 } });
+  v.addEventListener('play',()=>play.textContent='❚❚'); v.addEventListener('pause',()=>play.textContent='▶');
+  v.addEventListener('ended',()=>{ if(loop){ v.currentTime=(S[id]||{}).in??0; v.play() } });
+  const toggle=()=>{ load(); document.querySelectorAll('video').forEach(o=>{ if(o!==v) o.pause() }); v.paused?v.play():v.pause() };
+  v.addEventListener('click',toggle);
+  c.querySelector('.bar').addEventListener('click',e=>{ load(); const r=e.currentTarget.getBoundingClientRect(); const go=()=>{ v.currentTime=(e.clientX-r.left)/r.width*(v.duration||5) }; v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true}) });
+  c.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{
+    const a=b.dataset.a; load(); S[id]=S[id]||{};
+    if(a==='play') toggle();
+    if(a==='back'||a==='fwd'){ v.pause(); v.currentTime=Math.max(0,v.currentTime+(a==='fwd'?1:-1)/FPS) }
+    if(a==='slow'){ const r=v.playbackRate===1?0.5:v.playbackRate===0.5?0.25:1; v.playbackRate=r; b.textContent=(r===1?'1':r===0.5?'½':'¼')+'×' }
+    if(a==='in'){ S[id].in=+v.currentTime.toFixed(3); if(S[id].out!=null&&S[id].out<=S[id].in) delete S[id].out; save() }
+    if(a==='out'){ S[id].out=+v.currentTime.toFixed(3); if(S[id].in!=null&&S[id].in>=S[id].out) delete S[id].in; save() }
+    if(a==='loop'){ loop=!loop; b.classList.toggle('on',loop); if(loop){ v.currentTime=S[id].in??0; v.play() } }
+    if(a==='star'){ const sh=c.dataset.shot; if(!S[id].star) cards.forEach(o=>{ if(o.dataset.shot===sh&&S[o.dataset.id]) delete S[o.dataset.id].star }); S[id].star=!S[id].star; save() }
+    if(a==='clr'){ delete S[id]; save() }
+  }));
+});
+document.getElementById('show').onclick=()=>document.getElementById('list').classList.toggle('open');
+document.getElementById('copy').onclick=async()=>{ const txt='BYD · minhas escolhas de takes\n'+lines().join('\n'); try{ await navigator.clipboard.writeText(txt); document.getElementById('copy').textContent='copiado!' }catch(e){ prompt('copie o texto:',txt) } setTimeout(()=>document.getElementById('copy').textContent='copiar minhas escolhas',1600) };
+render();
+</script>
+</body></html>
