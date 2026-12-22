@@ -114,14 +114,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 <div id="celular" hidden>
   <section id="palco" aria-label="Filme BYD Energia Solar">
     <video id="teaser" src="/byd-filme/assistir/v/teaser.mp4?v=29" poster="/byd-filme/assistir/img/teaser.jpg" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video>
-    <video id="filme" poster="/byd-filme/assistir/img/filme.jpg?v=31" playsinline preload="none" aria-label="Filme BYD Energia Solar, 33 segundos"></video>
+    <video id="filme" poster="/byd-filme/assistir/img/filme.jpg?v=34" playsinline preload="none" aria-label="Filme BYD Energia Solar, 35 segundos"></video>
     <div class="sombra"></div>
     <canvas id="tinta" aria-hidden="true"></canvas>
     <div class="topo"><b>Thiago Vitamina</b><span>BYD Energia Solar</span></div>
 
     <div class="fala" id="t1">
       <h1>O filme chegou.</h1>
-      <p>33 segundos. Ligue o som.</p>
+      <p>35 segundos. Ligue o som.</p>
       <button class="cta" id="comecar">Quero ver</button>
     </div>
     <div class="fala" id="t2" hidden aria-live="polite">
@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   <div class="qr"><img src="/byd-filme/assistir/img/qr.svg" alt="QR Code para abrir o filme no celular" width="300" height="300"></div>
 </main>
 
-<noscript><p style="background:#fff;padding:24px">Ative o JavaScript para assistir, ou <a href="/byd-filme/assistir/v/filme.mp4?v=31">abra o vídeo direto</a>.</p></noscript>
+<noscript><p style="background:#fff;padding:24px">Ative o JavaScript para assistir, ou <a href="/byd-filme/assistir/v/filme.mp4?v=34">abra o vídeo direto</a>.</p></noscript>
 
 <script src="/byd-filme/assistir/ink.js"></script>
 <script>
@@ -196,7 +196,7 @@ const visto=()=>{try{return localStorage.getItem('byd-visto')==='1'}catch(e){ret
 /* ---- 1. o toque libera o sensor e o som do iPhone ---- */
 let fase=0,energia=0,ouviu=false;
 $('comecar').addEventListener('click',async()=>{
-  filme.src='/byd-filme/assistir/v/filme.mp4?v=31';filme.preload='auto';filme.load();
+  filme.src='/byd-filme/assistir/v/filme.mp4?v=34';filme.preload='auto';filme.load();
   const p=filme.play();filme.pause();if(p)p.catch(()=>{});      // destrava o audio dentro do gesto
   telaCheia(true);   // onde o navegador deixa (Android), a experiencia inteira ja entra em tela cheia; sem await, para nao gastar o gesto
   let ok=true;
@@ -282,7 +282,7 @@ const rever=()=>{$('fim').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smo
 $('denovo').onclick=rever;$('topo').onclick=rever;
 $('ir').onclick=()=>{saiCheia();$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'});$('passos').focus({preventScroll:true})};
 /* ---- 6. baixar: no iPhone abre a folha com "Salvar video"; no resto, download direto ---- */
-const NOME='byd-energia-solar-corte-22-12-2k.mp4',URLF='/byd-filme/assistir/v/filme-2k.mp4?v=31',ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const NOME='byd-energia-solar-corte-22-12-35s-2k.mp4',URLF='/byd-filme/assistir/v/filme-2k.mp4?v=34',ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
 let arquivo=null,baixando=false;const bts=[...document.querySelectorAll('[data-baixar]')],diz=t=>bts.forEach(b=>b.textContent=t);
 const direto=()=>{const a=document.createElement('a');a.href=URLF;a.download=NOME;document.body.append(a);a.click();a.remove()};
 async function salva(){try{await navigator.share({files:[arquivo]})}catch(e){if(e.name!=='AbortError')direto()}}
@@ -290,7 +290,7 @@ bts.forEach(b=>b.onclick=async()=>{
   if(!ios||!navigator.canShare)return direto();
   if(arquivo)return salva();
   if(baixando)return;baixando=true;bts.forEach(b=>b.setAttribute('aria-busy','true'));diz('Preparando');
-  try{const q=await fetch(URLF),tot=+q.headers.get('content-length')||43365488,l=q.body.getReader(),pt=[];let n=0;
+  try{const q=await fetch(URLF),tot=+q.headers.get('content-length')||45902648,l=q.body.getReader(),pt=[];let n=0;
     for(;;){const {done,value}=await l.read();if(done)break;pt.push(value);n+=value.length;diz('Preparando '+Math.min(99,Math.round(n/tot*100))+'%')}
     const f=new File(pt,NOME,{type:'video/mp4'});
     if(!navigator.canShare({files:[f]})){diz('Baixar o filme');direto()}else{arquivo=f;diz('Salvar no celular')}
