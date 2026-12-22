@@ -37,8 +37,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .trava #palco{height:100vh;height:100dvh}
 #palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #teaser{filter:brightness(.62)}
-#filme{visibility:hidden}
-.vendo #filme{visibility:visible}.vendo #teaser{display:none}
+#palco #filme{visibility:hidden;object-fit:contain}
+#palco.vendo #filme{visibility:visible}.vendo #teaser{display:none}
 #tinta{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .sombra{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
 .vendo .sombra{display:none}
@@ -68,8 +68,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .somja{position:absolute;z-index:6;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff;color:#000;font-weight:600;min-height:48px;padding:0 22px;border-radius:99px;white-space:nowrap}
 .fim{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gx) calc(28px + env(safe-area-inset-bottom));background:rgba(0,0,0,.62)}
 .fim h2{font-size:clamp(46px,15vw,84px)}
-.fim .linha{display:flex;gap:10px;margin-top:26px}
-.fim .cta{margin:0}.fim .cta.vaz{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.fim .cta.vaz{font-size:17px;min-height:56px}.fim .linha{display:flex;gap:10px;margin-top:10px}.fim h2+.cta{margin-top:26px}
+.fim .linha .cta{margin:0}.fim .cta.vaz{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 
 /* proximos passos */
 #passos{background:#fff;padding:72px var(--gx) calc(56px + env(safe-area-inset-bottom))}
@@ -88,6 +88,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .pe{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
 .pe b{font-family:"Funnel Display";font-weight:600;font-size:17px}
 .pe button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+.baixa{margin-top:36px;padding-top:28px;border-top:1.5px solid #000}.baixa h3{font-size:27px}.baixa p{margin-top:8px;color:var(--gray)}.baixa .cta{background:#000;color:#fff;margin-top:20px}.baixa .cta:active{background:var(--plum)}
+.cta[aria-busy=true]{opacity:.75}
 
 /* desktop: so o QR */
 #mesa{position:relative;min-height:100vh;background:#fff;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6vw;padding:40px 48px 56px}
@@ -129,14 +132,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     <div class="carrega" id="carrega" role="status"><strong>Carregando o filme</strong><i></i></div>
 
     <button class="somja" id="somja" hidden>Ligar o som</button>
+    <button class="somja" id="cheia1" hidden>Ver em tela cheia</button>
     <div class="ctrl">
       <button id="pp" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
       <input id="barra" type="range" min="0" max="1000" value="0" aria-label="Posição no filme">
       <button id="mudo" aria-label="Tirar o som"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8.5v7a4 4 0 0 0 0-7zM15 4.2v2.1a6 6 0 0 1 0 11.4v2.1a8 8 0 0 0 0-15.6z"/></svg></button>
+      <button id="cheia2" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 4h6v2.4H6.4V10H4zM14 4h6v6h-2.4V6.4H14zM4 14h2.4v3.6H10V20H4zM17.6 14H20v6h-6v-2.4h3.6z"/></svg></button>
     </div>
     <div class="fim" id="fim" hidden>
       <h2>E agora?</h2>
-      <div class="linha"><button class="cta vaz" id="denovo">Ver de novo</button><button class="cta" id="ir">Próximos passos</button></div>
+      <button class="cta" id="ir">Próximos passos</button>
+      <div class="linha"><button class="cta vaz" id="denovo">Ver de novo</button><button class="cta vaz" data-baixar>Baixar o filme</button></div>
     </div>
   </section>
 
@@ -157,6 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <li><h3>Cor</h3><p>Uma passada final para o posto, a casa e a estrada conversarem melhor.</p></li>
       <li><h3>Entrega</h3><p>Arquivo final em 4K, vertical, pronto para a internet.</p></li>
     </ol>
+    <div class="baixa"><h3>Leve o filme</h3><p>Salve no celular para ver em tela cheia ou mostrar para alguém. É o corte para aprovação, ainda não é para publicar.</p><button class="cta" data-baixar>Baixar o filme</button></div>
     <div class="pe"><b>Thiago Vitamina</b><button id="topo">Ver o filme de novo</button></div>
   </section>
 </div>
@@ -192,6 +199,7 @@ let fase=0,energia=0,ouviu=false;
 $('comecar').addEventListener('click',async()=>{
   filme.src='/byd-filme/assistir/v/filme.mp4';filme.preload='auto';filme.load();
   const p=filme.play();filme.pause();if(p)p.catch(()=>{});      // destrava o audio dentro do gesto
+  telaCheia(true);   // onde o navegador deixa (Android), a experiencia inteira ja entra em tela cheia; sem await, para nao gastar o gesto
   let ok=true;
   try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)ok=(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){ok=false}
   $('t1').hidden=true;$('t2').hidden=false;fase=1;
@@ -200,6 +208,15 @@ $('comecar').addEventListener('click',async()=>{
   setTimeout(()=>palco.addEventListener('pointerdown',tocou),60);
 });
 function soToque(){$('pede').textContent='Toque na tela.';$('dica').textContent='Continue tocando até a tinta cobrir tudo.';document.querySelector('.cel').style.display='none'}
+
+/* tela cheia: Android usa a pagina toda; o iPhone so deixa pelo player dele, e so depois de um toque */
+const emCheia=()=>!!(document.fullscreenElement||document.webkitFullscreenElement||filme.webkitDisplayingFullscreen);
+async function telaCheia(soPagina){
+  if(emCheia())return;const f=R.requestFullscreen||R.webkitRequestFullscreen;
+  if(f){try{await f.call(R,{navigationUI:'hide'});return}catch(e){}}
+  if(!soPagina&&filme.webkitEnterFullscreen){try{filme.webkitEnterFullscreen()}catch(e){}}
+}
+function saiCheia(){try{if(filme.webkitDisplayingFullscreen)filme.webkitExitFullscreen();else if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}}
 
 /* ---- 2. cada agitada joga tinta ---- */
 let ant=null,ult=0;
@@ -233,6 +250,7 @@ async function abre(){
   await toca();
   if(tinta&&!calmo)await tinta.abrir(1500);
   $('tinta').hidden=true;fase=3;
+  if(!emCheia()&&$('somja').hidden){$('cheia1').hidden=false;setTimeout(()=>$('cheia1').hidden=true,7000)}
   if(visto())libera();
 }
 async function toca(){
@@ -251,16 +269,36 @@ $('pp').onclick=()=>{filme.paused?filme.play():filme.pause();mostra()};
 $('mudo').onclick=()=>{filme.muted=!filme.muted;$('somja').hidden=true;mostra()};
 $('somja').onclick=()=>{filme.muted=false;filme.currentTime=0;filme.play();$('somja').hidden=true};
 ['play','pause','volumechange'].forEach(e=>filme.addEventListener(e,pinta));
+$('cheia1').onclick=()=>{$('cheia1').hidden=true;telaCheia()};
+$('cheia2').onclick=()=>{emCheia()?saiCheia():telaCheia();mostra()};
+filme.addEventListener('webkitendfullscreen',()=>{if(!filme.ended)mostra()});
 let arrasta=false;const barra=$('barra');
 barra.addEventListener('input',()=>{arrasta=true;filme.currentTime=barra.value/1000*filme.duration;mostra()});barra.addEventListener('change',()=>arrasta=false);
 filme.addEventListener('timeupdate',()=>{if(!arrasta&&filme.duration)barra.value=filme.currentTime/filme.duration*1000});
 
 /* ---- 5. acabou: libera os proximos passos ---- */
 function libera(){R.classList.remove('trava');$('passos').hidden=false}
-filme.addEventListener('ended',()=>{palco.classList.remove('mostra');$('fim').hidden=false;try{localStorage.setItem('byd-visto','1')}catch(e){}libera()});
-const rever=()=>{$('fim').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smooth'});filme.currentTime=0;filme.play()};
+filme.addEventListener('ended',()=>{palco.classList.remove('mostra');$('fim').hidden=false;$('cheia1').hidden=true;if(filme.webkitDisplayingFullscreen)saiCheia();try{localStorage.setItem('byd-visto','1')}catch(e){}libera()});
+const rever=()=>{$('fim').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smooth'});filme.currentTime=0;filme.play();telaCheia()};
 $('denovo').onclick=rever;$('topo').onclick=rever;
-$('ir').onclick=()=>{$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'});$('passos').focus({preventScroll:true})};
+$('ir').onclick=()=>{saiCheia();$('passos').scrollIntoView({behavior:calmo?'auto':'smooth'});$('passos').focus({preventScroll:true})};
+/* ---- 6. baixar: no iPhone abre a folha com "Salvar video"; no resto, download direto ---- */
+const NOME='byd-energia-solar-corte-22-12.mp4',URLF='/byd-filme/assistir/v/filme.mp4',ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let arquivo=null,baixando=false;const bts=[...document.querySelectorAll('[data-baixar]')],diz=t=>bts.forEach(b=>b.textContent=t);
+const direto=()=>{const a=document.createElement('a');a.href=URLF;a.download=NOME;document.body.append(a);a.click();a.remove()};
+async function salva(){try{await navigator.share({files:[arquivo]})}catch(e){if(e.name!=='AbortError')direto()}}
+bts.forEach(b=>b.onclick=async()=>{
+  if(!ios||!navigator.canShare)return direto();
+  if(arquivo)return salva();
+  if(baixando)return;baixando=true;bts.forEach(b=>b.setAttribute('aria-busy','true'));diz('Preparando');
+  try{const q=await fetch(URLF),tot=+q.headers.get('content-length')||21354595,l=q.body.getReader(),pt=[];let n=0;
+    for(;;){const {done,value}=await l.read();if(done)break;pt.push(value);n+=value.length;diz('Preparando '+Math.min(99,Math.round(n/tot*100))+'%')}
+    const f=new File(pt,NOME,{type:'video/mp4'});
+    if(!navigator.canShare({files:[f]})){diz('Baixar o filme');direto()}else{arquivo=f;diz('Salvar no celular')}
+  }catch(e){diz('Baixar o filme');direto()}
+  baixando=false;bts.forEach(b=>b.removeAttribute('aria-busy'));
+});
+
 new IntersectionObserver(e=>{if(fase===3&&!e[0].isIntersecting)filme.pause()},{threshold:.15}).observe(palco);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)filme.pause();else if(fase<2)teaser.play().catch(()=>{});else if(fase===3)mostra()});
 })();
