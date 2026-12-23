@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>Agite para ver</title>
+<meta name="description" content="Abra no celular, com som.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Thiago Vitamina">
+<meta property="og:title" content="Agite para ver">
+<meta property="og:description" content="Abra no celular, com som.">
+<meta property="og:image" content="https://thiagovitamina.com/agite/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(/assets/fonts/funnel-sans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--plum:#551A8B;--lilac:#E4D6F7;--gray:#5E5E66;--gx:20px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{font:400 17px/1.5 "Funnel Sans",system-ui,sans-serif;background:#000;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1{font-family:"Funnel Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.trava,.trava body{overflow:hidden;height:100%;overscroll-behavior:none}
+#palco{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#000;color:#fff;touch-action:manipulation}
+#palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none}
+#fundo{filter:brightness(.8)}
+#palco #filme{visibility:hidden;object-fit:contain}
+.vendo #filme{visibility:visible!important}.vendo #fundo,.vendo .sombra,.vendo .topo,.vendo .fala{display:none}
+#tinta{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sombra{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,.66))}
+.topo{position:absolute;z-index:2;inset:0 0 auto;padding:calc(20px + env(safe-area-inset-top)) var(--gx) 0;font:600 17px "Funnel Display"}
+.fala{position:absolute;z-index:2;left:var(--gx);right:var(--gx);bottom:calc(28px + env(safe-area-inset-bottom))}
+.fala h1{font-size:clamp(58px,19vw,104px)}
+.fala p{margin-top:16px;font-size:18px;line-height:1.4;max-width:24em}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:26px;background:#fff;color:#000;font-weight:600;font-size:18px;border-radius:999px}
+.cta:active{background:var(--lilac)}
+.cel{display:block;width:64px;height:auto;margin-bottom:22px;transform-origin:50% 90%;animation:agita 1.5s cubic-bezier(.4,0,.4,1) infinite}
+@keyframes agita{0%,55%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-14deg)}16%,32%,48%{transform:rotate(14deg)}}
+.carrega{position:absolute;z-index:4;left:var(--gx);right:var(--gx);top:50%;transform:translateY(-50%);color:var(--plum);opacity:0;transition:opacity .25s;pointer-events:none}
+.carrega.on{opacity:1}
+.carrega strong{display:block;font:700 clamp(44px,14vw,80px)/.98 "Funnel Display";letter-spacing:-.03em}
+.carrega i{display:block;height:6px;margin-top:22px;background:rgba(85,26,139,.2);border-radius:9px;overflow:hidden}
+.carrega i::after{content:"";display:block;height:100%;background:var(--plum);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .3s}
+.ctrl{position:absolute;z-index:5;left:var(--gx);right:var(--gx);bottom:calc(16px + env(safe-area-inset-bottom));display:none;justify-content:space-between;opacity:0;transition:opacity .3s;pointer-events:none}
+.vendo .ctrl{display:flex}.mostra .ctrl{opacity:1;pointer-events:auto}
+.ctrl button{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff}
+.ctrl svg{width:23px;height:23px;fill:currentColor}
+.somja{position:absolute;z-index:6;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff;color:#000;font-weight:600;min-height:48px;padding:0 22px;border-radius:99px;white-space:nowrap}
+.aviso{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:32px var(--gx) 40px;background:#fff;color:#000}
+.aviso h1{font-size:clamp(52px,12vw,120px)}.aviso p{margin-top:20px;font-size:19px;max-width:26em}
+#mesa{position:relative;min-height:100vh;background:#fff;color:#000;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6vw;padding:40px 48px 56px}
+#mesa .ink-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#mesa>*:not(canvas){position:relative;z-index:1}
+#mesa header{position:absolute!important;top:36px;left:48px;font:600 18px "Funnel Display"}
+#mesa h1{font-size:clamp(64px,9.4vw,168px)}
+#mesa p{margin-top:28px;font-size:21px;max-width:26em}
+.qr{width:clamp(220px,23vw,380px);background:#fff;padding:26px;border-radius:26px;box-shadow:inset 0 0 0 2px #000}
+.qr svg{display:block;width:100%;height:auto}
+@media(max-width:820px){#mesa{grid-template-columns:1fr;align-content:end}}
+@media(orientation:landscape) and (max-height:520px){.fala h1{font-size:48px}.cel{display:none}.fala p{margin-top:8px}.cta{min-height:48px;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.cel{animation:none}}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+
+<section id="palco" hidden aria-label="Filme">
+  <video id="fundo" src="/agite/fundo.mp4" poster="/agite/fundo.jpg" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+  <video id="filme" playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" x-webkit-airplay="deny" aria-label="Filme, 35 segundos, com som"></video>
+  <div class="sombra"></div>
+  <canvas id="tinta" aria-hidden="true"></canvas>
+  <div class="topo">Thiago Vitamina</div>
+  <div class="fala" id="t1">
+    <h1>Mestre, olha isso.</h1>
+    <p>35 segundos. Ligue o som.</p>
+    <button class="cta" id="comecar">Quero ver</button>
+  </div>
+  <div class="fala" id="t2" hidden aria-live="polite">
+    <svg class="cel" viewBox="0 0 64 96" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><rect x="12" y="6" width="40" height="84" rx="9"/><path d="M27 80h10" stroke-linecap="round"/></svg>
+    <h1 id="pede">Agite para ver.</h1>
+    <p id="dica">Se não der para agitar, toque na tela algumas vezes.</p>
+  </div>
+  <div class="carrega" id="carrega" role="status"><strong id="cdiz">Quase lá</strong><i></i></div>
+  <button class="somja" id="somja" hidden>Ligar o som</button>
+  <div class="ctrl">
+    <button id="pp" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button id="mudo" aria-label="Tirar o som"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
+  </div>
+</section>
+
+<main id="mesa" hidden data-ink="light">
+  <header>Thiago Vitamina</header>
+  <div><h1>Esse é para ver no celular.</h1><p>Aponte a câmera para o código e ligue o som.</p></div>
+  <div class="qr" id="qr" role="img" aria-label="QR Code para abrir no celular"></div>
+</main>
+
+<main class="aviso" id="aviso" hidden><h1>Esse link veio incompleto.</h1><p>Abra de novo pela mensagem que eu te mandei, ou me peça outro.</p></main>
+<noscript><div class="aviso"><h1>Ative o JavaScript para ver.</h1></div></noscript>
+
+<script src="/agite/ink.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),R=document.documentElement;
+['contextmenu','dragstart','selectstart','copy'].forEach(e=>document.addEventListener(e,x=>x.preventDefault()));
+addEventListener('hashchange',()=>location.reload());
+
+/* o filme esta cifrado; a chave vem depois do # do link e nunca chega ao servidor */
+const chave=location.hash.slice(1);
+if(!/^[\w-]{22}$/.test(chave)||!window.crypto?.subtle){$('aviso').hidden=false;return}
+const cel=matchMedia('(hover: none) and (pointer: coarse)').matches||/Android|iPhone|iPod/i.test(navigator.userAgent);
+const js=(s,f)=>{const x=document.createElement('script');x.src=s;x.onload=f;document.body.append(x)};
+if(!cel){$('mesa').hidden=false;document.querySelector('meta[name=theme-color]').content='#ffffff';
+  js('/agite/qr.js',()=>{const q=qrcode(0,'M');q.addData(location.href);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})});
+  js('/assets/ink.js');return}
+
+$('palco').hidden=false;R.classList.add('trava');
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const palco=$('palco'),filme=$('filme'),fundo=$('fundo');
+let tinta=null;try{tinta=calmo?null:Tinta($('tinta'))}catch(e){}
+fundo.play().catch(()=>{});
+
+/* ---- baixa e abre o filme na memoria, enquanto a pessoa agita ---- */
+let prog=0,url=null;
+async function busca(){
+  const r=await fetch('/agite/a.bin');if(!r.ok)throw new Error(r.status);
+  const tot=+r.headers.get('content-length')||19423105,l=r.body.getReader(),pt=[];let n=0;
+  for(;;){const {done,value}=await l.read();if(done)break;pt.push(value);n+=value.length;prog=Math.min(.97,n/tot)}
+  const b=new Uint8Array(n);let o=0;for(const p of pt){b.set(p,o);o+=p.length}
+  const bruto=Uint8Array.from(atob(chave.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+  const k=await crypto.subtle.importKey('raw',bruto,'AES-GCM',false,['decrypt']);
+  const v=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));
+  prog=1;url=URL.createObjectURL(new Blob([v],{type:'video/mp4'}));
+}
+const tenta=async()=>{for(let i=0;;i++){try{return await busca()}catch(e){if(e.name==='OperationError'||i>=3)throw e;await new Promise(r=>setTimeout(r,1500))}}};
+const vem=tenta();vem.catch(()=>{});
+
+/* ---- 1. o toque libera o sensor e o som ---- */
+let fase=0,energia=0,ouviu=false,sensor=true;
+$('comecar').addEventListener('click',async()=>{
+  filme.src='/agite/mudo.mp4';filme.play().catch(()=>{});       // destrava o audio dentro do gesto
+  const f=R.requestFullscreen;if(f)try{f.call(R,{navigationUI:'hide'}).catch(()=>{})}catch(e){}
+  try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)sensor=(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){sensor=false}
+  $('t1').hidden=true;$('t2').hidden=false;
+  if(sensor)addEventListener('devicemotion',mexeu);
+  palco.addEventListener('pointerdown',tocou);
+  setTimeout(()=>fase=1,60);
+  if(!sensor)soToque();else setTimeout(()=>{if(!ouviu)soToque()},1500);
+});
+function soToque(){sensor=false;if(fase<2)$('pede').textContent='Toque para ver.';$('dica').textContent='Continue tocando até a tinta cobrir tudo.';document.querySelector('.cel').style.display='none'}
+
+/* ---- 2. cada agitada joga tinta ---- */
+let ant=null,ult=0;
+function mexeu(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;ouviu=true;
+  if(ant){const dx=a.x-ant.x,dy=a.y-ant.y,dz=a.z-ant.z,f=Math.hypot(dx,dy,dz),t=performance.now();
+    if(f>11&&t-ult>90){ult=t;joga(Math.min(1.6,f/18),dx,dy)}}
+  ant={x:a.x,y:a.y,z:a.z};
+}
+function tocou(e){const r=palco.getBoundingClientRect();joga(1.35,0,0,(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)}
+function joga(f,dx,dy,px,py){
+  if(fase!==1)return;
+  energia+=px==null?f*.08:.2;navigator.vibrate&&navigator.vibrate(18);
+  if(tinta){const k=px==null?2:1;
+    for(let i=0;i<k;i++){const x=px??.12+Math.random()*.76,y=py??.1+Math.random()*.8,g=Math.random()*6.28,v=500+900*f;
+      tinta.splat(x,y,Math.cos(g)*v+dx*40,Math.sin(g)*v+dy*40,1.1+.5*f,.0016+.0065*Math.min(1,energia)*f);
+      tinta.splat(x+Math.cos(g)*.09,y+Math.sin(g)*.06,Math.cos(g)*v*1.4,Math.sin(g)*v*1.4,.9,.0009)}}
+  if(energia>=1)abre();
+}
+
+/* ---- 3. a tinta cobre, o filme entra embaixo, a tinta abre ---- */
+async function abre(){
+  fase=2;if(tinta)await tinta.cobrir(1150);
+  palco.classList.add('vendo');fundo.pause();
+  const c=$('carrega');if(!tinta)c.style.color='#fff';
+  const av=setTimeout(()=>c.classList.add('on'),350),pi=setInterval(()=>c.style.setProperty('--p',prog),150);
+  try{await vem}catch(e){clearInterval(pi);clearTimeout(av);
+    if(e.name==='OperationError'){palco.hidden=true;$('aviso').hidden=false;return}
+    $('cdiz').textContent='A internet caiu. Recarregue a página.';c.classList.add('on');return}
+  clearInterval(pi);clearTimeout(av);
+  if(filme.src!==url){filme.src=url;filme.load()}else filme.currentTime=0;
+  filme.muted=false;
+  try{await filme.play()}catch(e){filme.muted=true;$('somja').hidden=false;try{await filme.play()}catch(e){palco.classList.add('mostra')}}
+  c.classList.remove('on');pinta();
+  if(tinta){await tinta.abrir(1500);$('tinta').style.visibility='hidden'}
+  fase=3;
+}
+
+/* ---- 4. acabou ---- */
+filme.addEventListener('ended',async()=>{
+  if(filme.src!==url)return;
+  fase=4;palco.classList.remove('mostra');$('somja').hidden=true;
+  if(tinta){tinta.zera();$('tinta').style.visibility='';await tinta.cobrir(1100)}
+  palco.classList.remove('vendo');fundo.play().catch(()=>{});
+  $('pede').textContent='Acabou.';$('dica').textContent=sensor?'Agite para ver de novo.':'Toque algumas vezes para ver de novo.';
+  if(tinta){await tinta.abrir(1400);tinta.zera()}
+  energia=0;ant=null;fase=1;
+});
+
+/* ---- 5. so pausa e som ---- */
+const I={pausa:'M6 4h4v16H6zM14 4h4v16h-4z',toca:'M7 4v16l13-8z',som:'M3 9v6h4l5 5V4L7 9zM15 8.5v7a4 4 0 0 0 0-7zM15 4.2v2.1a6 6 0 0 1 0 11.4v2.1a8 8 0 0 0 0-15.6z',mudo:'M3 9v6h4l5 5V4L7 9zM21.5 9.9 20.1 8.5 18 10.6l-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z'};
+function pinta(){const p=filme.paused;$('pp').querySelector('path').setAttribute('d',p?I.toca:I.pausa);$('pp').setAttribute('aria-label',p?'Tocar':'Pausar');
+  $('mudo').querySelector('path').setAttribute('d',filme.muted?I.mudo:I.som);$('mudo').setAttribute('aria-label',filme.muted?'Ligar o som':'Tirar o som')}
+let esconde;const mostra=()=>{palco.classList.add('mostra');clearTimeout(esconde);esconde=setTimeout(()=>{if(!filme.paused)palco.classList.remove('mostra')},2200)};
+palco.addEventListener('click',e=>{if(fase===3&&!e.target.closest('button'))palco.classList.contains('mostra')&&!filme.paused?palco.classList.remove('mostra'):mostra()});
+$('pp').onclick=()=>{filme.paused?filme.play():filme.pause();mostra()};
+$('mudo').onclick=()=>{filme.muted=!filme.muted;$('somja').hidden=true;mostra()};
+$('somja').onclick=()=>{filme.muted=false;filme.currentTime=0;filme.play();$('somja').hidden=true};
+['play','pause','volumechange'].forEach(e=>filme.addEventListener(e,pinta));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){filme.pause();fundo.pause()}else if(fase===3)mostra();else if(!palco.classList.contains('vendo'))fundo.play().catch(()=>{});else if(fase===2)filme.play().catch(()=>{})});
+})();
+</script>
+</body>
+</html>
